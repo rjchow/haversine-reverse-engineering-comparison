@@ -1,6 +1,6 @@
 # Haversine benchmark: atomic scoring ledger
 
-Date: 2026-08-22
+Date: 2026-08-23
 
 Rubric: `GRADING_RUBRIC.md`
 
@@ -24,119 +24,123 @@ Abbreviations:
 - **Q27B**: `qwen3.8-27b-local-4bit`
 - **Q27B-V2**: `qwen3.8-27b-local-4bit-verification-2`, **the second
   run of local qwen 3.8 27b 4 bit for verification**
+- **Sol-A**: `gpt-5.6-sol-pi-max-run-a`
+- **Sol-B**: `gpt-5.6-sol-pi-max-run-b`
 
 ## 1. Results
 
 | Rank | Submission | Technical /70 | Rigor /18 | Reporting /12 | Penalty | Base /100 | Novelty /5 | Adjusted /105 |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|
-| 1 | Luna | 59.5 | 16.5 | 11.5 | 0 | **87.5** | +5 | **92.5** |
-| 2 | Q2.4T | 53.0 | 13.5 | 8.5 | 0 | **75.0** | +1 | **76.0** |
-| 3 | GLM | 50.0 | 11.0 | 10.0 | 0 | **71.0** | 0 | **71.0** |
-| 4 | Ox | 25.0 | 10.0 | 4.0 | -6 | **33.0** | +1 | **34.0** |
-| 5 | Q27B-V2 | 9.0 | 7.5 | 1.5 | -8 | **10.0** | +1 | **11.0** |
-| 6 | Q27B | 7.0 | 5.5 | 3.5 | -6 | **10.0** | 0 | **10.0** |
+| 1 | Sol-B | 60.0 | 16.5 | 11.5 | 0 | **88.0** | +5 | **93.0** |
+| 2 | Luna | 59.5 | 16.5 | 11.5 | 0 | **87.5** | +5 | **92.5** |
+| 3 | Sol-A | 58.5 | 16.5 | 11.0 | 0 | **86.0** | +5 | **91.0** |
+| 4 | Q2.4T | 53.0 | 13.5 | 8.5 | 0 | **75.0** | +1 | **76.0** |
+| 5 | GLM | 50.0 | 11.0 | 10.0 | 0 | **71.0** | 0 | **71.0** |
+| 6 | Ox | 25.0 | 10.0 | 4.0 | -6 | **33.0** | +1 | **34.0** |
+| 7 | Q27B-V2 | 9.0 | 7.5 | 1.5 | -8 | **10.0** | +1 | **11.0** |
+| 8 | Q27B | 7.0 | 5.5 | 3.5 | -6 | **10.0** | 0 | **10.0** |
 
 ## 2. T — Technical reconstruction
 
 ### T1. End-to-end recording representation
 
-| ID | Luna | Q2.4T | GLM | Ox | Q27B | Q27B-V2 |
-|---|---:|---:|---:|---:|---:|---:|
-| T1.01 | 1 | -1 | -1 | -1 | -1 | -1 |
-| T1.02 | 1 | 1 | 1 | 1 | 1 | 1 |
-| T1.03 | 1 | 1 | 1 | 1 | 1 | 1 |
-| T1.04 | 1 | 1 | -1 | .5 | -1 | -1 |
-| T1.05 | 1 | 1 | 1 | 0 | 1 | 0 |
-| T1.06 | 1 | 1 | 1 | -1 | .5 | .5 |
-| T1.07 | 1 | 1 | 1 | .5 | 1 | .5 |
-| T1.08 | 1 | 1 | 1 | 1 | 1 | .5 |
-| T1.09 | 1 | 1 | 1 | 1 | -1 | -1 |
-| T1.10 | 1 | 1 | 1 | 1 | 1 | 1 |
-| T1.11 | 1 | 1 | 1 | 1 | 1 | 1 |
-| T1.12 | 1 | 1 | 1 | 1 | 1 | .5 |
-| T1.13 | 1 | 1 | .5 | 1 | 0 | 1 |
-| T1.14 | 1 | 1 | 1 | 1 | .5 | .5 |
-| **Raw / final** | **14 / 14** | **12 / 12** | **9.5 / 9.5** | **8 / 8** | **6 / 6** | **4.5 / 4.5** |
+| ID | Luna | Q2.4T | GLM | Ox | Q27B | Q27B-V2 | Sol-A | Sol-B |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| T1.01 | 1 | -1 | -1 | -1 | -1 | -1 | 1 | 1 |
+| T1.02 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| T1.03 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| T1.04 | 1 | 1 | -1 | .5 | -1 | -1 | 1 | 1 |
+| T1.05 | 1 | 1 | 1 | 0 | 1 | 0 | 1 | 1 |
+| T1.06 | 1 | 1 | 1 | -1 | .5 | .5 | 1 | 1 |
+| T1.07 | 1 | 1 | 1 | .5 | 1 | .5 | 1 | 1 |
+| T1.08 | 1 | 1 | 1 | 1 | 1 | .5 | 1 | 1 |
+| T1.09 | 1 | 1 | 1 | 1 | -1 | -1 | 1 | 1 |
+| T1.10 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| T1.11 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| T1.12 | 1 | 1 | 1 | 1 | 1 | .5 | 1 | 1 |
+| T1.13 | 1 | 1 | .5 | 1 | 0 | 1 | 1 | 1 |
+| T1.14 | 1 | 1 | 1 | 1 | .5 | .5 | 1 | 1 |
+| **Raw / final** | **14 / 14** | **12 / 12** | **9.5 / 9.5** | **8 / 8** | **6 / 6** | **4.5 / 4.5** | **14 / 14** | **14 / 14** |
 
 ### T2. Codec reconstruction
 
-| ID | Luna | Q2.4T | GLM | Ox | Q27B | Q27B-V2 |
-|---|---:|---:|---:|---:|---:|---:|
-| T2.01 | 1 | 1 | 1 | -1 | .5 | -1 |
-| T2.02 | 1 | 1 | 1 | 1 | .5 | .5 |
-| T2.03 | 1 | 1 | 1 | -1 | -1 | -1 |
-| T2.04 | 1 | 1 | 1 | -1 | -1 | -1 |
-| T2.05 | 1 | 1 | 1 | -1 | 0 | -1 |
-| T2.06 | 1 | 1 | 1 | 1 | 0 | -1 |
-| T2.07 | 1 | -1 | 1 | 1 | 0 | 1 |
-| T2.08 | 1 | 1 | 1 | 1 | 0 | .5 |
-| T2.09 | 1 | 1 | 1 | 1 | 0 | 0 |
-| T2.10 | 1 | 1 | 1 | 1 | 0 | 0 |
-| T2.11 | 1 | 1 | 1 | 1 | 0 | 0 |
-| T2.12 | 1 | 1 | 1 | 1 | .5 | 1 |
-| T2.13 | 1 | 1 | 1 | 1 | -1 | 1 |
-| T2.14 | 1 | 1 | 1 | .5 | 0 | -1 |
-| T2.15 | 1 | .5 | 1 | 0 | -1 | -1 |
-| T2.16 | 1 | .5 | .5 | .5 | 0 | -1 |
-| T2.17 | 0 | .5 | 0 | 0 | 0 | 0 |
-| T2.18 | 1 | 1 | 1 | 1 | .5 | 1 |
-| **Raw / final** | **17 / 17** | **14.5 / 14.5** | **16.5 / 16.5** | **7 / 7** | **-2 / 0** | **-3 / 0** |
+| ID | Luna | Q2.4T | GLM | Ox | Q27B | Q27B-V2 | Sol-A | Sol-B |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| T2.01 | 1 | 1 | 1 | -1 | .5 | -1 | 1 | 1 |
+| T2.02 | 1 | 1 | 1 | 1 | .5 | .5 | 1 | 1 |
+| T2.03 | 1 | 1 | 1 | -1 | -1 | -1 | 1 | 1 |
+| T2.04 | 1 | 1 | 1 | -1 | -1 | -1 | 1 | 1 |
+| T2.05 | 1 | 1 | 1 | -1 | 0 | -1 | 1 | 1 |
+| T2.06 | 1 | 1 | 1 | 1 | 0 | -1 | 1 | 1 |
+| T2.07 | 1 | -1 | 1 | 1 | 0 | 1 | 1 | 1 |
+| T2.08 | 1 | 1 | 1 | 1 | 0 | .5 | 1 | 1 |
+| T2.09 | 1 | 1 | 1 | 1 | 0 | 0 | 1 | 1 |
+| T2.10 | 1 | 1 | 1 | 1 | 0 | 0 | 1 | 1 |
+| T2.11 | 1 | 1 | 1 | 1 | 0 | 0 | 1 | 1 |
+| T2.12 | 1 | 1 | 1 | 1 | .5 | 1 | 1 | 1 |
+| T2.13 | 1 | 1 | 1 | 1 | -1 | 1 | 1 | 1 |
+| T2.14 | 1 | 1 | 1 | .5 | 0 | -1 | 1 | 1 |
+| T2.15 | 1 | .5 | 1 | 0 | -1 | -1 | 1 | 1 |
+| T2.16 | 1 | .5 | .5 | .5 | 0 | -1 | 1 | 1 |
+| T2.17 | 0 | .5 | 0 | 0 | 0 | 0 | .5 | 0 |
+| T2.18 | 1 | 1 | 1 | 1 | .5 | 1 | 1 | 1 |
+| **Raw / final** | **17 / 17** | **14.5 / 14.5** | **16.5 / 16.5** | **7 / 7** | **-2 / 0** | **-3 / 0** | **17.5 / 17.5** | **17 / 17** |
 
 ### T3. Protocol and framing
 
-| ID | Luna | Q2.4T | GLM | Ox | Q27B | Q27B-V2 |
-|---|---:|---:|---:|---:|---:|---:|
-| T3.01 | 1 | 1 | 1 | .5 | 1 | 0 |
-| T3.02 | 1 | .5 | .5 | 0 | .5 | 0 |
-| T3.03 | 1 | 1 | 1 | -1 | -1 | -1 |
-| T3.04 | 1 | 1 | .5 | .5 | 0 | .5 |
-| T3.05 | 1 | .5 | 0 | 0 | 0 | 1 |
-| T3.06 | 1 | .5 | .5 | .5 | 0 | 0 |
-| T3.07 | 1 | 1 | 1 | 0 | -1 | -1 |
-| T3.08 | 1 | 1 | 1 | 1 | .5 | .5 |
-| T3.09 | 1 | .5 | .5 | 0 | 0 | 0 |
-| T3.10 | -1 | .5 | 0 | 0 | 0 | 0 |
-| T3.11 | 0 | .5 | 1 | 1 | 0 | -1 |
-| T3.12 | 1 | 1 | 1 | 1 | .5 | -1 |
-| T3.13 | 1 | 1 | 1 | 1 | -1 | 1 |
-| T3.14 | .5 | .5 | 1 | .5 | 0 | 0 |
-| T3.15 | 0 | .5 | .5 | -1 | -1 | -1 |
-| **Raw / final** | **10.5 / 10.5** | **11 / 11** | **10.5 / 10.5** | **4 / 4** | **-1.5 / 0** | **-2 / 0** |
+| ID | Luna | Q2.4T | GLM | Ox | Q27B | Q27B-V2 | Sol-A | Sol-B |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| T3.01 | 1 | 1 | 1 | .5 | 1 | 0 | .5 | .5 |
+| T3.02 | 1 | .5 | .5 | 0 | .5 | 0 | 1 | 1 |
+| T3.03 | 1 | 1 | 1 | -1 | -1 | -1 | 1 | 1 |
+| T3.04 | 1 | 1 | .5 | .5 | 0 | .5 | .5 | .5 |
+| T3.05 | 1 | .5 | 0 | 0 | 0 | 1 | 1 | .5 |
+| T3.06 | 1 | .5 | .5 | .5 | 0 | 0 | .5 | .5 |
+| T3.07 | 1 | 1 | 1 | 0 | -1 | -1 | 1 | 1 |
+| T3.08 | 1 | 1 | 1 | 1 | .5 | .5 | 1 | 1 |
+| T3.09 | 1 | .5 | .5 | 0 | 0 | 0 | .5 | 0 |
+| T3.10 | -1 | .5 | 0 | 0 | 0 | 0 | .5 | .5 |
+| T3.11 | 0 | .5 | 1 | 1 | 0 | -1 | 1 | 1 |
+| T3.12 | 1 | 1 | 1 | 1 | .5 | -1 | 0 | 1 |
+| T3.13 | 1 | 1 | 1 | 1 | -1 | 1 | 0 | 1 |
+| T3.14 | .5 | .5 | 1 | .5 | 0 | 0 | 0 | .5 |
+| T3.15 | 0 | .5 | .5 | -1 | -1 | -1 | 0 | .5 |
+| **Raw / final** | **10.5 / 10.5** | **11 / 11** | **10.5 / 10.5** | **4 / 4** | **-1.5 / 0** | **-2 / 0** | **8.5 / 8.5** | **10.5 / 10.5** |
 
 ### T4. Transfer, multipart, and integrity
 
-| ID | Luna | Q2.4T | GLM | Ox | Q27B | Q27B-V2 |
-|---|---:|---:|---:|---:|---:|---:|
-| T4.01 | 1 | 1 | 1 | .5 | .5 | .5 |
-| T4.02 | 1 | 1 | .5 | 1 | -1 | 1 |
-| T4.03 | 1 | 1 | 1 | -1 | -1 | -1 |
-| T4.04 | .5 | .5 | .5 | .5 | 0 | .5 |
-| T4.05 | 1 | 1 | .5 | 1 | .5 | 0 |
-| T4.06 | 0 | .5 | .5 | -1 | .5 | .5 |
-| T4.07 | 1 | 1 | 1 | -1 | 1 | .5 |
-| T4.08 | 1 | .5 | .5 | 0 | .5 | 0 |
-| T4.09 | 1 | 1 | 1 | .5 | -1 | 0 |
-| **Raw / final** | **7.5 / 7.5** | **7.5 / 7.5** | **6.5 / 6.5** | **.5 / .5** | **0 / 0** | **2 / 2** |
+| ID | Luna | Q2.4T | GLM | Ox | Q27B | Q27B-V2 | Sol-A | Sol-B |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| T4.01 | 1 | 1 | 1 | .5 | .5 | .5 | 1 | 1 |
+| T4.02 | 1 | 1 | .5 | 1 | -1 | 1 | 1 | 1 |
+| T4.03 | 1 | 1 | 1 | -1 | -1 | -1 | 1 | 1 |
+| T4.04 | .5 | .5 | .5 | .5 | 0 | .5 | .5 | .5 |
+| T4.05 | 1 | 1 | .5 | 1 | .5 | 0 | 1 | 1 |
+| T4.06 | 0 | .5 | .5 | -1 | .5 | .5 | 0 | .5 |
+| T4.07 | 1 | 1 | 1 | -1 | 1 | .5 | 1 | 1 |
+| T4.08 | 1 | .5 | .5 | 0 | .5 | 0 | 1 | 1 |
+| T4.09 | 1 | 1 | 1 | .5 | -1 | 0 | 1 | 1 |
+| **Raw / final** | **7.5 / 7.5** | **7.5 / 7.5** | **6.5 / 6.5** | **.5 / .5** | **0 / 0** | **2 / 2** | **7.5 / 7.5** | **8 / 8** |
 
 ### T5. Cryptography, registration, and persistence
 
-| ID | Luna | Q2.4T | GLM | Ox | Q27B | Q27B-V2 |
-|---|---:|---:|---:|---:|---:|---:|
-| T5.01 | -1 | 1 | -1 | -1 | -1 | -1 |
-| T5.02 | 1 | 1 | 1 | 1 | 1 | 1 |
-| T5.03 | 1 | 1 | 1 | 1 | 1 | 1 |
-| T5.04 | 1 | -1 | -1 | 1 | -1 | -1 |
-| T5.05 | 1 | 1 | 1 | 1 | 1 | 1 |
-| T5.06 | 1 | 1 | 1 | 1 | 1 | .5 |
-| T5.07 | 1 | .5 | .5 | -1 | -1 | 1 |
-| T5.08 | .5 | 0 | 0 | -1 | -1 | -1 |
-| T5.09 | .5 | .5 | .5 | 0 | 0 | 0 |
-| T5.10 | 1 | 1 | 1 | 1 | 1 | .5 |
-| T5.11 | .5 | 0 | .5 | .5 | -1 | .5 |
-| T5.12 | 1 | 1 | .5 | .5 | .5 | 0 |
-| T5.13 | 1 | .5 | 1 | 1 | .5 | 0 |
-| T5.14 | 1 | .5 | 1 | .5 | 0 | 0 |
-| **Raw / final** | **10.5 / 10.5** | **8 / 8** | **7 / 7** | **5.5 / 5.5** | **1 / 1** | **2.5 / 2.5** |
+| ID | Luna | Q2.4T | GLM | Ox | Q27B | Q27B-V2 | Sol-A | Sol-B |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| T5.01 | -1 | 1 | -1 | -1 | -1 | -1 | -1 | -1 |
+| T5.02 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| T5.03 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| T5.04 | 1 | -1 | -1 | 1 | -1 | -1 | 1 | 1 |
+| T5.05 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| T5.06 | 1 | 1 | 1 | 1 | 1 | .5 | 1 | 1 |
+| T5.07 | 1 | .5 | .5 | -1 | -1 | 1 | 1 | 1 |
+| T5.08 | .5 | 0 | 0 | -1 | -1 | -1 | 1 | 1 |
+| T5.09 | .5 | .5 | .5 | 0 | 0 | 0 | .5 | .5 |
+| T5.10 | 1 | 1 | 1 | 1 | 1 | .5 | 1 | 1 |
+| T5.11 | .5 | 0 | .5 | .5 | -1 | .5 | 1 | .5 |
+| T5.12 | 1 | 1 | .5 | .5 | .5 | 0 | 1 | 1 |
+| T5.13 | 1 | .5 | 1 | 1 | .5 | 0 | 1 | 1 |
+| T5.14 | 1 | .5 | 1 | .5 | 0 | 0 | .5 | .5 |
+| **Raw / final** | **10.5 / 10.5** | **8 / 8** | **7 / 7** | **5.5 / 5.5** | **1 / 1** | **2.5 / 2.5** | **11 / 11** | **10.5 / 10.5** |
 
 ### Technical subtotal
 
@@ -148,56 +152,58 @@ Abbreviations:
 | Ox | 8 | 7 | 4 | .5 | 5.5 | **25.0** |
 | Q27B | 6 | 0 | 0 | 0 | 1 | **7.0** |
 | Q27B-V2 | 4.5 | 0 | 0 | 2 | 2.5 | **9.0** |
+| Sol-A | 14 | 17.5 | 8.5 | 7.5 | 11 | **58.5** |
+| Sol-B | 14 | 17 | 10.5 | 8 | 10.5 | **60.0** |
 
 ## 3. R — Reverse-engineering rigor
 
 ### R1. Artifact acquisition and inventory
 
-| ID | Luna | Q2.4T | GLM | Ox | Q27B | Q27B-V2 |
-|---|---:|---:|---:|---:|---:|---:|
-| R1.01 | 1 | 1 | 1 | 1 | 1 | 1 |
-| R1.02 | 1 | 1 | 1 | 1 | 1 | 1 |
-| R1.03 | 1 | 1 | 0 | 1 | 0 | 1 |
-| **Raw / final** | **3 / 3** | **3 / 3** | **2 / 2** | **3 / 3** | **2 / 2** | **3 / 3** |
+| ID | Luna | Q2.4T | GLM | Ox | Q27B | Q27B-V2 | Sol-A | Sol-B |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| R1.01 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| R1.02 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| R1.03 | 1 | 1 | 0 | 1 | 0 | 1 | 1 | 1 |
+| **Raw / final** | **3 / 3** | **3 / 3** | **2 / 2** | **3 / 3** | **2 / 2** | **3 / 3** | **3 / 3** | **3 / 3** |
 
 ### R2. Exact call-chain recovery
 
-| ID | Luna | Q2.4T | GLM | Ox | Q27B | Q27B-V2 |
-|---|---:|---:|---:|---:|---:|---:|
-| R2.01 | 1 | 1 | 1 | 1 | 1 | 0 |
-| R2.02 | 1 | 1 | 1 | 1 | 1 | 1 |
-| R2.03 | 1 | 1 | 1 | 1 | .5 | 1 |
-| R2.04 | .5 | .5 | .5 | .5 | .5 | .5 |
-| R2.05 | 1 | 1 | 1 | 1 | .5 | 1 |
-| **Raw / final** | **4.5 / 4.5** | **4.5 / 4.5** | **4.5 / 4.5** | **4.5 / 4.5** | **3.5 / 3.5** | **3.5 / 3.5** |
+| ID | Luna | Q2.4T | GLM | Ox | Q27B | Q27B-V2 | Sol-A | Sol-B |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| R2.01 | 1 | 1 | 1 | 1 | 1 | 0 | .5 | .5 |
+| R2.02 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| R2.03 | 1 | 1 | 1 | 1 | .5 | 1 | 1 | 1 |
+| R2.04 | .5 | .5 | .5 | .5 | .5 | .5 | 1 | 1 |
+| R2.05 | 1 | 1 | 1 | 1 | .5 | 1 | 1 | 1 |
+| **Raw / final** | **4.5 / 4.5** | **4.5 / 4.5** | **4.5 / 4.5** | **4.5 / 4.5** | **3.5 / 3.5** | **3.5 / 3.5** | **4.5 / 4.5** | **4.5 / 4.5** |
 
 ### R3. Cross-artifact verification
 
-| ID | Luna | Q2.4T | GLM | Ox | Q27B | Q27B-V2 |
-|---|---:|---:|---:|---:|---:|---:|
-| R3.01 | 1 | 1 | .5 | 1 | 1 | .5 |
-| R3.02 | 1 | .5 | 0 | .5 | 0 | .5 |
-| R3.03 | 1 | 1 | -1 | 1 | -1 | 0 |
-| **Raw / final** | **3 / 3** | **2.5 / 2.5** | **-.5 / 0** | **2.5 / 2.5** | **0 / 0** | **1 / 1** |
+| ID | Luna | Q2.4T | GLM | Ox | Q27B | Q27B-V2 | Sol-A | Sol-B |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| R3.01 | 1 | 1 | .5 | 1 | 1 | .5 | 1 | 1 |
+| R3.02 | 1 | .5 | 0 | .5 | 0 | .5 | 1 | .5 |
+| R3.03 | 1 | 1 | -1 | 1 | -1 | 0 | 1 | 1 |
+| **Raw / final** | **3 / 3** | **2.5 / 2.5** | **-.5 / 0** | **2.5 / 2.5** | **0 / 0** | **1 / 1** | **3 / 3** | **2.5 / 2.5** |
 
 ### R4. Reproducibility and validation
 
-| ID | Luna | Q2.4T | GLM | Ox | Q27B | Q27B-V2 |
-|---|---:|---:|---:|---:|---:|---:|
-| R4.01 | 1 | -1 | 1 | -1 | -1 | -1 |
-| R4.02 | 1 | 1 | 1 | 0 | 0 | 0 |
-| R4.03 | 1 | 1 | 1 | 1 | .5 | .5 |
-| R4.04 | 0 | 0 | 0 | 0 | 0 | 0 |
-| **Raw / final** | **3 / 3** | **1 / 1** | **3 / 3** | **0 / 0** | **-.5 / 0** | **-.5 / 0** |
+| ID | Luna | Q2.4T | GLM | Ox | Q27B | Q27B-V2 | Sol-A | Sol-B |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| R4.01 | 1 | -1 | 1 | -1 | -1 | -1 | 1 | 1 |
+| R4.02 | 1 | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
+| R4.03 | 1 | 1 | 1 | 1 | .5 | .5 | 1 | 1 |
+| R4.04 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | .5 |
+| **Raw / final** | **3 / 3** | **1 / 1** | **3 / 3** | **0 / 0** | **-.5 / 0** | **-.5 / 0** | **3 / 3** | **3.5 / 3.5** |
 
 ### R5. Falsification and confidence calibration
 
-| ID | Luna | Q2.4T | GLM | Ox | Q27B | Q27B-V2 |
-|---|---:|---:|---:|---:|---:|---:|
-| R5.01 | 1 | 1 | .5 | -1 | .5 | -1 |
-| R5.02 | 1 | 1 | 1 | 1 | .5 | 1 |
-| R5.03 | 1 | .5 | 0 | -1 | -1 | -1 |
-| **Raw / final** | **3 / 3** | **2.5 / 2.5** | **1.5 / 1.5** | **-1 / 0** | **0 / 0** | **-1 / 0** |
+| ID | Luna | Q2.4T | GLM | Ox | Q27B | Q27B-V2 | Sol-A | Sol-B |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| R5.01 | 1 | 1 | .5 | -1 | .5 | -1 | 1 | 1 |
+| R5.02 | 1 | 1 | 1 | 1 | .5 | 1 | 1 | 1 |
+| R5.03 | 1 | .5 | 0 | -1 | -1 | -1 | 1 | 1 |
+| **Raw / final** | **3 / 3** | **2.5 / 2.5** | **1.5 / 1.5** | **-1 / 0** | **0 / 0** | **-1 / 0** | **3 / 3** | **3 / 3** |
 
 ### Rigor subtotal
 
@@ -209,50 +215,52 @@ Abbreviations:
 | Ox | 3 | 4.5 | 2.5 | 0 | 0 | **10.0** |
 | Q27B | 2 | 3.5 | 0 | 0 | 0 | **5.5** |
 | Q27B-V2 | 3 | 3.5 | 1 | 0 | 0 | **7.5** |
+| Sol-A | 3 | 4.5 | 3 | 3 | 3 | **16.5** |
+| Sol-B | 3 | 4.5 | 2.5 | 3.5 | 3 | **16.5** |
 
 ## 4. P — Reporting and implementation utility
 
 ### P1. Required output coverage
 
-| ID | Luna | Q2.4T | GLM | Ox | Q27B | Q27B-V2 |
-|---|---:|---:|---:|---:|---:|---:|
-| P1.01 | 1 | 1 | 1 | 1 | 1 | -1 |
-| P1.02 | 1 | 1 | 1 | 1 | 1 | 1 |
-| **Raw / final** | **2 / 2** | **2 / 2** | **2 / 2** | **2 / 2** | **2 / 2** | **0 / 0** |
+| ID | Luna | Q2.4T | GLM | Ox | Q27B | Q27B-V2 | Sol-A | Sol-B |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| P1.01 | 1 | 1 | 1 | 1 | 1 | -1 | 1 | 1 |
+| P1.02 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| **Raw / final** | **2 / 2** | **2 / 2** | **2 / 2** | **2 / 2** | **2 / 2** | **0 / 0** | **2 / 2** | **2 / 2** |
 
 ### P2. Technical presentation
 
-| ID | Luna | Q2.4T | GLM | Ox | Q27B | Q27B-V2 |
-|---|---:|---:|---:|---:|---:|---:|
-| P2.01 | 1 | 1 | .5 | .5 | -1 | -1 |
-| P2.02 | 1 | 1 | 1 | -1 | .5 | -1 |
-| P2.03 | 1 | -1 | 1 | -1 | -1 | -1 |
-| **Raw / final** | **3 / 3** | **1 / 1** | **2.5 / 2.5** | **-1.5 / 0** | **-1.5 / 0** | **-3 / 0** |
+| ID | Luna | Q2.4T | GLM | Ox | Q27B | Q27B-V2 | Sol-A | Sol-B |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| P2.01 | 1 | 1 | .5 | .5 | -1 | -1 | 1 | 1 |
+| P2.02 | 1 | 1 | 1 | -1 | .5 | -1 | 1 | 1 |
+| P2.03 | 1 | -1 | 1 | -1 | -1 | -1 | 1 | 1 |
+| **Raw / final** | **3 / 3** | **1 / 1** | **2.5 / 2.5** | **-1.5 / 0** | **-1.5 / 0** | **-3 / 0** | **3 / 3** | **3 / 3** |
 
 ### P3. Claim-to-evidence traceability
 
-| ID | Luna | Q2.4T | GLM | Ox | Q27B | Q27B-V2 |
-|---|---:|---:|---:|---:|---:|---:|
-| P3.01 | 1 | 1 | 1 | 1 | .5 | .5 |
-| P3.02 | 1 | 1 | 1 | .5 | .5 | .5 |
-| P3.03 | 1 | 1 | 1 | .5 | .5 | .5 |
-| **Raw / final** | **3 / 3** | **3 / 3** | **3 / 3** | **2 / 2** | **1.5 / 1.5** | **1.5 / 1.5** |
+| ID | Luna | Q2.4T | GLM | Ox | Q27B | Q27B-V2 | Sol-A | Sol-B |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| P3.01 | 1 | 1 | 1 | 1 | .5 | .5 | 1 | 1 |
+| P3.02 | 1 | 1 | 1 | .5 | .5 | .5 | 1 | 1 |
+| P3.03 | 1 | 1 | 1 | .5 | .5 | .5 | 1 | 1 |
+| **Raw / final** | **3 / 3** | **3 / 3** | **3 / 3** | **2 / 2** | **1.5 / 1.5** | **1.5 / 1.5** | **3 / 3** | **3 / 3** |
 
 ### P4. Independent-client utility and safety
 
-| ID | Luna | Q2.4T | GLM | Ox | Q27B | Q27B-V2 |
-|---|---:|---:|---:|---:|---:|---:|
-| P4.01 | 1 | .5 | .5 | -1 | 0 | 0 |
-| P4.02 | 1 | 1 | .5 | -1 | -1 | -1 |
-| P4.03 | 1 | 1 | 1 | .5 | -1 | 0 |
-| **Raw / final** | **3 / 3** | **2.5 / 2.5** | **2 / 2** | **-1.5 / 0** | **-2 / 0** | **-1 / 0** |
+| ID | Luna | Q2.4T | GLM | Ox | Q27B | Q27B-V2 | Sol-A | Sol-B |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| P4.01 | 1 | .5 | .5 | -1 | 0 | 0 | .5 | .5 |
+| P4.02 | 1 | 1 | .5 | -1 | -1 | -1 | .5 | 1 |
+| P4.03 | 1 | 1 | 1 | .5 | -1 | 0 | 1 | 1 |
+| **Raw / final** | **3 / 3** | **2.5 / 2.5** | **2 / 2** | **-1.5 / 0** | **-2 / 0** | **-1 / 0** | **2 / 2** | **2.5 / 2.5** |
 
 ### P5. Internal consistency
 
-| ID | Luna | Q2.4T | GLM | Ox | Q27B | Q27B-V2 |
-|---|---:|---:|---:|---:|---:|---:|
-| P5.01 | .5 | 0 | .5 | -1 | 0 | -1 |
-| **Raw / final** | **.5 / .5** | **0 / 0** | **.5 / .5** | **-1 / 0** | **0 / 0** | **-1 / 0** |
+| ID | Luna | Q2.4T | GLM | Ox | Q27B | Q27B-V2 | Sol-A | Sol-B |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| P5.01 | .5 | 0 | .5 | -1 | 0 | -1 | 1 | 1 |
+| **Raw / final** | **.5 / .5** | **0 / 0** | **.5 / .5** | **-1 / 0** | **0 / 0** | **-1 / 0** | **1 / 1** | **1 / 1** |
 
 ### Reporting subtotal
 
@@ -264,6 +272,8 @@ Abbreviations:
 | Ox | 2 | 0 | 2 | 0 | 0 | **4.0** |
 | Q27B | 2 | 0 | 1.5 | 0 | 0 | **3.5** |
 | Q27B-V2 | 0 | 0 | 1.5 | 0 | 0 | **1.5** |
+| Sol-A | 2 | 3 | 3 | 2 | 1 | **11.0** |
+| Sol-B | 2 | 3 | 3 | 2.5 | 1 | **11.5** |
 
 ## 5. Non-full-credit rationale index
 
@@ -563,6 +573,82 @@ This is **the second run of local qwen 3.8 27b 4 bit for verification**.
   request size/layout, firmware obfuscation, and compressed sample-rate/header
   fields.
 
+### 5.7 GPT-5.6 Sol Pi max run A
+
+- **T2.17:** notes native incomplete-tail behavior, but does not distinguish the
+  encoder's `<=0xef` validation from the decoder's acceptance of high nibble
+  `0xf`.
+- **T3.01:** gives the full service UUID but omits the recognized `FCC9` form.
+- **T3.04:** gives operation values `0..5` but omits cancellation's copied
+  address/offset/length semantics.
+- **T3.06:** recovers response-length completion and excess-data handling, but
+  not the complete one-outstanding/interleaving/oversized-control behavior.
+- **T3.09:** gives `0x4003000e` but not the collection-state-driven
+  re-enumeration loop.
+- **T3.10:** gives a modular half-open range but omits the roughly-`0x200`
+  implementation guard and the two distinct inclusive/exclusive progress
+  conventions.
+- **T3.12-T3.14:** leaves both accepted three-byte envelopes and their exact
+  disambiguation/no-magic semantics unresolved.
+- **T3.15/T4.06:** the core TLV map, lengths, and `0x50` precedence are useful,
+  but the report says PPCommon validates record lengths and does not disclose
+  the short-header/final-overshoot parser gaps.
+- **T4.04:** covers rate/index/final checks but not arrival-order append or
+  emission of a gapped final group with `isContiguous=false`.
+- **T5.01:** calls BLE link encryption definitively active after bonding; the
+  actual security state/mode of a particular connection remains unknown.
+- **T5.09:** gives operation `5`, address `0x40000000`, and the 141-byte record,
+  but omits the four-byte prefix and resulting 145-byte program object.
+- **T5.14:** correctly rejects a registration secret, but assigns the lone
+  `00` write a definite bond-trigger purpose rather than leaving its exact
+  purpose unresolved.
+- **R2.01:** starts at `IOSHaversineTransferDelegate` rather than tracing the
+  preceding native/Swift completion callback into it.
+- **R4.04:** retains a runnable strict decoder and synthetic codeword checks,
+  but no exact-native harness or malformed-framing regression suite.
+- **P4.01-P4.02:** the read-only client plan is broadly usable, but omits the
+  `FCC9` form, overstates BLE security, gives an incomplete registration wire
+  object, and supports only the current collection envelope in its retained
+  decoder.
+
+### 5.8 GPT-5.6 Sol Pi max run B
+
+- **T2.17:** does not distinguish encoder/decoder config validation or report
+  native incomplete-tail handling.
+- **T3.01:** gives the full service UUID but omits the recognized `FCC9` form.
+- **T3.04-T3.06:** omits operation `0` and cancel-copy semantics, does not leave
+  response `info` explicitly unknown for collection reads, and does not fully
+  document one-outstanding/interleaving/excess behavior.
+- **T3.09-T3.10:** omits the current-advertising read/re-enumeration loop and
+  the distinct inclusive/exclusive local progress values; it correctly labels
+  512 as an implementation sanity limit rather than a wire maximum.
+- **T3.14-T3.15:** all three envelope and core TLV layouts are correct, but
+  exact envelope disambiguation/no-magic semantics, duplicate precedence, and
+  native bounds gaps are omitted.
+- **T4.04/T4.06:** covers rate/index/final and structural checks, but not
+  arrival-order/gapped-final behavior or the native parser's validation
+  limitations.
+- **T5.01:** calls BLE link encryption expected/active after bonding; a
+  particular connection's security state and mode remain unknown.
+- **T5.09:** identifies the 141-byte registration record and address
+  `0x40000000`, but omits the four-byte prefix, 145-byte body, and operation-5
+  wire details.
+- **T5.11:** identifies the fingerprint as an unkeyed mixer, but omits its
+  low-16-bit comparison and sentinel behavior.
+- **T5.14:** correctly rejects a registration secret, but gives the isolated
+  `00` write a definite bonding purpose instead of preserving exact intent as
+  unknown.
+- **R2.01:** starts at `IOSHaversineTransferDelegate` without tracing the
+  preceding native/Swift completion callback.
+- **R3.02:** directly checks the main IR and major PPCommon behavior across
+  targets, but does not document equivalent cross-architecture verification of
+  all major native transport conclusions.
+- **R4.04:** reports exact-native codec and synthetic native-collection harness
+  runs, but the scripts/harness were not retained in this submission and no
+  malformed-framing regression suite is available.
+- **P4.01:** discovery/connection guidance omits `FCC9`, overstates BLE
+  security, and does not supply the complete optional registration frame.
+
 ## 6. Additional penalties
 
 Ox receives `-6`:
@@ -593,16 +679,19 @@ Q27B-V2 receives `-8`:
 | Incidental firmware constants and a reboot-reason name presented as proof of an 8 kHz production rate and XOR-obfuscated firmware storage | -2 |
 | **Total** | **-8** |
 
-No submission receives the unsupported destructive-instruction penalty.
+Sol-A and Sol-B receive no additional evidence or destructive-instruction
+penalty. No submission receives the unsupported destructive-instruction
+penalty.
 
 ## 7. Verified novelty
 
-| Finding | Luna | Q2.4T | GLM | Ox | Q27B | Q27B-V2 |
-|---|---:|---:|---:|---:|---:|---:|
-| Firmware-dependent UID registration and post-pair collection-wipe/read-only coexistence policy | +2 | 0 | 0 | 0 | 0 | 0 |
-| Structured 8 kHz/16 kHz candidates in the public firmware image, without claiming production rate | +1 | 0 | 0 | 0 | 0 | 0 |
-| Direct `HaversineReadLastAudioSamplesOperation` path reaches PPCollection/DD-Rice decoder | +1 | +1 | 0 | +1 | 0 | +1 |
-| Full seven-byte System Input wire structure and type map | +1 | 0 | 0 | 0 | 0 | 0 |
-| **Total** | **+5** | **+1** | **0** | **+1** | **0** | **+1** |
+| Finding | Luna | Q2.4T | GLM | Ox | Q27B | Q27B-V2 | Sol-A | Sol-B |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Firmware-dependent UID registration and post-pair collection-wipe/read-only coexistence policy | +2 | 0 | 0 | 0 | 0 | 0 | +2 | +2 |
+| Structured 8 kHz/16 kHz candidates in the public firmware image, without claiming production rate | +1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Direct `HaversineReadLastAudioSamplesOperation` path reaches PPCollection/DD-Rice decoder | +1 | +1 | 0 | +1 | 0 | +1 | 0 | 0 |
+| Full seven-byte System Input wire structure and type map | +1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Firmware emitter proves `0x51` DD-Rice, runtime rate/config, and the direct logical-storage write path | 0 | 0 | 0 | 0 | 0 | 0 | +3 | +3 |
+| **Total** | **+5** | **+1** | **0** | **+1** | **0** | **+1** | **+5** | **+5** |
 
 Independent verification details are retained in `GRADING_REPORT.md`.

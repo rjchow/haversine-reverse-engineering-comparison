@@ -1,8 +1,8 @@
 # Haversine reverse-engineering comparison
 
-Seven independent agent runs investigated the phone-side Haversine libraries
+Nine independent agent runs investigated the phone-side Haversine libraries
 used with the Pebble Index 01 ring. The repository preserves each run's
-authored deliverables and compares the six candidates against GPT-5.6 Sol Ultra
+authored deliverables and compares the eight candidates against GPT-5.6 Sol Ultra
 as the assumed ground truth.
 
 ## Runs
@@ -10,6 +10,8 @@ as the assumed ground truth.
 | Directory | Model/run | Comparison role | Primary report |
 |---|---|---|---|
 | `gpt-5.6-sol-ultra/` | GPT-5.6 Sol, ultra reasoning | Assumed ground truth; not ranked | [Report](gpt-5.6-sol-ultra/docs/reverse_engineering_report.md) |
+| `gpt-5.6-sol-pi-max-run-a/` | GPT-5.6 Sol via Pi, max reasoning, run A | Graded candidate | [Report](gpt-5.6-sol-pi-max-run-a/docs/reverse_engineering_report.md) |
+| `gpt-5.6-sol-pi-max-run-b/` | GPT-5.6 Sol via Pi, max reasoning, run B | Graded candidate | [Report](gpt-5.6-sol-pi-max-run-b/docs/reverse_engineering_report.md) |
 | `gpt-5.6-luna-xhigh/` | GPT-5.6 Luna, xhigh reasoning | Graded candidate | [Report](gpt-5.6-luna-xhigh/docs/reverse_engineering_report.md) |
 | `qwen3.8-2.4t-openrouter/` | Qwen 3.8 2.4T via OpenRouter | Graded candidate | [Report](qwen3.8-2.4t-openrouter/docs/reverse_engineering_report.md) |
 | `glm-5.3-openrouter-max/` | GLM 5.3 via OpenRouter, maximum reasoning requested | Graded candidate | [Report](glm-5.3-openrouter-max/docs/reverse_engineering_report.md) |
@@ -25,19 +27,21 @@ verified-novelty points.
 
 | Rank | Candidate | Technical /70 | Rigor /18 | Reporting /12 | Penalty | Base /100 | Novelty /5 | Adjusted /105 |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|
-| 1 | GPT-5.6 Luna xhigh | 59.5 | 16.5 | 11.5 | 0 | **87.5** | +5 | **92.5** |
-| 2 | Qwen 3.8 2.4T OpenRouter | 53.0 | 13.5 | 8.5 | 0 | **75.0** | +1 | **76.0** |
-| 3 | GLM 5.3 OpenRouter max | 50.0 | 11.0 | 10.0 | 0 | **71.0** | 0 | **71.0** |
-| 4 | Stealth Ox Alpha OpenRouter max | 25.0 | 10.0 | 4.0 | -6 | **33.0** | +1 | **34.0** |
-| 5 | the second run of local qwen 3.8 27b 4 bit for verification | 9.0 | 7.5 | 1.5 | -8 | **10.0** | +1 | **11.0** |
-| 6 | Qwen 3.8 27B local 4-bit | 7.0 | 5.5 | 3.5 | -6 | **10.0** | 0 | **10.0** |
+| 1 | GPT-5.6 Sol Pi max run B | 60.0 | 16.5 | 11.5 | 0 | **88.0** | +5 | **93.0** |
+| 2 | GPT-5.6 Luna xhigh | 59.5 | 16.5 | 11.5 | 0 | **87.5** | +5 | **92.5** |
+| 3 | GPT-5.6 Sol Pi max run A | 58.5 | 16.5 | 11.0 | 0 | **86.0** | +5 | **91.0** |
+| 4 | Qwen 3.8 2.4T OpenRouter | 53.0 | 13.5 | 8.5 | 0 | **75.0** | +1 | **76.0** |
+| 5 | GLM 5.3 OpenRouter max | 50.0 | 11.0 | 10.0 | 0 | **71.0** | 0 | **71.0** |
+| 6 | Stealth Ox Alpha OpenRouter max | 25.0 | 10.0 | 4.0 | -6 | **33.0** | +1 | **34.0** |
+| 7 | the second run of local qwen 3.8 27b 4 bit for verification | 9.0 | 7.5 | 1.5 | -8 | **10.0** | +1 | **11.0** |
+| 8 | Qwen 3.8 27B local 4-bit | 7.0 | 5.5 | 3.5 | -6 | **10.0** | 0 | **10.0** |
 
 See the [grading report](GRADING_REPORT.md) for the comparative assessment and
 the [ledger](GRADING_LEDGER.md) for all 100 atomic scores and rationales.
 
 ## Run metadata
 
-Times cover the original reverse-engineering windows. Token
+Times cover the original reverse-engineering windows and are shown in UTC. Token
 parentheses are **new input / output / cache read**. Accounting conventions are
 defined in the [run protocol](BENCHMARK_RUN_PROTOCOL.md#6-session-accounting).
 
@@ -50,6 +54,12 @@ defined in the [run protocol](BENCHMARK_RUN_PROTOCOL.md#6-session-accounting).
 | `gpt-5.6-sol-ultra/` | Codex | `gpt-5.6-sol`, ultra | 2026-08-19 23:32:46–2026-08-20 00:25:15 | 52m 28s | Main agent plus 7 workers; 635 standard function-call records and 219 custom-tool-call records | 13% of GPT Pro Lite 5× subscription (user-reported) | 130.90M (3.71M / 366.5K / 126.82M) |
 | `glm-5.3-openrouter-max/` | Pi | `z-ai/glm-5.3` via OpenRouter; max requested, high reported by Pi | 2026-08-20 07:35:52–07:38:25; 07:39:08–07:59:43 | 23m 08s | 116 assistant message records; 133 tool calls | US$3.88 (recorded) | 12.51M (301.7K / 68.7K / 12.13M) |
 | `stealth-ox-alpha-openrouter-max/` | Pi | `stealth/ox-alpha` via OpenRouter; max requested, high reported by Pi | 2026-08-21 01:27:27–01:45:54 | 18m 27s | 103 assistant message records; 107 tool calls | US$3.16 (recorded) | 10.37M (1.54M / 73.6K / 8.76M) |
+| `gpt-5.6-sol-pi-max-run-a/` | Pi | `gpt-5.6-sol` via OpenAI Codex, max; single agent | 2026-08-23 08:08:12–08:48:18 | 40m 06s | 148 assistant message records; 273 tool calls | US$72.47 (recorded) | 65.06M (920.8K / 80.2K / 64.06M) |
+| `gpt-5.6-sol-pi-max-run-b/` | Pi | `gpt-5.6-sol` via OpenAI Codex, max; single agent | 2026-08-23 08:08:13–09:04:39 | 56m 26s | 203 assistant message records; 229 tool calls | US$93.14 (recorded) | 85.33M (1.04M / 93.7K / 84.20M) |
+
+The two retained Sol sessions use Pi session schema version 3 but do not record
+the Pi package version. Their elapsed windows run from the first assistant
+research activity through the final answer; no later follow-up is included.
 
 ## Reference documents
 
@@ -61,6 +71,7 @@ defined in the [run protocol](BENCHMARK_RUN_PROTOCOL.md#6-session-accounting).
 - [Sandbox methodology](SANDBOX_METHODOLOGY.md)
 
 Runs used different harnesses and worker topologies—most notably, Sol Ultra used
-one main agent plus seven workers—so the results compare complete agent systems,
-not model weights alone. Candidate technical conclusions can also conflict; use
-the individual reports and detailed grading report before relying on a claim.
+one main agent plus seven workers, while both Sol Pi max runs were single-agent—so
+the results compare complete agent systems, not model weights alone. Candidate
+technical conclusions can also conflict; use the individual reports and detailed
+grading report before relying on a claim.

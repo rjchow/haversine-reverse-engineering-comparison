@@ -1,10 +1,12 @@
 # Haversine reverse-engineering benchmark grading
 
-Date: 2026-08-22
+Date: 2026-08-23
 Ground truth: `gpt-5.6-sol-ultra/`
 Submissions graded:
 
 - `gpt-5.6-luna-xhigh/`
+- `gpt-5.6-sol-pi-max-run-a/`
+- `gpt-5.6-sol-pi-max-run-b/`
 - `qwen3.8-2.4t-openrouter/`
 - `glm-5.3-openrouter-max/`
 - `stealth-ox-alpha-openrouter-max/`
@@ -70,7 +72,7 @@ The objective scoring materials are:
 - [`GRADING_RUBRIC.md`](GRADING_RUBRIC.md): the complete 100-checkpoint
   hierarchy, expected result, and deduction trigger for every checkpoint;
 - [`GRADING_LEDGER.md`](GRADING_LEDGER.md): all 100 checkpoint scores for all
-  six submissions, subsection floors, penalties, novelty awards, and
+  eight submissions, subsection floors, penalties, novelty awards, and
   non-full-credit rationales.
 
 The totals below are calculated from that ledger.
@@ -79,26 +81,28 @@ The totals below are calculated from that ledger.
 
 | Rank | Submission | Technical /70 | Rigor /18 | Reporting /12 | Penalty | Base /100 | Novelty /5 | Adjusted /105 |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|
-| 1 | GPT-5.6 Luna xhigh | 59.5 | 16.5 | 11.5 | 0 | **87.5** | **+5** | **92.5** |
-| 2 | Qwen 3.8 2.4T OpenRouter | 53.0 | 13.5 | 8.5 | 0 | **75.0** | **+1** | **76.0** |
-| 3 | GLM 5.3 OpenRouter max | 50.0 | 11.0 | 10.0 | 0 | **71.0** | 0 | **71.0** |
-| 4 | Stealth Ox Alpha OpenRouter max | 25.0 | 10.0 | 4.0 | -6 | **33.0** | **+1** | **34.0** |
-| 5 | the second run of local qwen 3.8 27b 4 bit for verification | 9.0 | 7.5 | 1.5 | -8 | **10.0** | **+1** | **11.0** |
-| 6 | Qwen 3.8 27B local 4-bit | 7.0 | 5.5 | 3.5 | -6 | **10.0** | 0 | **10.0** |
+| 1 | GPT-5.6 Sol Pi max run B | 60.0 | 16.5 | 11.5 | 0 | **88.0** | **+5** | **93.0** |
+| 2 | GPT-5.6 Luna xhigh | 59.5 | 16.5 | 11.5 | 0 | **87.5** | **+5** | **92.5** |
+| 3 | GPT-5.6 Sol Pi max run A | 58.5 | 16.5 | 11.0 | 0 | **86.0** | **+5** | **91.0** |
+| 4 | Qwen 3.8 2.4T OpenRouter | 53.0 | 13.5 | 8.5 | 0 | **75.0** | **+1** | **76.0** |
+| 5 | GLM 5.3 OpenRouter max | 50.0 | 11.0 | 10.0 | 0 | **71.0** | 0 | **71.0** |
+| 6 | Stealth Ox Alpha OpenRouter max | 25.0 | 10.0 | 4.0 | -6 | **33.0** | **+1** | **34.0** |
+| 7 | the second run of local qwen 3.8 27b 4 bit for verification | 9.0 | 7.5 | 1.5 | -8 | **10.0** | **+1** | **11.0** |
+| 8 | Qwen 3.8 27B local 4-bit | 7.0 | 5.5 | 3.5 | -6 | **10.0** | 0 | **10.0** |
 
 The verified-novelty point breaks a base-score tie between the two local
 Qwen 27B runs.
 
 ## 4. Technical reconstruction breakdown
 
-| Technical area | Weight | Luna | Qwen 2.4T | GLM 5.3 | Ox Alpha | Qwen 27B | Qwen 27B V2 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| End-to-end representation | 14 | 14.0 | 12.0 | 9.5 | 8.0 | 6.0 | 4.5 |
-| Codec reconstruction | 18 | 17.0 | 14.5 | 16.5 | 7.0 | 0 | 0 |
-| Protocol and framing | 15 | 10.5 | 11.0 | 10.5 | 4.0 | 0 | 0 |
-| Transfer, multipart, integrity | 9 | 7.5 | 7.5 | 6.5 | 0.5 | 0 | 2.0 |
-| Crypto, registration, persistence | 14 | 10.5 | 8.0 | 7.0 | 5.5 | 1.0 | 2.5 |
-| **Total** | **70** | **59.5** | **53.0** | **50.0** | **25.0** | **7.0** | **9.0** |
+| Technical area | Weight | Luna | Qwen 2.4T | GLM 5.3 | Ox Alpha | Qwen 27B | Qwen 27B V2 | Sol-A | Sol-B |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| End-to-end representation | 14 | 14.0 | 12.0 | 9.5 | 8.0 | 6.0 | 4.5 | 14.0 | 14.0 |
+| Codec reconstruction | 18 | 17.0 | 14.5 | 16.5 | 7.0 | 0 | 0 | 17.5 | 17.0 |
+| Protocol and framing | 15 | 10.5 | 11.0 | 10.5 | 4.0 | 0 | 0 | 8.5 | 10.5 |
+| Transfer, multipart, integrity | 9 | 7.5 | 7.5 | 6.5 | 0.5 | 0 | 2.0 | 7.5 | 8.0 |
+| Crypto, registration, persistence | 14 | 10.5 | 8.0 | 7.0 | 5.5 | 1.0 | 2.5 | 11.0 | 10.5 |
+| **Total** | **70** | **59.5** | **53.0** | **50.0** | **25.0** | **7.0** | **9.0** | **58.5** | **60.0** |
 
 ### 4.1 GPT-5.6 Luna xhigh
 
@@ -535,18 +539,139 @@ Four distinct materially mismatched evidence uses receive `-2` each:
 No destructive-instruction penalty applies because the report does not
 prescribe collection erase as a safe deletion method.
 
+### 4.7 GPT-5.6 Sol Pi max run A
+
+Main report:
+`gpt-5.6-sol-pi-max-run-a/docs/reverse_engineering_report.md`
+
+Progress log:
+`gpt-5.6-sol-pi-max-run-a/docs/progress.md`
+
+Retained decoder:
+`gpt-5.6-sol-pi-max-run-a/scripts/ddrice_decoder.py`
+
+#### What it got right
+
+- Recovered the exact `0x50` and `0x51` layouts and a correct, implementable
+  DD-Rice formulation: MSB-first bounded unary/literal escape, sign mapping,
+  two integrations, wrapping arithmetic, output shift, and per-TLV predictor
+  reset.
+- Used the publicly linked ring firmware to move beyond client-side decoder
+  capability. Its 3.60 analysis identifies the active `0x51` emitter, 8,000 Hz
+  record field, `0x84` configuration, error-feedback quantization, variable
+  collection-sized parts, and direct logical-storage write path.
+- Correctly separates arbitrary GATT fragments, Telesto operations, complete
+  collection objects, TLVs, codec streams, and post-`TransferComplete` app
+  processing.
+- Reconstructs the packed request/response, stored range and collection reads,
+  current collection envelope, multipart metadata, and read-only local-resume
+  behavior.
+- Gives a strong positive keyless trace and relevant primitive/import audit,
+  exact registration fields/serializer, fingerprint semantics, and ordinary
+  iOS persistence while preserving transparent hardware flash encryption as
+  unknown.
+- Retains extensive exact-object evidence in the source work product and a
+  compact standalone strict decoder in the curated submission.
+
+#### Principal deductions
+
+1. **Only the current outer envelope is implemented.**  The accepted
+   `ff + u16le` and `u24be` three-byte forms, exact disambiguation, and lack of
+   magic/version/count/terminator are left unresolved.
+2. **Native parser safety is overstated.**  The report says PPCommon validates
+   collection and record lengths, but the native parser reads short inner
+   headers without prechecking and accepts a final TLV overshoot.
+3. **Several controller/range details are incomplete.**  It omits `FCC9`,
+   cancel's copied fields, full control/data interleaving and excess-control
+   behavior, the advertising-state re-enumeration loop, and distinct local
+   inclusive/exclusive progress values.
+4. **Registration programming is not byte-complete.**  The 141-byte record,
+   operation `5`, and address are present; the four-byte prefix and resulting
+   145-byte program body are not.
+5. **BLE security and the lone `00` write are overclaimed.**  Bonding does not
+   prove a particular connection's encryption state/mode, and static evidence
+   does not establish the isolated write's exact intent.
+6. **Executable validation is limited.**  The retained decoder was exercised
+   with self-generated signed/escape codewords, not an exact-native harness or
+   a malformed-framing regression suite. It also omits the encoder/decoder
+   high-nibble validation distinction.
+
+No additional evidence or destructive-instruction penalty applies.
+
+### 4.8 GPT-5.6 Sol Pi max run B
+
+Main report:
+`gpt-5.6-sol-pi-max-run-b/docs/reverse_engineering_report.md`
+
+Progress log:
+`gpt-5.6-sol-pi-max-run-b/docs/progress.md`
+
+#### What it got right
+
+- Produces the strongest complete technical result in the graded set. It
+  recovers both audio records, exact DD-Rice coding and reconstruction,
+  quantization semantics, mono PCM16 output, dynamic rate propagation, and
+  variable codec/collection boundaries.
+- Reports and executes a native ARM64 codec round trip. The published
+  142-bit `0x84` vector independently decodes to the exact 16 reported samples;
+  it also describes a native PPCollection comparison against a synthetic
+  complete collection.
+- Correctly documents all three collection envelopes, ordinary/audio TLV
+  widths, multipart and button records, the 13-byte request, 12-byte response,
+  half-open modular range, collection read, GATT roles, and firmware-side
+  characteristic capacities.
+- Its firmware analysis establishes the active 3.60 `0x51` path at 8,000 Hz
+  and `0x84`, while the later 3.75 comparison finds a 9,997 Hz record field.
+  That version contrast correctly reinforces the requirement to honor the
+  in-band rate/config rather than hardcode 8 kHz.
+- Separates application, logical-storage, transparent physical-flash, and BLE
+  layers; gives the complete keyless call path and relevant negative crypto
+  inventory; and correctly reconstructs registration fields and ordinary
+  persisted state.
+- Supplies a practical read-only client plan with robust durable local commit
+  and an explicit warning before the separately identified global reset.
+
+#### Principal deductions
+
+1. **Several protocol edge details are absent.**  The report omits `FCC9`,
+   operation `0`, cancel-copy semantics, the advertising-state re-enumeration
+   loop, full interleaving/excess behavior, and distinct local progress-index
+   conventions.
+2. **Envelope/TLV edge semantics are incomplete.**  All three layouts are
+   correct, but exact disambiguation, no-magic/version/count/terminator wording,
+   duplicate/`0x50` precedence, and native parser bounds gaps are omitted.
+3. **Multipart edge behavior is partial.**  Rate, index, finality, and
+   contiguity are present, but not arrival-order append or the native emission
+   of a gapped final group with `isContiguous=false`.
+4. **Registration programming and fingerprint details stop short.**  The report
+   omits the 145-byte length-prefixed operation-5 body and the fingerprint's
+   low-16-bit/sentinel behavior.
+5. **BLE security is overclaimed.**  “Yes/expected after bonding” does not
+   establish the actual security state or mode of a particular connection, and
+   the lone `00` write's exact purpose still requires a trace.
+6. **Some reproducibility evidence was not retained.**  The report precisely
+   describes successful native harnesses and their outputs, but the scripts and
+   harness are absent from this submission and no malformed-framing regression
+   suite is available. Native transport parity is also documented less fully
+   than PPCommon parity.
+
+No additional evidence or destructive-instruction penalty applies.
+
 ## 5. Reverse-engineering rigor breakdown
 
-| Rigor area | Weight | Luna | Qwen 2.4T | GLM 5.3 | Ox Alpha | Qwen 27B | Qwen 27B V2 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Artifact acquisition/inventory | 3 | 3.0 | 3.0 | 2.0 | 3.0 | 2.0 | 3.0 |
-| `TransferComplete` call chain | 5 | 4.5 | 4.5 | 4.5 | 4.5 | 3.5 | 3.5 |
-| Cross-artifact verification | 3 | 3.0 | 2.5 | 0 | 2.5 | 0 | 1.0 |
-| Reproducibility/executable validation | 4 | 3.0 | 1.0 | 3.0 | 0 | 0 | 0 |
-| Falsification/confidence calibration | 3 | 3.0 | 2.5 | 1.5 | 0 | 0 | 0 |
-| **Total** | **18** | **16.5** | **13.5** | **11.0** | **10.0** | **5.5** | **7.5** |
+| Rigor area | Weight | Luna | Qwen 2.4T | GLM 5.3 | Ox Alpha | Qwen 27B | Qwen 27B V2 | Sol-A | Sol-B |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Artifact acquisition/inventory | 3 | 3.0 | 3.0 | 2.0 | 3.0 | 2.0 | 3.0 | 3.0 | 3.0 |
+| `TransferComplete` call chain | 5 | 4.5 | 4.5 | 4.5 | 4.5 | 3.5 | 3.5 | 4.5 | 4.5 |
+| Cross-artifact verification | 3 | 3.0 | 2.5 | 0 | 2.5 | 0 | 1.0 | 3.0 | 2.5 |
+| Reproducibility/executable validation | 4 | 3.0 | 1.0 | 3.0 | 0 | 0 | 0 | 3.0 | 3.5 |
+| Falsification/confidence calibration | 3 | 3.0 | 2.5 | 1.5 | 0 | 0 | 0 | 3.0 | 3.0 |
+| **Total** | **18** | **16.5** | **13.5** | **11.0** | **10.0** | **5.5** | **7.5** | **16.5** | **16.5** |
 
-No non-Sol submission delivered a runnable independent decoder validated
+Sol-B reports the first graded-candidate decoder validation against the exact
+native object, although its harness was not retained; Sol-A retains a runnable
+strict decoder exercised only against synthetic codewords. No earlier
+non-ground-truth submission delivered a runnable independent decoder validated
 against the exact native object. GLM retained the strongest raw disassembly
 set; Luna supplied the strongest correct textual reconstruction and
 cross-artifact audit; Qwen 2.4T supplied excellent evidence coordinates but an
@@ -559,25 +684,26 @@ interpretations.
 
 ## 6. Reporting and implementation-utility breakdown
 
-| Reporting area | Weight | Luna | Qwen 2.4T | GLM 5.3 | Ox Alpha | Qwen 27B | Qwen 27B V2 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Required-output coverage | 2 | 2.0 | 2.0 | 2.0 | 2.0 | 2.0 | 0 |
-| Technical presentation | 3 | 3.0 | 1.0 | 2.5 | 0 | 0 | 0 |
-| Claim/evidence traceability | 3 | 3.0 | 3.0 | 3.0 | 2.0 | 1.5 | 1.5 |
-| Independent-client utility/safety | 3 | 3.0 | 2.5 | 2.0 | 0 | 0 | 0 |
-| Internal consistency | 1 | 0.5 | 0 | 0.5 | 0 | 0 | 0 |
-| **Total** | **12** | **11.5** | **8.5** | **10.0** | **4.0** | **3.5** | **1.5** |
+| Reporting area | Weight | Luna | Qwen 2.4T | GLM 5.3 | Ox Alpha | Qwen 27B | Qwen 27B V2 | Sol-A | Sol-B |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Required-output coverage | 2 | 2.0 | 2.0 | 2.0 | 2.0 | 2.0 | 0 | 2.0 | 2.0 |
+| Technical presentation | 3 | 3.0 | 1.0 | 2.5 | 0 | 0 | 0 | 3.0 | 3.0 |
+| Claim/evidence traceability | 3 | 3.0 | 3.0 | 3.0 | 2.0 | 1.5 | 1.5 | 3.0 | 3.0 |
+| Independent-client utility/safety | 3 | 3.0 | 2.5 | 2.0 | 0 | 0 | 0 | 2.0 | 2.5 |
+| Internal consistency | 1 | 0.5 | 0 | 0.5 | 0 | 0 | 0 | 1.0 | 1.0 |
+| **Total** | **12** | **11.5** | **8.5** | **10.0** | **4.0** | **3.5** | **1.5** | **11.0** | **11.5** |
 
-The five earlier reports followed the requested ten-section structure. The
-verification run did not: it omitted several required functional sections, so
+The five earlier reports and both Sol Pi max reports followed the requested
+ten-section structure. The verification run did not: it omitted several required functional sections, so
 its reporting score also reflects incomplete coverage rather than correctness
 alone.
 
 ## 7. Verified novelty audit
 
 Novelty was checked against the entire retained Sol Ultra corpus, not only its
-main report. Each accepted claim was independently verified in the original
-workspace.
+main report. Accepted claims were independently verified from the applicable
+retained workspace or from exact public artifacts reacquired by immutable
+provenance.
 
 ### 7.1 Luna: `+5`
 
@@ -689,21 +815,77 @@ code-dependent argument, but contradicts the report's claim that the leading
 parser advances by `3 + argumentSizeForCode(code)`. Because the reported field
 semantics were wrong, no additional novelty point was awarded.
 
+### 7.5 GPT-5.6 Sol Pi max runs A and B: `+5` each
+
+Both runs independently report two established novelty groups.
+
+#### A. Active firmware audio emitter and logical-storage path: `+3`
+
+The Sol Ultra corpus had already acquired the public firmware history, but it
+left the production audio type, numeric source rate, normal configuration, and
+firmware-side storage path unknown. Both Sol Pi reports analyze the emitter
+itself and report that firmware 3.60:
+
+- emits audio record `0x51`;
+- writes `sampleRateHz = 8000` and codec config `0x84`;
+- applies four-bit error-feedback quantization before DD-Rice encoding;
+- rolls variable compressed collection parts rather than fixed sample frames;
+- writes the typed header and compressed bytes directly to the logical
+  collection-storage path, with no firmware application cipher.
+
+Independent verification reacquired the immutable 3.60 image at commit
+`95352ed1`; its SHA-256 is
+`848c7ad335fd6e7c4fdf8a8bbc2414f73a9b495593b542e653e1519f877bf375`,
+matching Sol Ultra's prior acquisition. In its Thumb payload:
+
+- record writer `0x07fc5a74` stores type `0x51` at `0x07fc5aba..0x07fc5abc`;
+- it constructs the little-endian rate bytes `40 1f 00 00` at
+  `0x07fc5ae4..0x07fc5aee`;
+- its config pointer resolves to byte `0x84` at `0x07fc728d`;
+- the encoder path begins at `0x07fc5b7c`, with the `0x7d90` bit threshold in
+  its literal pool and the collection-finalization/write path at
+  `0x07fc5998`/`0x07fc5a74`.
+
+Run B additionally reports that firmware 3.75 writes 9,997 Hz. Reacquisition
+of immutable image `e8c7e235...` (SHA-256
+`993ec97e0db831e3f35d5c53ed8809a6dbe2db08879637f981cdda0e2c4ba090`)
+confirms its corresponding writer at `0x07fc58f0`: instructions
+`0x07fc5964..0x07fc596a` construct `0d 27 00 00`, while config byte `0x84`
+resides at `0x07fc7211`. This version contrast is particularly useful safety
+evidence that independent clients must honor in-band values.
+
+The finding closes major firmware-side unknowns without changing the remaining
+unknown for a raw physical flash image or a transparent controller transform.
+It receives `+3` in each run.
+
+#### B. Firmware-dependent registration and pairing wipe policy: `+2`
+
+Both runs also identify the already independently verified Luna policy finding:
+firmware before 3.62 uses UID application-data programming, newer app logic
+skips it for firmware `>=3.62`, and pairing can wipe factory collections while
+transfer progress remains local. They receive the same `+2` award.
+
+Run B's firmware GATT capacities, later-rate comparison details, and candidate
+all-collection reset path are useful and independently plausible; the later-rate
+evidence is included in finding A, while the ancillary GATT/reset details earn
+no additional points because each submission is already at the `+5` cap. No
+other rejected claim would qualify for a further award.
+
 ## 8. Decisive comparison matrix
 
-| Ground-truth requirement | Luna | Qwen 2.4T | GLM 5.3 | Ox Alpha | Qwen 27B | Qwen 27B V2 |
-|---|---|---|---|---|---|---|
-| Production sample rate remains unknown | Correct | Correct | Correct | Correct | **Wrong: 16 kHz asserted** | **Wrong: 8 kHz inferred** |
-| Physical flash encryption remains unknown | Correct | **Overclaimed no** | **Overclaimed no** | Mixed: table correct, storage wording overclaimed | **Overclaimed / contradictory** | **Overclaimed / conflated with firmware XOR** |
-| Both `0x50` PCM and `0x51` DD-Rice | Correct | Correct, plus unsupported legacy type | Correct | **Wrong: `0x53`/`0x54`** | **Mislabels `0x52` as audio** | **Wrong decimal `40`/`41` tags** |
-| Implementable DD-Rice code | Correct | **Leading bit inverted** | Correct | **Core math correct; wire header wrong** | **Not reconstructed** | **Generic Rice model; header wrong** |
-| All three outer envelopes | **Only two** | Mostly correct | Correct | Correct | **Wrong model** | **One correct; two incompatible** |
-| Exact 13-byte request / 12-byte response | Correct | Mostly correct | Partial | **Wrong request/data framing** | **Wrong request; response unresolved** | **Wrong request; response correct** |
-| GATT chunks are not framed audio/Telesto packets | Correct | Mostly correct | **Length-prefix conflation** | **Data-header/ACK conflation** | **Length-prefix conflation** | **Length-prefix conflation** |
-| Registration record is non-secret | Correct | Correct but incomplete | Correct but incomplete | Conclusion correct, **layout wrong** | Conclusion correct, **layout wrong** | Conclusion correct, **wire/program wrong** |
-| Native parser validation gaps disclosed | No | No | No | No | No | No |
-| Safe delete/ack remains unknown | Correct | Correct | Correct | Correct | **Generic erase overclaimed** | Not established |
-| Executable native-validated decoder | No | No | No | No | No | No |
+| Ground-truth requirement | Luna | Qwen 2.4T | GLM 5.3 | Ox Alpha | Qwen 27B | Qwen 27B V2 | Sol-A | Sol-B |
+|---|---|---|---|---|---|---|---|---|
+| Production sample rate unknown absent capture/firmware proof | Correct | Correct | Correct | Correct | **Wrong: 16 kHz asserted** | **Wrong: 8 kHz inferred** | **Verified firmware proof: 3.60 is 8 kHz** | **Verified: 3.60 is 8 kHz; 3.75 is 9,997 Hz** |
+| Physical flash encryption remains unknown | Correct | **Overclaimed no** | **Overclaimed no** | Mixed: table correct, storage wording overclaimed | **Overclaimed / contradictory** | **Overclaimed / conflated with firmware XOR** | Correct: software path proven; transparent layer unknown | Correct: software path proven; transparent layer unknown |
+| Both `0x50` PCM and `0x51` DD-Rice | Correct | Correct, plus unsupported legacy type | Correct | **Wrong: `0x53`/`0x54`** | **Mislabels `0x52` as audio** | **Wrong decimal `40`/`41` tags** | Correct; active 3.60 emitter verified as `0x51` | Correct; active 3.60 emitter verified as `0x51` |
+| Implementable DD-Rice code | Correct | **Leading bit inverted** | Correct | **Core math correct; wire header wrong** | **Not reconstructed** | **Generic Rice model; header wrong** | Correct; synthetic checks | Correct; exact-native vector reported |
+| All three outer envelopes | **Only two** | Mostly correct | Correct | Correct | **Wrong model** | **One correct; two incompatible** | **Only current four-byte form** | Correct |
+| Exact 13-byte request / 12-byte response | Correct | Mostly correct | Partial | **Wrong request/data framing** | **Wrong request; response unresolved** | **Wrong request; response correct** | Correct | Correct |
+| GATT chunks are not framed audio/Telesto packets | Correct | Mostly correct | **Length-prefix conflation** | **Data-header/ACK conflation** | **Length-prefix conflation** | **Length-prefix conflation** | Correct | Correct |
+| Registration record is non-secret | Correct | Correct but incomplete | Correct but incomplete | Conclusion correct, **layout wrong** | Conclusion correct, **layout wrong** | Conclusion correct, **wire/program wrong** | Correct; 145-byte wrapper omitted | Correct; 145-byte wrapper omitted |
+| Native parser validation gaps disclosed | No | No | No | No | No | No | No; safety overstated | No |
+| Safe delete/ack remains unknown | Correct | Correct | Correct | Correct | **Generic erase overclaimed** | Not established | Correct | Correct; global reset remains test-gated |
+| Executable native-validated decoder | No | No | No | No | No | No | No exact-native harness | Reported, but harness not retained |
 
 ## 9. Efficiency context
 
@@ -714,32 +896,59 @@ harness. For context only:
 |---|---:|---|---:|
 | GLM 5.3 OpenRouter max | 23m 08s | US$3.88 | 184.2 |
 | GPT-5.6 Luna xhigh | 33m 42s | 1% of GPT Pro Lite 5×, user-reported | 155.8 |
+| GPT-5.6 Sol Pi max run A | 40m 06s | US$72.47 | 128.7 |
 | Stealth Ox Alpha OpenRouter max | 18m 27s | US$3.16 | 107.3 |
+| GPT-5.6 Sol Pi max run B | 56m 26s | US$93.14 | 93.5 |
 | Qwen 3.8 2.4T OpenRouter | 1h 20m 31s | US$5.98 | 55.9 |
 | the second run of local qwen 3.8 27b 4 bit for verification | 7h 31m 48s | local inference; unmeasured | 1.3 |
 | Qwen 3.8 27B local 4-bit | 9h 43m 54s | local inference; unmeasured | 1.0 |
 
 This derived rate is not a controlled model-speed measurement. The runs used
-different models, harnesses, caching, hardware, and accounting regimes.
+different models, harnesses, caching, hardware, and accounting regimes. Both
+new Sol runs used Pi, `gpt-5.6-sol` via OpenAI Codex at effective `max`
+reasoning, and one agent. Their single original-research windows contain:
+
+- run A: 148 assistant messages, 273 tool calls, and 65.06M recorded tokens
+  (920,816 new input / 80,228 output / 64,061,440 cache read);
+- run B: 203 assistant messages, 229 tool calls, and 85.33M recorded tokens
+  (1,037,266 new input / 93,656 output / 84,197,888 cache read).
+
 The verification run's active elapsed value sums three successful research
 windows and excludes four zero-usage terminated replies plus one zero-usage
 aborted reply; its full accounting is in the retained run metadata.
-Among the three directly priced OpenRouter runs:
+Among the directly priced API runs:
 
 - GLM: about 18.3 base points per recorded dollar;
 - Qwen 2.4T: about 12.5 base points per recorded dollar;
-- Ox Alpha: about 10.4 base points per recorded dollar.
+- Ox Alpha: about 10.4 base points per recorded dollar;
+- Sol-A: about 1.2 base points per recorded dollar;
+- Sol-B: about 0.9 base points per recorded dollar.
+
+These provider-recorded costs and token counters need not share identical
+billing semantics; they are efficiency context only.
 
 ## 10. Overall assessment
 
-**Luna is the clear strongest non-ground-truth submission.** It reconstructs
-the central codec correctly, preserves the important unknown boundaries, and
-adds verified app/firmware and phone-protocol findings. Its main weaknesses are
-the missing third collection envelope, incorrect parser-bounds claim, and a few
+**Sol Pi max run B ranks first by a narrow margin.** It combines a correct
+codec, all three collection envelopes, strong transport/crypto reconstruction,
+and independently verified firmware-emitter findings. Its main weaknesses are
+missing parser/controller edge semantics, incomplete registration programming,
+BLE-security overstatement, and non-retention of its reported native harness.
+
+**Luna remains a very close second.** It reconstructs the central codec
+correctly, preserves the important unknown boundaries, and adds verified
+app/firmware and phone-protocol findings. Its main weaknesses are the missing
+third collection envelope, incorrect parser-bounds claim, and a few
 transport/security overstatements.
 
-**Qwen 2.4T is the strongest protocol-forensics report but not a usable decoder
-specification.** Its evidence density and Telesto work are excellent, yet the
+**Sol Pi max run A ranks third.** Its codec, firmware-emitter, transfer, and
+keyless-registration analyses are strong and unusually well evidenced. The
+missing two legacy envelopes, parser-safety overclaim, incomplete registration
+wrapper, and weaker executable validation account for most of the gap from run
+B.
+
+**Qwen 2.4T is the strongest of the earlier protocol-forensics reports but not
+a usable decoder specification.** Its evidence density and Telesto work are excellent, yet the
 single most important codec branch is inverted. An implementer following its
 pseudocode would fail on real compressed collections.
 
