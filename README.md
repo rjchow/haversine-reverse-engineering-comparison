@@ -1,8 +1,8 @@
 # Haversine reverse-engineering comparison
 
-Ten independent agent runs investigated the phone-side Haversine libraries
+Eleven independent agent runs investigated the phone-side Haversine libraries
 used with the Pebble Index 01 ring. The repository preserves each run's
-authored deliverables and compares the nine candidates against GPT-5.6 Sol
+authored deliverables and compares the ten candidates against GPT-5.6 Sol
 Ultra as the assumed ground truth.
 
 ## Runs
@@ -19,6 +19,7 @@ Ultra as the assumed ground truth.
 | `qwen3.8-27b-local-4bit/` | Qwen 3.8 27B, local 4-bit quantization | Graded candidate | [Report](qwen3.8-27b-local-4bit/docs/reverse_engineering_report.md) |
 | `qwen3.8-27b-local-4bit-verification-2/` | **the second run of local qwen 3.8 27b 4 bit for verification** (`qwen38-27b-optimized`, xhigh) | Graded candidate | [Report](qwen3.8-27b-local-4bit-verification-2/docs/reverse_engineering_report.md); [metadata](qwen3.8-27b-local-4bit-verification-2/docs/run_metadata.md) |
 | `qwen3.8-27b-local-4bit-codex-xhigh/` | Qwen 3.8 27B, local 4-bit quantization, via Codex, xhigh | Graded candidate | [Report](qwen3.8-27b-local-4bit-codex-xhigh/docs/reverse_engineering_report.md); [metadata](qwen3.8-27b-local-4bit-codex-xhigh/docs/run_metadata.md) |
+| `qwen3.8-27b-local-4bit-claude-ultracode/` | Qwen 3.8 27B, local 4-bit quantization, via Claude Code with ultracode and a focused RE skill | Graded candidate | [Report](qwen3.8-27b-local-4bit-claude-ultracode/docs/reverse_engineering_report.md); [metadata](qwen3.8-27b-local-4bit-claude-ultracode/docs/run_metadata.md); [grade](qwen3.8-27b-local-4bit-claude-ultracode/docs/grading_report.md) |
 
 ## Grading results
 
@@ -37,6 +38,7 @@ verified-novelty points.
 | 7 | Qwen 3.8 27B local 4-bit via Codex, xhigh | 16.0 | 6.0 | 4.0 | -6 | **20.0** | +1 | **21.0** |
 | 8 | the second run of local qwen 3.8 27b 4 bit for verification | 9.0 | 7.5 | 1.5 | -8 | **10.0** | +1 | **11.0** |
 | 9 | Qwen 3.8 27B local 4-bit | 7.0 | 5.5 | 3.5 | -6 | **10.0** | 0 | **10.0** |
+| 10 | Qwen 3.8 27B local 4-bit via Claude Code, ultracode | 3.5 | 2.0 | 1.5 | -4 | **3.0** | 0 | **3.0** |
 
 See the [grading report](GRADING_REPORT.md) for the comparative assessment and
 the [ledger](GRADING_LEDGER.md) for all 100 atomic scores and rationales.
@@ -59,6 +61,7 @@ defined in the [run protocol](BENCHMARK_RUN_PROTOCOL.md#6-session-accounting).
 | `gpt-5.6-sol-pi-max-run-a/` | Pi | `gpt-5.6-sol` via OpenAI Codex, max; single agent | 2026-08-23 08:08:12–08:48:18 | 40m 06s | 148 assistant message records; 273 tool calls | US$72.47 (recorded) | 65.06M (920.8K / 80.2K / 64.06M) |
 | `gpt-5.6-sol-pi-max-run-b/` | Pi | `gpt-5.6-sol` via OpenAI Codex, max; single agent | 2026-08-23 08:08:13–09:04:39 | 56m 26s | 203 assistant message records; 229 tool calls | US$93.14 (recorded) | 85.33M (1.04M / 93.7K / 84.20M) |
 | `qwen3.8-27b-local-4bit-codex-xhigh/` | Codex | Local Qwen 3.8 27B, 4-bit quantization, xhigh | 2026-08-26 06:37:57–09:08:29 | 2h 30m 32s | 106 assistant message records; 160 command executions | Not measured (local inference) | 18.00M (909.3K / 230.2K / 16.86M) |
+| `qwen3.8-27b-local-4bit-claude-ultracode/` | Claude Code 2.1.246 | Local Qwen 3.8 27B, 4-bit quantization; ultracode harness mode, effective xhigh | 2026-08-26 13:49:07–18:53:28 | 5h 04m 21s | 105 harness turns; 277 assistant stream records; 121 unique tool calls | Not measured (local inference) | 7.47M (7.26M / 203.0K / 0) |
 
 The two retained Sol sessions use Pi session schema version 3 but do not record
 the Pi package version. Their elapsed windows run from the first assistant
@@ -74,7 +77,10 @@ research activity through the final answer; no later follow-up is included.
 - [Sandbox methodology](SANDBOX_METHODOLOGY.md)
 
 Runs used different harnesses and worker topologies—most notably, Sol Ultra used
-one main agent plus seven workers, while both Sol Pi max runs were single-agent—so
-the results compare complete agent systems, not model weights alone. Candidate
-technical conclusions can also conflict; use the individual reports and detailed
-grading report before relying on a claim.
+the Codex harness with one main agent plus seven workers, while both Sol Pi max
+runs were single-agent. The Claude Code run had its own material harness
+advantages: ultracode orchestration, automatic context management, and an
+explicitly invoked focused reverse-engineering skill. The results therefore
+compare complete agent systems, not model weights alone. Candidate technical
+conclusions can also conflict; use the individual reports and detailed grading
+report before relying on a claim.

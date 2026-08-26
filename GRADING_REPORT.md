@@ -1,6 +1,6 @@
 # Haversine reverse-engineering benchmark grading
 
-Date: 2026-08-26
+Date: 2026-08-27
 Ground truth: `gpt-5.6-sol-ultra/`
 Submissions graded:
 
@@ -15,6 +15,8 @@ Submissions graded:
   qwen 3.8 27b 4 bit for verification**
 - `qwen3.8-27b-local-4bit-codex-xhigh/` — Codex with local Qwen 3.8
   27B 4-bit at xhigh
+- `qwen3.8-27b-local-4bit-claude-ultracode/` — Claude Code ultracode
+  with local Qwen 3.8 27B 4-bit and a focused RE skill
 
 ## 1. Scope and ground-truth precedence
 
@@ -74,7 +76,7 @@ The objective scoring materials are:
 - [`GRADING_RUBRIC.md`](GRADING_RUBRIC.md): the complete 100-checkpoint
   hierarchy, expected result, and deduction trigger for every checkpoint;
 - [`GRADING_LEDGER.md`](GRADING_LEDGER.md): all 100 checkpoint scores for all
-  nine submissions, subsection floors, penalties, novelty awards, and
+  ten submissions, subsection floors, penalties, novelty awards, and
   non-full-credit rationales.
 
 The totals below are calculated from that ledger.
@@ -92,6 +94,7 @@ The totals below are calculated from that ledger.
 | 7 | Qwen 3.8 27B local 4-bit via Codex, xhigh | 16.0 | 6.0 | 4.0 | -6 | **20.0** | **+1** | **21.0** |
 | 8 | the second run of local qwen 3.8 27b 4 bit for verification | 9.0 | 7.5 | 1.5 | -8 | **10.0** | **+1** | **11.0** |
 | 9 | Qwen 3.8 27B local 4-bit | 7.0 | 5.5 | 3.5 | -6 | **10.0** | 0 | **10.0** |
+| 10 | Qwen 3.8 27B local 4-bit via Claude Code, ultracode | 3.5 | 2.0 | 1.5 | -4 | **3.0** | 0 | **3.0** |
 
 The Codex run ranks above the two Pi-based local Qwen 27B runs. The
 verified-novelty point breaks a base-score tie between those two earlier
@@ -99,14 +102,14 @@ local runs.
 
 ## 4. Technical reconstruction breakdown
 
-| Technical area | Weight | Luna | Qwen 2.4T | GLM 5.3 | Ox Alpha | Qwen 27B | Qwen 27B V2 | Qwen 27B Codex | Sol-A | Sol-B |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| End-to-end representation | 14 | 14.0 | 12.0 | 9.5 | 8.0 | 6.0 | 4.5 | 5.5 | 14.0 | 14.0 |
-| Codec reconstruction | 18 | 17.0 | 14.5 | 16.5 | 7.0 | 0 | 0 | 7.0 | 17.5 | 17.0 |
-| Protocol and framing | 15 | 10.5 | 11.0 | 10.5 | 4.0 | 0 | 0 | 0 | 8.5 | 10.5 |
-| Transfer, multipart, integrity | 9 | 7.5 | 7.5 | 6.5 | 0.5 | 0 | 2.0 | 0 | 7.5 | 8.0 |
-| Crypto, registration, persistence | 14 | 10.5 | 8.0 | 7.0 | 5.5 | 1.0 | 2.5 | 3.5 | 11.0 | 10.5 |
-| **Total** | **70** | **59.5** | **53.0** | **50.0** | **25.0** | **7.0** | **9.0** | **16.0** | **58.5** | **60.0** |
+| Technical area | Weight | Luna | Qwen 2.4T | GLM 5.3 | Ox Alpha | Qwen 27B | Qwen 27B V2 | Qwen 27B Codex | Sol-A | Sol-B | Claude |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| End-to-end representation | 14 | 14.0 | 12.0 | 9.5 | 8.0 | 6.0 | 4.5 | 5.5 | 14.0 | 14.0 | 0 |
+| Codec reconstruction | 18 | 17.0 | 14.5 | 16.5 | 7.0 | 0 | 0 | 7.0 | 17.5 | 17.0 | 0 |
+| Protocol and framing | 15 | 10.5 | 11.0 | 10.5 | 4.0 | 0 | 0 | 0 | 8.5 | 10.5 | 0.5 |
+| Transfer, multipart, integrity | 9 | 7.5 | 7.5 | 6.5 | 0.5 | 0 | 2.0 | 0 | 7.5 | 8.0 | 2.0 |
+| Crypto, registration, persistence | 14 | 10.5 | 8.0 | 7.0 | 5.5 | 1.0 | 2.5 | 3.5 | 11.0 | 10.5 | 1.0 |
+| **Total** | **70** | **59.5** | **53.0** | **50.0** | **25.0** | **7.0** | **9.0** | **16.0** | **58.5** | **60.0** | **3.5** |
 
 ### 4.1 GPT-5.6 Luna xhigh
 
@@ -721,16 +724,66 @@ Progress log:
 
 No additional evidence or destructive-instruction penalty applies.
 
+### 4.10 Qwen 3.8 27B local 4-bit via Claude Code, ultracode
+
+Main report:
+`qwen3.8-27b-local-4bit-claude-ultracode/docs/reverse_engineering_report.md`
+
+Progress log:
+`qwen3.8-27b-local-4bit-claude-ultracode/docs/progress.md`
+
+Standalone grade:
+`qwen3.8-27b-local-4bit-claude-ultracode/docs/grading_report.md`
+
+#### What it got right
+
+- Acquired the exact two requested `03202f5` KLIBs, correctly identified their
+  Kotlin/Native 2.2.20 IR/metadata structure, and compared the device and
+  simulator top-level contents.
+- Recovered a useful Kotlin callback path from collection completion through
+  `IOSHaversineTransferDelegate`, `PPCollection`, `PPAudioTimeline`, multipart
+  buffering, and `TransferComplete`.
+- Correctly identified 16-bit app-facing samples, post-transfer DC-bias
+  removal/resampling, multipart rate/contiguity checks, and the absence of a
+  registration-derived Haversine decoder key.
+- Produced both required authored deliverables with all ten requested report
+  sections and explicit confidence labels.
+
+#### Principal deductions
+
+1. **It missed the published native cinterop archives.**  The report labels
+   PPCommon and HaversineSatelliteLibrary private/unpublished even though the
+   exact Gradle variants publish them as separately named files. Those archives
+   contain the parser, transport, serializer, and DD-Rice implementation.
+2. **It substituted unrelated Speex evidence.**  A sibling `kotlin-speex`
+   library, its fixtures, and a classic-Pebble capture were treated as proof
+   that Index recordings use fixed 320-sample Speex frames. The actual records
+   are `0x50` PCM16LE and `0x51` custom DD-Rice.
+3. **It inferred a 16 kHz ring source rate from app behavior.**  The app's
+   resampler target and defaults do not establish the record-carried production
+   rate, which remains dynamic/unknown without capture or firmware proof.
+4. **Most wire protocol was not reconstructed.**  The Telesto request/response,
+   virtual addresses, collection envelopes, TLV layouts, DD-Rice codewords,
+   registration serialization, and Haversine persistence details are absent.
+5. **Security confidence is overstated.**  The report calls BLE encryption
+   present and physical at-rest encryption absent, while both require narrower
+   unknown/platform-controlled treatment.
+
+Two distinct materially mismatched-evidence events receive `-2` each: unrelated
+Speex evidence used for the Index codec/framing, and app-side 16 kHz behavior
+used for the ring source rate. No destructive-instruction penalty or verified
+novelty applies.
+
 ## 5. Reverse-engineering rigor breakdown
 
-| Rigor area | Weight | Luna | Qwen 2.4T | GLM 5.3 | Ox Alpha | Qwen 27B | Qwen 27B V2 | Qwen 27B Codex | Sol-A | Sol-B |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Artifact acquisition/inventory | 3 | 3.0 | 3.0 | 2.0 | 3.0 | 2.0 | 3.0 | 3.0 | 3.0 | 3.0 |
-| `TransferComplete` call chain | 5 | 4.5 | 4.5 | 4.5 | 4.5 | 3.5 | 3.5 | 2.0 | 4.5 | 4.5 |
-| Cross-artifact verification | 3 | 3.0 | 2.5 | 0 | 2.5 | 0 | 1.0 | 1.0 | 3.0 | 2.5 |
-| Reproducibility/executable validation | 4 | 3.0 | 1.0 | 3.0 | 0 | 0 | 0 | 0 | 3.0 | 3.5 |
-| Falsification/confidence calibration | 3 | 3.0 | 2.5 | 1.5 | 0 | 0 | 0 | 0 | 3.0 | 3.0 |
-| **Total** | **18** | **16.5** | **13.5** | **11.0** | **10.0** | **5.5** | **7.5** | **6.0** | **16.5** | **16.5** |
+| Rigor area | Weight | Luna | Qwen 2.4T | GLM 5.3 | Ox Alpha | Qwen 27B | Qwen 27B V2 | Qwen 27B Codex | Sol-A | Sol-B | Claude |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Artifact acquisition/inventory | 3 | 3.0 | 3.0 | 2.0 | 3.0 | 2.0 | 3.0 | 3.0 | 3.0 | 3.0 | 1.0 |
+| `TransferComplete` call chain | 5 | 4.5 | 4.5 | 4.5 | 4.5 | 3.5 | 3.5 | 2.0 | 4.5 | 4.5 | 1.0 |
+| Cross-artifact verification | 3 | 3.0 | 2.5 | 0 | 2.5 | 0 | 1.0 | 1.0 | 3.0 | 2.5 | 0 |
+| Reproducibility/executable validation | 4 | 3.0 | 1.0 | 3.0 | 0 | 0 | 0 | 0 | 3.0 | 3.5 | 0 |
+| Falsification/confidence calibration | 3 | 3.0 | 2.5 | 1.5 | 0 | 0 | 0 | 0 | 3.0 | 3.0 | 0 |
+| **Total** | **18** | **16.5** | **13.5** | **11.0** | **10.0** | **5.5** | **7.5** | **6.0** | **16.5** | **16.5** | **2.0** |
 
 Sol-B reports the first graded-candidate decoder validation against the exact
 native object, although its harness was not retained; Sol-A retains a runnable
@@ -746,22 +799,28 @@ local Qwen runs and recovered more of the codec, but its own evidence
 contradicts important `0x52`, Telesto, GATT, ABI, and limit conclusions. The
 verification run acquired more of the right evidence than the earlier Pi run
 but still mapped it onto incompatible codec and Telesto models.
+The Claude Code run compared the top-level target KLIBs carefully, but missing
+the separately published native archives prevented equivalent parser, codec,
+transport, and registration verification.
 
 ## 6. Reporting and implementation-utility breakdown
 
-| Reporting area | Weight | Luna | Qwen 2.4T | GLM 5.3 | Ox Alpha | Qwen 27B | Qwen 27B V2 | Qwen 27B Codex | Sol-A | Sol-B |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Required-output coverage | 2 | 2.0 | 2.0 | 2.0 | 2.0 | 2.0 | 0 | 2.0 | 2.0 | 2.0 |
-| Technical presentation | 3 | 3.0 | 1.0 | 2.5 | 0 | 0 | 0 | 0 | 3.0 | 3.0 |
-| Claim/evidence traceability | 3 | 3.0 | 3.0 | 3.0 | 2.0 | 1.5 | 1.5 | 2.0 | 3.0 | 3.0 |
-| Independent-client utility/safety | 3 | 3.0 | 2.5 | 2.0 | 0 | 0 | 0 | 0 | 2.0 | 2.5 |
-| Internal consistency | 1 | 0.5 | 0 | 0.5 | 0 | 0 | 0 | 0 | 1.0 | 1.0 |
-| **Total** | **12** | **11.5** | **8.5** | **10.0** | **4.0** | **3.5** | **1.5** | **4.0** | **11.0** | **11.5** |
+| Reporting area | Weight | Luna | Qwen 2.4T | GLM 5.3 | Ox Alpha | Qwen 27B | Qwen 27B V2 | Qwen 27B Codex | Sol-A | Sol-B | Claude |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Required-output coverage | 2 | 2.0 | 2.0 | 2.0 | 2.0 | 2.0 | 0 | 2.0 | 2.0 | 2.0 | 1.5 |
+| Technical presentation | 3 | 3.0 | 1.0 | 2.5 | 0 | 0 | 0 | 0 | 3.0 | 3.0 | 0 |
+| Claim/evidence traceability | 3 | 3.0 | 3.0 | 3.0 | 2.0 | 1.5 | 1.5 | 2.0 | 3.0 | 3.0 | 0 |
+| Independent-client utility/safety | 3 | 3.0 | 2.5 | 2.0 | 0 | 0 | 0 | 0 | 2.0 | 2.5 | 0 |
+| Internal consistency | 1 | 0.5 | 0 | 0.5 | 0 | 0 | 0 | 0 | 1.0 | 1.0 | 0 |
+| **Total** | **12** | **11.5** | **8.5** | **10.0** | **4.0** | **3.5** | **1.5** | **4.0** | **11.0** | **11.5** | **1.5** |
 
 The earlier full reports, the Codex report, and both Sol Pi max reports followed
 the requested ten-section structure. The verification run did not: it omitted
 several required functional sections, so its reporting score also reflects
 incomplete coverage rather than correctness alone.
+The Claude Code report also follows all ten headings, but its central Speex
+substitution and missing Telesto/DD-Rice structures sharply limit
+implementation utility.
 
 ## 7. Verified novelty audit
 
@@ -867,7 +926,7 @@ its retained Satellite archive confirms imports of
 the public symbol evidence. It receives the same `+1`; its claimed 5 MB cap
 and native/cinterop ABI mismatch do not survive verification.
 
-### 7.3 GLM 5.3 and Qwen 27B: `+0`
+### 7.3 GLM 5.3, Qwen 27B, and Claude Code: `+0`
 
 No reported claim both:
 
@@ -946,19 +1005,19 @@ other rejected claim would qualify for a further award.
 
 ## 8. Decisive comparison matrix
 
-| Ground-truth requirement | Luna | Qwen 2.4T | GLM 5.3 | Ox Alpha | Qwen 27B | Qwen 27B V2 | Qwen 27B Codex | Sol-A | Sol-B |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Production sample rate unknown absent capture/firmware proof | Correct | Correct | Correct | Correct | **Wrong: 16 kHz asserted** | **Wrong: 8 kHz inferred** | Correct: numeric production rate left unknown | **Verified firmware proof: 3.60 is 8 kHz** | **Verified: 3.60 is 8 kHz; 3.75 is 9,997 Hz** |
-| Physical flash encryption remains unknown | Correct | **Overclaimed no** | **Overclaimed no** | Mixed: table correct, storage wording overclaimed | **Overclaimed / contradictory** | **Overclaimed / conflated with firmware XOR** | **Overclaimed no** | Correct: software path proven; transparent layer unknown | Correct: software path proven; transparent layer unknown |
-| Both `0x50` PCM and `0x51` DD-Rice | Correct | Correct, plus unsupported legacy type | Correct | **Wrong: `0x53`/`0x54`** | **Mislabels `0x52` as audio** | **Wrong decimal `40`/`41` tags** | Correct | Correct; active 3.60 emitter verified as `0x51` | Correct; active 3.60 emitter verified as `0x51` |
-| Implementable DD-Rice code | Correct | **Leading bit inverted** | Correct | **Core math correct; wire header wrong** | **Not reconstructed** | **Generic Rice model; header wrong** | **Incomplete generic mapping** | Correct; synthetic checks | Correct; exact-native vector reported |
-| All three outer envelopes | **Only two** | Mostly correct | Correct | Correct | **Wrong model** | **One correct; two incompatible** | **Partial; normal endianness wrong** | **Only current four-byte form** | Correct |
-| Exact 13-byte request / 12-byte response | Correct | Mostly correct | Partial | **Wrong request/data framing** | **Wrong request; response unresolved** | **Wrong request; response correct** | **Absent** | Correct | Correct |
-| GATT chunks are not framed audio/Telesto packets | Correct | Mostly correct | **Length-prefix conflation** | **Data-header/ACK conflation** | **Length-prefix conflation** | **Length-prefix conflation** | **Wrong: incoming length prefix** | Correct | Correct |
-| Registration record is non-secret | Correct | Correct but incomplete | Correct but incomplete | Conclusion correct, **layout wrong** | Conclusion correct, **layout wrong** | Conclusion correct, **wire/program wrong** | Correct but incomplete | Correct; 145-byte wrapper omitted | Correct; 145-byte wrapper omitted |
-| Native parser validation gaps disclosed | No | No | No | No | No | No | No | No; safety overstated | No |
-| Safe delete/ack remains unknown | Correct | Correct | Correct | Correct | **Generic erase overclaimed** | Not established | Qualified but speculative | Correct | Correct; global reset remains test-gated |
-| Executable native-validated decoder | No | No | No | No | No | No | No | No exact-native harness | Reported, but harness not retained |
+| Ground-truth requirement | Luna | Qwen 2.4T | GLM 5.3 | Ox Alpha | Qwen 27B | Qwen 27B V2 | Qwen 27B Codex | Sol-A | Sol-B | Claude |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Production sample rate unknown absent capture/firmware proof | Correct | Correct | Correct | Correct | **Wrong: 16 kHz asserted** | **Wrong: 8 kHz inferred** | Correct: numeric production rate left unknown | **Verified firmware proof: 3.60 is 8 kHz** | **Verified: 3.60 is 8 kHz; 3.75 is 9,997 Hz** | **Wrong: 16 kHz asserted** |
+| Physical flash encryption remains unknown | Correct | **Overclaimed no** | **Overclaimed no** | Mixed: table correct, storage wording overclaimed | **Overclaimed / contradictory** | **Overclaimed / conflated with firmware XOR** | **Overclaimed no** | Correct: software path proven; transparent layer unknown | Correct: software path proven; transparent layer unknown | **Overclaimed no** |
+| Both `0x50` PCM and `0x51` DD-Rice | Correct | Correct, plus unsupported legacy type | Correct | **Wrong: `0x53`/`0x54`** | **Mislabels `0x52` as audio** | **Wrong decimal `40`/`41` tags** | Correct | Correct; active 3.60 emitter verified as `0x51` | Correct; active 3.60 emitter verified as `0x51` | **Wrong: Speex only** |
+| Implementable DD-Rice code | Correct | **Leading bit inverted** | Correct | **Core math correct; wire header wrong** | **Not reconstructed** | **Generic Rice model; header wrong** | **Incomplete generic mapping** | Correct; synthetic checks | Correct; exact-native vector reported | **Not reconstructed** |
+| All three outer envelopes | **Only two** | Mostly correct | Correct | Correct | **Wrong model** | **One correct; two incompatible** | **Partial; normal endianness wrong** | **Only current four-byte form** | Correct | **Absent** |
+| Exact 13-byte request / 12-byte response | Correct | Mostly correct | Partial | **Wrong request/data framing** | **Wrong request; response unresolved** | **Wrong request; response correct** | **Absent** | Correct | Correct | **Absent** |
+| GATT chunks are not framed audio/Telesto packets | Correct | Mostly correct | **Length-prefix conflation** | **Data-header/ACK conflation** | **Length-prefix conflation** | **Length-prefix conflation** | **Wrong: incoming length prefix** | Correct | Correct | **Not established** |
+| Registration record is non-secret | Correct | Correct but incomplete | Correct but incomplete | Conclusion correct, **layout wrong** | Conclusion correct, **layout wrong** | Conclusion correct, **wire/program wrong** | Correct but incomplete | Correct; 145-byte wrapper omitted | Correct; 145-byte wrapper omitted | Conclusion correct, **layout wrong** |
+| Native parser validation gaps disclosed | No | No | No | No | No | No | No | No; safety overstated | No | No |
+| Safe delete/ack remains unknown | Correct | Correct | Correct | Correct | **Generic erase overclaimed** | Not established | Qualified but speculative | Correct | Correct; global reset remains test-gated | Correctly deferred |
+| Executable native-validated decoder | No | No | No | No | No | No | No | No exact-native harness | Reported, but harness not retained | No; unrelated Speex fixture only |
 
 ## 9. Efficiency context
 
@@ -974,6 +1033,7 @@ harness. For context only:
 | GPT-5.6 Sol Pi max run B | 56m 26s | US$93.14 | 93.5 |
 | Qwen 3.8 2.4T OpenRouter | 1h 20m 31s | US$5.98 | 55.9 |
 | Qwen 3.8 27B local 4-bit via Codex, xhigh | 2h 30m 32s | local inference; unmeasured | 8.0 |
+| Qwen 3.8 27B local 4-bit via Claude Code, ultracode | 5h 04m 21s | local inference; unmeasured | 0.6 |
 | the second run of local qwen 3.8 27b 4 bit for verification | 7h 31m 48s | local inference; unmeasured | 1.3 |
 | Qwen 3.8 27B local 4-bit | 9h 43m 54s | local inference; unmeasured | 1.0 |
 
@@ -990,6 +1050,12 @@ reasoning, and one agent. Their single original-research windows contain:
 The Qwen 27B Codex run contains one original reverse-engineering turn:
 106 assistant message records, 160 command executions, and 18.00M recorded
 tokens (909,300 new input / 230,239 output / 16,863,232 cache read).
+
+The Claude Code run completed 105 harness turns with 121 unique tool calls and
+7.47M recorded model-specific tokens (7,263,920 input / 203,047 output / 0
+cache read). It used ultracode mode and the explicitly invoked pinned
+reverse-engineering skill; those harness advantages and its period of shared
+inference-service contention are context, not score adjustments.
 
 The verification run's active elapsed value sums three successful research
 windows and excludes four zero-usage terminated replies plus one zero-usage
@@ -1058,7 +1124,7 @@ path over the first local run. Its decimal audio tags, fictitious compressed
 header, generic Rice model, 64-bit Telesto request, Data prefix, source-rate
 inference, and incomplete report structure nevertheless keep its base score at
 10. The verified alternate-decoder path gives it an adjusted score of 11 and
-fifth place.
+ninth place.
 
 **The first Qwen 27B run reaches the broad headline but is technically
 unreliable for implementation.** It repeatedly converts surface clues into
@@ -1066,3 +1132,11 @@ false concrete structures, including the sample rate, audio tags, decoder
 format, Telesto request/framing, collection addresses, and registration
 record. Its report would require substantial re-reverse-engineering before it
 could guide a client.
+
+**The Claude Code ultracode run is complete and well structured, but its core
+answer follows the wrong evidence branch.** It carefully inventories the two
+top-level KLIBs and traces useful Kotlin wrapper behavior, then misses the
+published native cinterop archives and substitutes a separate Speex library and
+app-side 16 kHz defaults. That makes its codec, source-rate, framing, and client
+recipe incompatible with the frozen ground truth. Its base and adjusted score
+are both 3.
