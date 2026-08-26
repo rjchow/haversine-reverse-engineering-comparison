@@ -1,0 +1,283 @@
+0000000000000000 <_GSParseRecordsInRawData>:
+       0: ff 83 03 d1  	sub	sp, sp, #224
+       4: fc 6f 08 a9  	stp	x28, x27, [sp, #128]
+       8: fa 67 09 a9  	stp	x26, x25, [sp, #144]
+       c: f8 5f 0a a9  	stp	x24, x23, [sp, #160]
+      10: f6 57 0b a9  	stp	x22, x21, [sp, #176]
+      14: f4 4f 0c a9  	stp	x20, x19, [sp, #192]
+      18: fd 7b 0d a9  	stp	x29, x30, [sp, #208]
+      1c: 1f 90 00 f9  	str	xzr, [x0, #288]
+      20: 00 e4 00 4f  	movi.16b	v0, #0
+      24: 00 00 08 ad  	stp	q0, q0, [x0, #256]
+      28: 00 00 07 ad  	stp	q0, q0, [x0, #224]
+      2c: 00 00 06 ad  	stp	q0, q0, [x0, #192]
+      30: 00 00 05 ad  	stp	q0, q0, [x0, #160]
+      34: 00 00 04 ad  	stp	q0, q0, [x0, #128]
+      38: 00 00 03 ad  	stp	q0, q0, [x0, #96]
+      3c: 00 00 02 ad  	stp	q0, q0, [x0, #64]
+      40: 00 00 01 ad  	stp	q0, q0, [x0, #32]
+      44: 00 00 00 ad  	stp	q0, q0, [x0]
+      48: a1 00 00 b4  	cbz	x1, 0x5c <_GSParseRecordsInRawData+0x5c>
+      4c: 48 0c 00 f1  	subs	x8, x2, #3
+      50: aa 00 00 54  	b.ge	0x64 <_GSParseRecordsInRawData+0x64>
+      54: e8 00 80 52  	mov	w8, #7
+      58: f7 00 00 14  	b	0x434 <_GSParseRecordsInRawData+0x434>
+      5c: 88 00 80 52  	mov	w8, #4
+      60: f5 00 00 14  	b	0x434 <_GSParseRecordsInRawData+0x434>
+      64: 60 00 00 54  	b.eq	0x70 <_GSParseRecordsInRawData+0x70>
+      68: 29 0c 40 39  	ldrb	w9, [x1, #3]
+      6c: 49 02 00 34  	cbz	w9, 0xb4 <_GSParseRecordsInRawData+0xb4>
+      70: 29 00 40 39  	ldrb	w9, [x1]
+      74: 3f fd 03 f1  	cmp	x9, #255
+      78: 40 01 00 54  	b.eq	0xa0 <_GSParseRecordsInRawData+0xa0>
+      7c: 2a 04 40 39  	ldrb	w10, [x1, #1]
+      80: 29 bd 70 d3  	lsl	x9, x9, #16
+      84: 29 21 0a aa  	orr	x9, x9, x10, lsl #8
+      88: 2a 08 40 39  	ldrb	w10, [x1, #2]
+      8c: 29 01 0a aa  	orr	x9, x9, x10
+      90: ea 03 01 aa  	mov	x10, x1
+      94: 3f 01 08 eb  	cmp	x9, x8
+      98: 00 02 00 54  	b.eq	0xd8 <_GSParseRecordsInRawData+0xd8>
+      9c: e5 00 00 14  	b	0x430 <_GSParseRecordsInRawData+0x430>
+      a0: 29 10 40 78  	ldurh	w9, [x1, #1]
+      a4: ea 03 01 aa  	mov	x10, x1
+      a8: 1f 01 09 eb  	cmp	x8, x9
+      ac: 60 01 00 54  	b.eq	0xd8 <_GSParseRecordsInRawData+0xd8>
+      b0: e0 00 00 14  	b	0x430 <_GSParseRecordsInRawData+0x430>
+      b4: ea 03 01 aa  	mov	x10, x1
+      b8: 48 1d 40 38  	ldrb	w8, [x10, #1]!
+      bc: 29 08 40 39  	ldrb	w9, [x1, #2]
+      c0: 29 bd 70 d3  	lsl	x9, x9, #16
+      c4: 28 21 08 aa  	orr	x8, x9, x8, lsl #8
+      c8: 29 00 40 39  	ldrb	w9, [x1]
+      cc: 08 01 09 aa  	orr	x8, x8, x9
+      d0: 1f 01 02 eb  	cmp	x8, x2
+      d4: e1 1a 00 54  	b.ne	0x430 <_GSParseRecordsInRawData+0x430>
+      d8: 29 00 02 8b  	add	x9, x1, x2
+      dc: 46 0d 00 91  	add	x6, x10, #3
+      e0: df 00 09 eb  	cmp	x6, x9
+      e4: 22 1a 00 54  	b.hs	0x428 <_GSParseRecordsInRawData+0x428>
+      e8: 0a 80 04 91  	add	x10, x0, #288
+      ec: 08 00 04 91  	add	x8, x0, #256
+      f0: e8 2b 07 a9  	stp	x8, x10, [sp, #112]
+      f4: 0a 60 04 91  	add	x10, x0, #280
+      f8: 08 40 04 91  	add	x8, x0, #272
+      fc: e8 2b 06 a9  	stp	x8, x10, [sp, #96]
+     100: 0a 20 04 91  	add	x10, x0, #264
+     104: 08 e0 03 91  	add	x8, x0, #248
+     108: e8 2b 05 a9  	stp	x8, x10, [sp, #80]
+     10c: 0a c0 03 91  	add	x10, x0, #240
+     110: 08 a0 03 91  	add	x8, x0, #232
+     114: e8 2b 04 a9  	stp	x8, x10, [sp, #64]
+     118: 0a 80 03 91  	add	x10, x0, #224
+     11c: 08 60 03 91  	add	x8, x0, #216
+     120: e8 2b 03 a9  	stp	x8, x10, [sp, #48]
+     124: 0a 40 03 91  	add	x10, x0, #208
+     128: 08 20 03 91  	add	x8, x0, #200
+     12c: e8 2b 02 a9  	stp	x8, x10, [sp, #32]
+     130: 0a e0 02 91  	add	x10, x0, #184
+     134: 08 40 02 91  	add	x8, x0, #144
+     138: e8 2b 01 a9  	stp	x8, x10, [sp, #16]
+     13c: 0a c0 02 91  	add	x10, x0, #176
+     140: 08 00 03 91  	add	x8, x0, #192
+     144: e8 2b 00 a9  	stp	x8, x10, [sp]
+     148: 15 a0 02 91  	add	x21, x0, #168
+     14c: 16 80 02 91  	add	x22, x0, #160
+     150: 17 60 02 91  	add	x23, x0, #152
+     154: 18 40 00 91  	add	x24, x0, #16
+     158: 19 20 02 91  	add	x25, x0, #136
+     15c: 1a 00 02 91  	add	x26, x0, #128
+     160: 1b e0 01 91  	add	x27, x0, #120
+     164: 1c c0 01 91  	add	x28, x0, #112
+     168: 1e 60 00 91  	add	x30, x0, #24
+     16c: 0b 20 01 91  	add	x11, x0, #72
+     170: 0c 20 00 91  	add	x12, x0, #8
+     174: 0d a0 01 91  	add	x13, x0, #104
+     178: 0e 80 01 91  	add	x14, x0, #96
+     17c: 0f 60 01 91  	add	x15, x0, #88
+     180: 10 40 01 91  	add	x16, x0, #80
+     184: 11 00 01 91  	add	x17, x0, #64
+     188: 01 e0 00 91  	add	x1, x0, #56
+     18c: 02 c0 00 91  	add	x2, x0, #48
+     190: 03 a0 00 91  	add	x3, x0, #40
+     194: 04 80 00 91  	add	x4, x0, #32
+     198: 05 00 00 90  	adrp	x5, 0x0 <_GSParseRecordsInRawData+0x198>
+		0000000000000198:  ARM64_RELOC_PAGE21	lJTI0_0
+     19c: a5 00 00 91  	add	x5, x5, #0
+		000000000000019c:  ARM64_RELOC_PAGEOFF12	lJTI0_0
+     1a0: ea 03 06 aa  	mov	x10, x6
+     1a4: 48 15 40 38  	ldrb	w8, [x10], #1
+     1a8: 07 05 00 51  	sub	w7, w8, #1
+     1ac: ff 4c 01 71  	cmp	w7, #83
+     1b0: 08 14 00 54  	b.hi	0x430 <_GSParseRecordsInRawData+0x430>
+     1b4: 28 00 80 52  	mov	w8, #1
+     1b8: 93 00 00 10  	adr	x19, #16
+     1bc: b4 68 67 38  	ldrb	w20, [x5, x7]
+     1c0: 73 0a 14 8b  	add	x19, x19, x20, lsl #2
+     1c4: 60 02 1f d6  	br	x19
+     1c8: 48 01 40 79  	ldrh	w8, [x10]
+     1cc: 08 09 00 91  	add	x8, x8, #2
+     1d0: e7 03 04 aa  	mov	x7, x4
+     1d4: 90 00 00 14  	b	0x414 <_GSParseRecordsInRawData+0x414>
+     1d8: 48 01 40 79  	ldrh	w8, [x10]
+     1dc: 08 09 00 91  	add	x8, x8, #2
+     1e0: e7 03 03 aa  	mov	x7, x3
+     1e4: 8c 00 00 14  	b	0x414 <_GSParseRecordsInRawData+0x414>
+     1e8: 48 01 40 79  	ldrh	w8, [x10]
+     1ec: 08 09 00 91  	add	x8, x8, #2
+     1f0: e7 03 02 aa  	mov	x7, x2
+     1f4: 88 00 00 14  	b	0x414 <_GSParseRecordsInRawData+0x414>
+     1f8: 48 01 40 79  	ldrh	w8, [x10]
+     1fc: 08 09 00 91  	add	x8, x8, #2
+     200: e7 03 01 aa  	mov	x7, x1
+     204: 84 00 00 14  	b	0x414 <_GSParseRecordsInRawData+0x414>
+     208: 48 01 40 79  	ldrh	w8, [x10]
+     20c: 08 09 00 91  	add	x8, x8, #2
+     210: e7 03 11 aa  	mov	x7, x17
+     214: 80 00 00 14  	b	0x414 <_GSParseRecordsInRawData+0x414>
+     218: 48 01 40 79  	ldrh	w8, [x10]
+     21c: 08 09 00 91  	add	x8, x8, #2
+     220: e7 03 00 aa  	mov	x7, x0
+     224: 7c 00 00 14  	b	0x414 <_GSParseRecordsInRawData+0x414>
+     228: 48 01 40 79  	ldrh	w8, [x10]
+     22c: 08 09 00 91  	add	x8, x8, #2
+     230: e7 03 0b aa  	mov	x7, x11
+     234: 78 00 00 14  	b	0x414 <_GSParseRecordsInRawData+0x414>
+     238: 48 01 40 79  	ldrh	w8, [x10]
+     23c: 08 09 00 91  	add	x8, x8, #2
+     240: e7 03 1e aa  	mov	x7, x30
+     244: 74 00 00 14  	b	0x414 <_GSParseRecordsInRawData+0x414>
+     248: 48 01 40 79  	ldrh	w8, [x10]
+     24c: 08 09 00 91  	add	x8, x8, #2
+     250: e7 03 1c aa  	mov	x7, x28
+     254: 70 00 00 14  	b	0x414 <_GSParseRecordsInRawData+0x414>
+     258: 48 01 40 79  	ldrh	w8, [x10]
+     25c: 08 09 00 91  	add	x8, x8, #2
+     260: e7 03 1b aa  	mov	x7, x27
+     264: 6c 00 00 14  	b	0x414 <_GSParseRecordsInRawData+0x414>
+     268: 48 01 40 79  	ldrh	w8, [x10]
+     26c: 08 09 00 91  	add	x8, x8, #2
+     270: e7 03 1a aa  	mov	x7, x26
+     274: 68 00 00 14  	b	0x414 <_GSParseRecordsInRawData+0x414>
+     278: 48 01 40 79  	ldrh	w8, [x10]
+     27c: 08 09 00 91  	add	x8, x8, #2
+     280: e7 03 19 aa  	mov	x7, x25
+     284: 64 00 00 14  	b	0x414 <_GSParseRecordsInRawData+0x414>
+     288: 48 01 40 79  	ldrh	w8, [x10]
+     28c: 08 09 00 91  	add	x8, x8, #2
+     290: e7 03 18 aa  	mov	x7, x24
+     294: 60 00 00 14  	b	0x414 <_GSParseRecordsInRawData+0x414>
+     298: 48 01 40 79  	ldrh	w8, [x10]
+     29c: 08 09 00 91  	add	x8, x8, #2
+     2a0: e7 03 0c aa  	mov	x7, x12
+     2a4: 5c 00 00 14  	b	0x414 <_GSParseRecordsInRawData+0x414>
+     2a8: 48 01 40 79  	ldrh	w8, [x10]
+     2ac: 08 09 00 91  	add	x8, x8, #2
+     2b0: e7 03 10 aa  	mov	x7, x16
+     2b4: 58 00 00 14  	b	0x414 <_GSParseRecordsInRawData+0x414>
+     2b8: 48 01 40 79  	ldrh	w8, [x10]
+     2bc: 08 09 00 91  	add	x8, x8, #2
+     2c0: e7 03 0f aa  	mov	x7, x15
+     2c4: 54 00 00 14  	b	0x414 <_GSParseRecordsInRawData+0x414>
+     2c8: 48 01 40 79  	ldrh	w8, [x10]
+     2cc: 08 09 00 91  	add	x8, x8, #2
+     2d0: e7 03 0e aa  	mov	x7, x14
+     2d4: 50 00 00 14  	b	0x414 <_GSParseRecordsInRawData+0x414>
+     2d8: 48 01 40 79  	ldrh	w8, [x10]
+     2dc: 08 09 00 91  	add	x8, x8, #2
+     2e0: e7 03 0d aa  	mov	x7, x13
+     2e4: 4c 00 00 14  	b	0x414 <_GSParseRecordsInRawData+0x414>
+     2e8: 48 01 40 79  	ldrh	w8, [x10]
+     2ec: 08 09 00 91  	add	x8, x8, #2
+     2f0: e7 03 17 aa  	mov	x7, x23
+     2f4: 48 00 00 14  	b	0x414 <_GSParseRecordsInRawData+0x414>
+     2f8: 48 01 40 79  	ldrh	w8, [x10]
+     2fc: 08 09 00 91  	add	x8, x8, #2
+     300: e7 03 15 aa  	mov	x7, x21
+     304: 44 00 00 14  	b	0x414 <_GSParseRecordsInRawData+0x414>
+     308: 48 01 40 79  	ldrh	w8, [x10]
+     30c: 08 09 00 91  	add	x8, x8, #2
+     310: e7 0b 40 f9  	ldr	x7, [sp, #16]
+     314: 40 00 00 14  	b	0x414 <_GSParseRecordsInRawData+0x414>
+     318: 48 01 40 79  	ldrh	w8, [x10]
+     31c: 08 09 00 91  	add	x8, x8, #2
+     320: e7 07 40 f9  	ldr	x7, [sp, #8]
+     324: 3c 00 00 14  	b	0x414 <_GSParseRecordsInRawData+0x414>
+     328: 48 01 40 79  	ldrh	w8, [x10]
+     32c: 08 09 00 91  	add	x8, x8, #2
+     330: e7 0f 40 f9  	ldr	x7, [sp, #24]
+     334: 38 00 00 14  	b	0x414 <_GSParseRecordsInRawData+0x414>
+     338: 48 01 40 79  	ldrh	w8, [x10]
+     33c: 08 09 00 91  	add	x8, x8, #2
+     340: e7 03 40 f9  	ldr	x7, [sp]
+     344: 34 00 00 14  	b	0x414 <_GSParseRecordsInRawData+0x414>
+     348: 48 01 40 79  	ldrh	w8, [x10]
+     34c: 08 09 00 91  	add	x8, x8, #2
+     350: e7 03 16 aa  	mov	x7, x22
+     354: 30 00 00 14  	b	0x414 <_GSParseRecordsInRawData+0x414>
+     358: 48 01 40 79  	ldrh	w8, [x10]
+     35c: 08 09 00 91  	add	x8, x8, #2
+     360: e7 13 40 f9  	ldr	x7, [sp, #32]
+     364: 2c 00 00 14  	b	0x414 <_GSParseRecordsInRawData+0x414>
+     368: 48 01 40 79  	ldrh	w8, [x10]
+     36c: 08 09 00 91  	add	x8, x8, #2
+     370: e7 17 40 f9  	ldr	x7, [sp, #40]
+     374: 28 00 00 14  	b	0x414 <_GSParseRecordsInRawData+0x414>
+     378: 48 01 40 79  	ldrh	w8, [x10]
+     37c: 08 09 00 91  	add	x8, x8, #2
+     380: e7 1b 40 f9  	ldr	x7, [sp, #48]
+     384: 24 00 00 14  	b	0x414 <_GSParseRecordsInRawData+0x414>
+     388: 48 01 40 79  	ldrh	w8, [x10]
+     38c: 08 09 00 91  	add	x8, x8, #2
+     390: e7 1f 40 f9  	ldr	x7, [sp, #56]
+     394: 20 00 00 14  	b	0x414 <_GSParseRecordsInRawData+0x414>
+     398: 48 01 40 79  	ldrh	w8, [x10]
+     39c: 08 09 00 91  	add	x8, x8, #2
+     3a0: e7 23 40 f9  	ldr	x7, [sp, #64]
+     3a4: 1c 00 00 14  	b	0x414 <_GSParseRecordsInRawData+0x414>
+     3a8: 48 01 40 79  	ldrh	w8, [x10]
+     3ac: 08 09 00 91  	add	x8, x8, #2
+     3b0: e7 27 40 f9  	ldr	x7, [sp, #72]
+     3b4: 18 00 00 14  	b	0x414 <_GSParseRecordsInRawData+0x414>
+     3b8: 48 01 40 79  	ldrh	w8, [x10]
+     3bc: 08 09 00 91  	add	x8, x8, #2
+     3c0: e7 2b 40 f9  	ldr	x7, [sp, #80]
+     3c4: 14 00 00 14  	b	0x414 <_GSParseRecordsInRawData+0x414>
+     3c8: 48 01 40 b9  	ldr	w8, [x10]
+     3cc: 08 11 00 91  	add	x8, x8, #4
+     3d0: e7 2f 40 f9  	ldr	x7, [sp, #88]
+     3d4: 10 00 00 14  	b	0x414 <_GSParseRecordsInRawData+0x414>
+     3d8: 48 01 40 b9  	ldr	w8, [x10]
+     3dc: 08 11 00 91  	add	x8, x8, #4
+     3e0: e7 33 40 f9  	ldr	x7, [sp, #96]
+     3e4: 0c 00 00 14  	b	0x414 <_GSParseRecordsInRawData+0x414>
+     3e8: 48 01 40 79  	ldrh	w8, [x10]
+     3ec: 08 09 00 91  	add	x8, x8, #2
+     3f0: e7 37 40 f9  	ldr	x7, [sp, #104]
+     3f4: 08 00 00 14  	b	0x414 <_GSParseRecordsInRawData+0x414>
+     3f8: 48 01 40 79  	ldrh	w8, [x10]
+     3fc: 08 09 00 91  	add	x8, x8, #2
+     400: e7 3b 40 f9  	ldr	x7, [sp, #112]
+     404: 04 00 00 14  	b	0x414 <_GSParseRecordsInRawData+0x414>
+     408: 48 01 40 79  	ldrh	w8, [x10]
+     40c: 08 09 00 91  	add	x8, x8, #2
+     410: e7 3f 40 f9  	ldr	x7, [sp, #120]
+     414: ea 00 00 f9  	str	x10, [x7]
+     418: 08 05 00 11  	add	w8, w8, #1
+     41c: c6 00 08 8b  	add	x6, x6, x8
+     420: df 00 09 eb  	cmp	x6, x9
+     424: e3 eb ff 54  	b.lo	0x1a0 <_GSParseRecordsInRawData+0x1a0>
+     428: 08 00 80 52  	mov	w8, #0
+     42c: 02 00 00 14  	b	0x434 <_GSParseRecordsInRawData+0x434>
+     430: c8 00 80 52  	mov	w8, #6
+     434: e0 03 08 aa  	mov	x0, x8
+     438: fd 7b 4d a9  	ldp	x29, x30, [sp, #208]
+     43c: f4 4f 4c a9  	ldp	x20, x19, [sp, #192]
+     440: f6 57 4b a9  	ldp	x22, x21, [sp, #176]
+     444: f8 5f 4a a9  	ldp	x24, x23, [sp, #160]
+     448: fa 67 49 a9  	ldp	x26, x25, [sp, #144]
+     44c: fc 6f 48 a9  	ldp	x28, x27, [sp, #128]
+     450: ff 83 03 91  	add	sp, sp, #224
+     454: c0 03 5f d6  	ret
+
+0000000000000458 <_GSGetSwingTimestampInSecondsFromSwingIMUData>:

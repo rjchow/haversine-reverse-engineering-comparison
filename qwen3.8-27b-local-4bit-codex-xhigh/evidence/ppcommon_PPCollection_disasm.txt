@@ -1,0 +1,504 @@
+=== _PPCollection_alloc @ 0x0 (12 bytes) ===
+  00000000  mov      w0, #1
+  00000004  mov      w1, #0x1158
+  00000008  b        #8
+
+=== _PPCollection_createFromBinaryData @ 0xc (148 bytes) ===
+  0000000c  stp      x24, x23, [sp, #-0x40]!
+  00000010  stp      x22, x21, [sp, #0x10]
+  00000014  stp      x20, x19, [sp, #0x20]
+  00000018  stp      x29, x30, [sp, #0x30]
+  0000001c  add      x29, sp, #0x30
+  00000020  mov      x19, x2
+  00000024  mov      x21, x1
+  00000028  mov      x22, x0
+  0000002c  mov      w0, #1
+  00000030  mov      w1, #0x1158
+  00000034  bl       #0x34
+  00000038  mov      x20, x0
+  0000003c  cbz      x0, #0x80
+  00000040  mov      x0, x21
+  00000044  bl       #0x44
+  00000048  mov      x23, x0
+  0000004c  stp      x0, x21, [x20, #0x130]
+  00000050  mov      x1, x22
+  00000054  mov      x2, x21
+  00000058  bl       #0x58
+  0000005c  add      x0, x20, #1
+  00000060  mov      x1, x23
+  00000064  mov      x2, x21
+  00000068  bl       #0x68
+  0000006c  cbz      x19, #0x74
+  00000070  str      w0, [x19]
+  00000074  mov      w8, #1
+  00000078  strb     w8, [x20]
+  0000007c  b        #0x88
+  00000080  mov      w8, #0x13
+  00000084  str      w8, [x19]
+  00000088  mov      x0, x20
+  0000008c  ldp      x29, x30, [sp, #0x30]
+  00000090  ldp      x20, x19, [sp, #0x20]
+  00000094  ldp      x22, x21, [sp, #0x10]
+  00000098  ldp      x24, x23, [sp], #0x40
+  0000009c  ret
+
+=== _PPCollection_free @ 0xa0 (48 bytes) ===
+  000000a0  stp      x20, x19, [sp, #-0x20]!
+  000000a4  stp      x29, x30, [sp, #0x10]
+  000000a8  add      x29, sp, #0x10
+  000000ac  mov      x19, x0
+  000000b0  ldr      x0, [x0, #0x1140]
+  000000b4  bl       #0xb4
+  000000b8  ldr      x0, [x19, #0x130]
+  000000bc  bl       #0xbc
+  000000c0  mov      x0, x19
+  000000c4  ldp      x29, x30, [sp, #0x10]
+  000000c8  ldp      x20, x19, [sp], #0x20
+  000000cc  b        #0xcc
+
+=== _PPCollection_hardwareSerialNumber @ 0xd0 (240 bytes) ===
+  000000d0  sub      sp, sp, #0x60
+  000000d4  stp      x26, x25, [sp, #0x10]
+  000000d8  stp      x24, x23, [sp, #0x20]
+  000000dc  stp      x22, x21, [sp, #0x30]
+  000000e0  stp      x20, x19, [sp, #0x40]
+  000000e4  stp      x29, x30, [sp, #0x50]
+  000000e8  add      x29, sp, #0x50
+  000000ec  mov      x19, x8
+  000000f0  cbz      x0, #0x164
+  000000f4  mov      x20, x0
+  000000f8  ldrb     w8, [x0]
+  000000fc  cbz      w8, #0x178
+  00000100  ldur     x22, [x20, #0x21]
+  00000104  mov      x0, x19
+  00000108  mov      w1, #0x568
+  0000010c  bl       #0x10c
+  00000110  cbz      x22, #0x18c
+  00000114  ldrh     w8, [x22]
+  00000118  cbz      w8, #0x198
+  0000011c  mov      x23, #0
+  00000120  add      x24, x19, #8
+  00000124  mov      w25, #2
+  00000128  adrp     x21, #0
+  0000012c  add      x21, x21, #0
+  00000130  add      x0, x24, x23
+  00000134  ldrb     w8, [x22, x25]
+  00000138  str      x8, [sp]
+  0000013c  mov      x1, x21
+  00000140  bl       #0x140
+  00000144  ldur     x22, [x20, #0x21]
+  00000148  ldrh     w8, [x22]
+  0000014c  add      x23, x23, #2
+  00000150  sub      x9, x25, #1
+  00000154  add      x25, x25, #1
+  00000158  cmp      x9, x8
+  0000015c  b.lo     #0x130
+  00000160  b        #0x19c
+  00000164  mov      x0, x19
+  00000168  mov      w1, #0x568
+  0000016c  bl       #0x16c
+  00000170  mov      w8, #2
+  00000174  b        #0x190
+  00000178  mov      x0, x19
+  0000017c  mov      w1, #0x568
+  00000180  bl       #0x180
+  00000184  mov      w8, #3
+  00000188  b        #0x190
+  0000018c  mov      w8, #7
+  00000190  str      w8, [x19]
+  00000194  b        #0x1a4
+  00000198  mov      x23, #0
+  0000019c  add      x8, x19, x23
+  000001a0  strb     wzr, [x8, #8]
+  000001a4  ldp      x29, x30, [sp, #0x50]
+  000001a8  ldp      x20, x19, [sp, #0x40]
+  000001ac  ldp      x22, x21, [sp, #0x30]
+  000001b0  ldp      x24, x23, [sp, #0x20]
+  000001b4  ldp      x26, x25, [sp, #0x10]
+  000001b8  add      sp, sp, #0x60
+  000001bc  ret
+
+=== _PPCollection_applicationDataStore @ 0x1c0 (132 bytes) ===
+  000001c0  stp      x20, x19, [sp, #-0x20]!
+  000001c4  stp      x29, x30, [sp, #0x10]
+  000001c8  add      x29, sp, #0x10
+  000001cc  mov      x19, x8
+  000001d0  cbz      x0, #0x1fc
+  000001d4  ldrb     w8, [x0]
+  000001d8  cbz      w8, #0x210
+  000001dc  ldur     x20, [x0, #0xc1]
+  000001e0  cbz      x20, #0x224
+  000001e4  mov      x0, x19
+  000001e8  mov      w1, #0x568
+  000001ec  bl       #0x1ec
+  000001f0  ldrh     w8, [x20], #2
+  000001f4  stp      x20, x8, [x19, #8]
+  000001f8  b        #0x238
+  000001fc  mov      x0, x19
+  00000200  mov      w1, #0x568
+  00000204  bl       #0x204
+  00000208  mov      w8, #2
+  0000020c  b        #0x234
+  00000210  mov      x0, x19
+  00000214  mov      w1, #0x568
+  00000218  bl       #0x218
+  0000021c  mov      w8, #3
+  00000220  b        #0x234
+  00000224  mov      x0, x19
+  00000228  mov      w1, #0x568
+  0000022c  bl       #0x22c
+  00000230  mov      w8, #7
+  00000234  str      w8, [x19]
+  00000238  ldp      x29, x30, [sp, #0x10]
+  0000023c  ldp      x20, x19, [sp], #0x20
+  00000240  ret
+
+=== _PPCollection_platformVersions @ 0x244 (132 bytes) ===
+  00000244  stp      x20, x19, [sp, #-0x20]!
+  00000248  stp      x29, x30, [sp, #0x10]
+  0000024c  add      x29, sp, #0x10
+  00000250  mov      x19, x8
+  00000254  cbz      x0, #0x280
+  00000258  ldrb     w8, [x0]
+  0000025c  cbz      w8, #0x294
+  00000260  ldur     x20, [x0, #0xb1]
+  00000264  cbz      x20, #0x2a8
+  00000268  mov      x0, x19
+  0000026c  mov      w1, #0x568
+  00000270  bl       #0x270
+  00000274  ldur     w8, [x20, #2]
+  00000278  str      w8, [x19, #8]
+  0000027c  b        #0x2bc
+  00000280  mov      x0, x19
+  00000284  mov      w1, #0x568
+  00000288  bl       #0x288
+  0000028c  mov      w8, #2
+  00000290  b        #0x2b8
+  00000294  mov      x0, x19
+  00000298  mov      w1, #0x568
+  0000029c  bl       #0x29c
+  000002a0  mov      w8, #3
+  000002a4  b        #0x2b8
+  000002a8  mov      x0, x19
+  000002ac  mov      w1, #0x568
+  000002b0  bl       #0x2b0
+  000002b4  mov      w8, #7
+  000002b8  str      w8, [x19]
+  000002bc  ldp      x29, x30, [sp, #0x10]
+  000002c0  ldp      x20, x19, [sp], #0x20
+  000002c4  ret
+
+=== _PPCollection_unixTime @ 0x2c8 (236 bytes) ===
+  000002c8  stp      x20, x19, [sp, #-0x20]!
+  000002cc  stp      x29, x30, [sp, #0x10]
+  000002d0  add      x29, sp, #0x10
+  000002d4  mov      x19, x8
+  000002d8  cbz      x0, #0x314
+  000002dc  ldrb     w8, [x0]
+  000002e0  cbz      w8, #0x328
+  000002e4  ldur     x8, [x0, #0x29]
+  000002e8  cbz      x8, #0x388
+  000002ec  ldrh     w9, [x8]
+  000002f0  cmp      w9, #4
+  000002f4  b.eq     #0x308
+  000002f8  ldrb     w9, [x8, #6]
+  000002fc  ldrb     w10, [x8, #7]
+  00000300  orr      w11, w9, w10
+  00000304  cbnz     w11, #0x33c
+  00000308  ldur     s0, [x8, #2]
+  0000030c  ucvtf    d0, d0
+  00000310  b        #0x360
+  00000314  mov      x0, x19
+  00000318  mov      w1, #0x568
+  0000031c  bl       #0x31c
+  00000320  mov      w8, #2
+  00000324  b        #0x3a4
+  00000328  mov      x0, x19
+  0000032c  mov      w1, #0x568
+  00000330  bl       #0x330
+  00000334  mov      w8, #3
+  00000338  b        #0x3a4
+  0000033c  ldur     w8, [x8, #2]
+  00000340  rev      w8, w8
+  00000344  lsl      x9, x9, #8
+  00000348  orr      x8, x9, x8, lsl #16
+  0000034c  orr      x8, x8, x10
+  00000350  ucvtf    d0, x8
+  00000354  adrp     x8, #0
+  00000358  ldr      d1, [x8]
+  0000035c  fdiv     d0, d0, d1
+  00000360  fcvtzu   w9, d0
+  00000364  ldur     x8, [x0, #0xf9]
+  00000368  cbz      x8, #0x378
+  0000036c  ldur     w8, [x8, #2]
+  00000370  add      w8, w9, w8
+  00000374  add      w9, w8, #1
+  00000378  mov      w8, #0xfca7
+  0000037c  movk     w8, #0x4e41, lsl #16
+  00000380  cmp      w9, w8
+  00000384  b.hi     #0x39c
+  00000388  mov      x0, x19
+  0000038c  mov      w1, #0x568
+  00000390  bl       #0x390
+  00000394  mov      w8, #7
+  00000398  b        #0x3a4
+  0000039c  mov      w8, #0
+  000003a0  str      w9, [x19, #8]
+  000003a4  str      w8, [x19]
+  000003a8  ldp      x29, x30, [sp, #0x10]
+  000003ac  ldp      x20, x19, [sp], #0x20
+  000003b0  ret
+
+=== _PPCollection_createAudioTimeline @ 0x3b4 (504 bytes) ===
+  000003b4  sub      sp, sp, #0x100
+  000003b8  stp      x28, x27, [sp, #0xa0]
+  000003bc  stp      x26, x25, [sp, #0xb0]
+  000003c0  stp      x24, x23, [sp, #0xc0]
+  000003c4  stp      x22, x21, [sp, #0xd0]
+  000003c8  stp      x20, x19, [sp, #0xe0]
+  000003cc  stp      x29, x30, [sp, #0xf0]
+  000003d0  add      x29, sp, #0xf0
+  000003d4  mov      x19, x8
+  000003d8  cbz      x0, #0x420
+  000003dc  mov      x20, x0
+  000003e0  ldrb     w21, [x0]
+  000003e4  mov      x0, x19
+  000003e8  mov      w1, #0x568
+  000003ec  bl       #0x3ec
+  000003f0  cbz      w21, #0x434
+  000003f4  add      x8, x20, #0x109
+  000003f8  ldr      x9, [x8, #0x10]
+  000003fc  cbz      x9, #0x43c
+  00000400  ldur     w22, [x9, #2]
+  00000404  ldrb     w10, [x9, #6]
+  00000408  cmp      w10, #0
+  0000040c  cset     w23, ne
+  00000410  ldrb     w9, [x9, #7]
+  00000414  cmp      w9, #0
+  00000418  cset     w24, ne
+  0000041c  b        #0x448
+  00000420  mov      x0, x19
+  00000424  mov      w1, #0x568
+  00000428  bl       #0x428
+  0000042c  mov      w8, #2
+  00000430  b        #0x554
+  00000434  mov      w8, #3
+  00000438  b        #0x554
+  0000043c  mov      w24, #0
+  00000440  mov      w23, #0
+  00000444  mov      w22, #0
+  00000448  ldr      x25, [x8]
+  0000044c  cbz      x25, #0x490
+  00000450  ldr      w8, [x25]
+  00000454  sub      x20, x8, #4
+  00000458  and      x0, x20, #0xfffffffffffffffe
+  0000045c  bl       #0x45c
+  00000460  cbz      x0, #0x548
+  00000464  mov      x21, x0
+  00000468  lsr      x26, x20, #1
+  0000046c  add      x1, x25, #8
+  00000470  mov      x2, x20
+  00000474  bl       #0x474
+  00000478  ldr      w8, [x25, #4]
+  0000047c  stp      x26, x21, [x19, #0x10]
+  00000480  stp      w22, w8, [x19, #8]
+  00000484  strb     w23, [x19, #0x20]
+  00000488  strb     w24, [x19, #0x21]
+  0000048c  b        #0x558
+  00000490  ldr      x25, [x8, #8]
+  00000494  cbz      x25, #0x550
+  00000498  ldr      w8, [x25]
+  0000049c  ldur     w2, [x25, #5]
+  000004a0  lsl      x8, x8, #3
+  000004a4  sub      x8, x8, #0x48
+  000004a8  cmp      x8, x2
+  000004ac  b.lo     #0x5a8
+  000004b0  add      x20, x25, #4
+  000004b4  add      x1, x25, #0xd
+  000004b8  sub      x0, x29, #0x68
+  000004bc  mov      x3, #0
+  000004c0  bl       #0x4c0
+  000004c4  add      x0, sp, #0x10
+  000004c8  mov      x1, x20
+  000004cc  mov      w2, #0
+  000004d0  mov      x3, #0
+  000004d4  bl       #0x4d4
+  000004d8  mov      w0, #0xd40
+  000004dc  movk     w0, #3, lsl #16
+  000004e0  bl       #0x4e0
+  000004e4  cbz      x0, #0x548
+  000004e8  mov      x20, x0
+  000004ec  mov      x26, #0
+  000004f0  mov      w27, #0x86a0
+  000004f4  movk     w27, #1, lsl #16
+  000004f8  add      x0, sp, #0x10
+  000004fc  sub      x1, x29, #0x68
+  00000500  add      x2, sp, #0xe
+  00000504  bl       #0x504
+  00000508  cbnz     w0, #0x578
+  0000050c  ldrh     w1, [sp, #0xe]
+  00000510  add      x0, sp, #0x10
+  00000514  bl       #0x514
+  00000518  mov      x21, x0
+  0000051c  cmp      x26, x27
+  00000520  b.lo     #0x53c
+  00000524  lsl      x1, x27, #2
+  00000528  mov      x0, x20
+  0000052c  bl       #0x52c
+  00000530  cbz      x0, #0x594
+  00000534  lsl      x27, x27, #1
+  00000538  mov      x20, x0
+  0000053c  strh     w21, [x20, x26, lsl #1]
+  00000540  add      x26, x26, #1
+  00000544  b        #0x4f8
+  00000548  mov      w8, #0x13
+  0000054c  b        #0x554
+  00000550  mov      w8, #7
+  00000554  str      w8, [x19]
+  00000558  ldp      x29, x30, [sp, #0xf0]
+  0000055c  ldp      x20, x19, [sp, #0xe0]
+  00000560  ldp      x22, x21, [sp, #0xd0]
+  00000564  ldp      x24, x23, [sp, #0xc0]
+  00000568  ldp      x26, x25, [sp, #0xb0]
+  0000056c  ldp      x28, x27, [sp, #0xa0]
+  00000570  add      sp, sp, #0x100
+  00000574  ret
+  00000578  cmp      w0, #3
+  0000057c  b.ne     #0x58c
+  00000580  ldur     w8, [x25, #9]
+  00000584  stp      x26, x20, [x19, #0x10]
+  00000588  b        #0x480
+  0000058c  mov      w21, #6
+  00000590  b        #0x598
+  00000594  mov      w21, #0x13
+  00000598  mov      x0, x20
+  0000059c  bl       #0x59c
+  000005a0  str      w21, [x19]
+  000005a4  b        #0x558
+  000005a8  bl       #0x5a8
+
+=== _PPCollection_freeAudioTimeline @ 0x5ac (44 bytes) ===
+  000005ac  stp      x20, x19, [sp, #-0x20]!
+  000005b0  stp      x29, x30, [sp, #0x10]
+  000005b4  add      x29, sp, #0x10
+  000005b8  mov      x19, x0
+  000005bc  ldr      x0, [x0, #0x10]
+  000005c0  cbz      x0, #0x5cc
+  000005c4  bl       #0x5c4
+  000005c8  str      xzr, [x19, #0x10]
+  000005cc  ldp      x29, x30, [sp, #0x10]
+  000005d0  ldp      x20, x19, [sp], #0x20
+  000005d4  ret
+
+=== _PPCollection_buttonPressSequenceString @ 0x5d8 (252 bytes) ===
+  000005d8  stp      x28, x27, [sp, #-0x60]!
+  000005dc  stp      x26, x25, [sp, #0x10]
+  000005e0  stp      x24, x23, [sp, #0x20]
+  000005e4  stp      x22, x21, [sp, #0x30]
+  000005e8  stp      x20, x19, [sp, #0x40]
+  000005ec  stp      x29, x30, [sp, #0x50]
+  000005f0  add      x29, sp, #0x50
+  000005f4  cbz      x0, #0x69c
+  000005f8  ldrb     w8, [x0]
+  000005fc  cbz      w8, #0x69c
+  00000600  add      x8, x0, #0x101
+  00000604  ldr      x8, [x8]
+  00000608  cbz      x8, #0x69c
+  0000060c  ldur     w20, [x8, #2]
+  00000610  ldur     w21, [x8, #6]
+  00000614  add      w23, w21, w21, lsl #1
+  00000618  mov      w0, #1
+  0000061c  bfi      w0, w23, #1, #0x1f
+  00000620  bl       #0x620
+  00000624  mov      x19, x0
+  00000628  cbz      x0, #0x6a0
+  0000062c  cbz      w21, #0x6c0
+  00000630  mov      w9, #0
+  00000634  mov      w8, #0
+  00000638  mov      w22, #0
+  0000063c  lsl      w23, w23, #1
+  00000640  mov      w24, #1
+  00000644  mov      w25, #5
+  00000648  adrp     x26, #0
+  0000064c  add      x26, x26, #0
+  00000650  adrp     x27, #0
+  00000654  add      x27, x27, #0
+  00000658  lsl      w9, w24, w9
+  0000065c  ands     w9, w9, w20
+  00000660  cinc     x2, x25, eq
+  00000664  add      x28, x2, w8, sxtw
+  00000668  cmp      x28, x23
+  0000066c  b.hi     #0x6c8
+  00000670  sxtw     x8, w8
+  00000674  cmp      w9, #0
+  00000678  csel     x1, x27, x26, eq
+  0000067c  add      x0, x19, x8
+  00000680  bl       #0x680
+  00000684  add      w22, w22, #1
+  00000688  and      w9, w22, #0xff
+  0000068c  cmp      w21, w22, uxtb
+  00000690  mov      x8, x28
+  00000694  b.hi     #0x658
+  00000698  b        #0x6cc
+  0000069c  mov      x19, #0
+  000006a0  mov      x0, x19
+  000006a4  ldp      x29, x30, [sp, #0x50]
+  000006a8  ldp      x20, x19, [sp, #0x40]
+  000006ac  ldp      x22, x21, [sp, #0x30]
+  000006b0  ldp      x24, x23, [sp, #0x20]
+  000006b4  ldp      x26, x25, [sp, #0x10]
+  000006b8  ldp      x28, x27, [sp], #0x60
+  000006bc  ret
+  000006c0  mov      w28, #0
+  000006c4  b        #0x6cc
+  000006c8  mov      x28, x8
+  000006cc  strb     wzr, [x19, w28, sxtw]
+  000006d0  b        #0x6a0
+
+=== _PPCollection_lifetimeCollectionCount @ 0x6d4 (136 bytes) ===
+  000006d4  stp      x20, x19, [sp, #-0x20]!
+  000006d8  stp      x29, x30, [sp, #0x10]
+  000006dc  add      x29, sp, #0x10
+  000006e0  mov      x19, x8
+  000006e4  cbz      x0, #0x714
+  000006e8  ldrb     w8, [x0]
+  000006ec  cbz      w8, #0x728
+  000006f0  add      x8, x0, #0x121
+  000006f4  ldr      x20, [x8]
+  000006f8  cbz      x20, #0x73c
+  000006fc  mov      x0, x19
+  00000700  mov      w1, #0x568
+  00000704  bl       #0x704
+  00000708  ldur     w8, [x20, #2]
+  0000070c  str      w8, [x19, #8]
+  00000710  b        #0x750
+  00000714  mov      x0, x19
+  00000718  mov      w1, #0x568
+  0000071c  bl       #0x71c
+  00000720  mov      w8, #2
+  00000724  b        #0x74c
+  00000728  mov      x0, x19
+  0000072c  mov      w1, #0x568
+  00000730  bl       #0x730
+  00000734  mov      w8, #3
+  00000738  b        #0x74c
+  0000073c  mov      x0, x19
+  00000740  mov      w1, #0x568
+  00000744  bl       #0x744
+  00000748  mov      w8, #7
+  0000074c  str      w8, [x19]
+  00000750  ldp      x29, x30, [sp, #0x10]
+  00000754  ldp      x20, x19, [sp], #0x20
+  00000758  ret
+
+=== _PPCollection_createAudioTimeline.cold.1 @ 0x75c (40 bytes) ===
+  0000075c  stp      x29, x30, [sp, #-0x10]!
+  00000760  mov      x29, sp
+  00000764  adrp     x0, #0
+  00000768  add      x0, x0, #0
+  0000076c  adrp     x1, #0
+  00000770  add      x1, x1, #0
+  00000774  adrp     x3, #0
+  00000778  add      x3, x3, #0
+  0000077c  mov      w2, #0xdf
+  00000780  bl       #0x780
