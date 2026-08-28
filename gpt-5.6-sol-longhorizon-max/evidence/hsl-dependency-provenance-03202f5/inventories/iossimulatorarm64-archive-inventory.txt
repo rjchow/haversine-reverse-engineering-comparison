@@ -1,0 +1,17 @@
+index	compressed	uncompressed	crc32	sha256	kind	member
+0	2	0	00000000	-	directory	default/
+1	1222	2259	09a4c9fa	a00868f4eaca32ba2d4aa24750c49ddd8fe4e2986fc081c280b9dbacdc6103a4	UTF-8 text	default/manifest
+2	2	0	00000000	-	directory	default/linkdata/
+3	76	111	8d7db9d0	8869e03e61e6a5acd1d813848ef9f3ba37ca4b26369d85a27d69afd8164263db	UTF-8 text	default/linkdata/module
+4	2	0	00000000	-	directory	default/linkdata/package_HaversineSatelliteLibrary/
+5	11736	53232	f358f1a0	e20bd5887962effe5525a2625d1307cfdeb86c20505fa7c7d7339ac7022f0854	binary/serialized data	default/linkdata/package_HaversineSatelliteLibrary/0_HaversineSatelliteLibrary.knm
+6	3080	9752	f407205d	5ff30e450cebe00da3a56dbc37bf4b9f0e8474bc984f11ec584e0628d9fe2760	binary/serialized data	default/linkdata/package_HaversineSatelliteLibrary/1_HaversineSatelliteLibrary.knm
+7	4388	17879	39fac203	da206a297144476486900f74516e04cd12248bcdce88d035e8a550b70ea449e3	binary/serialized data	default/linkdata/package_HaversineSatelliteLibrary/2_HaversineSatelliteLibrary.knm
+8	2073	7283	4fcf7093	fb80c4b28842266ef3cc31787682a51f57589c4b7ab1086b273552828dc19cca	binary/serialized data	default/linkdata/package_HaversineSatelliteLibrary/3_HaversineSatelliteLibrary.knm
+9	2	0	00000000	-	directory	default/targets/
+10	2	0	00000000	-	directory	default/targets/ios_simulator_arm64/
+11	2	0	00000000	-	directory	default/targets/ios_simulator_arm64/included/
+12	2349341	9005008	478488a8	bdffecdf1f46d9313a058df6f75bce2e53a8a2d3c038b4175faead1f59fa264b	Mach-O universal/fat big-endian	default/targets/ios_simulator_arm64/included/libHaversineSatelliteLibrary.a
+13	2	0	00000000	-	directory	default/targets/ios_simulator_arm64/native/
+14	19228	66256	c4b9f7c7	16306fd3b74df74936876ec7d882d3709a368a028f706eba145cfaa1dc391fa0	LLVM bitcode wrapper	default/targets/ios_simulator_arm64/native/cstubs.bc
+15	2	0	00000000	-	directory	default/resources/

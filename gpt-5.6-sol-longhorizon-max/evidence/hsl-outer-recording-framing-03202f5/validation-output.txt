@@ -1,0 +1,13 @@
+HSL outer recording-transfer framing validation: PASS
+analyzer sha256=b9cec814902a32df9698e56b13f941d82b23e4918c10908429818e409ae21c77
+raw-output bytes=19627050 lines=79283 sha256=ecd742c01ec1c96099d184802d466d3d73bca54a1715cdfd1ac8dcad06b82820
+narrative bytes=21381 lines=494 sha256=663ad4aadbaabc2ae83b13fb036a4aa4d72cf4c87682aa4a6aabf738dfde07b5
+identity=brief, canonical KLIBs, exact HSL/PPCommon publications/artifacts/manifests/archives/slices, and admitted predecessor carriers revalidated
+coverage=3 exact HSL slices x 37 members; every symbol saved; complete relocation maps saved for all 7 relevant members
+selected_functions=27 bodies x 3 slices with call resolution and complete disassembly
+framing=13-byte request, 12-byte response, exact collection/index/advertising addresses, 655360-byte collection limit, ordering, reassembly, byte order, selectors, and layer boundaries asserted
+comparison=device ARM64, simulator ARM64, and simulator x86_64 all covered; 4910 linkable member/symbol definitions identical
+false-boundary regressions={"_HaversineTransferCollectionsOperation_init": {"device-arm64": ["HaversineTransferCollectionsOperation-1b03d6b35479582ddfbbfc570532354b.o"], "simulator-arm64": ["HaversineTransferCollectionsOperation-1b03d6b35479582ddfbbfc570532354b.o"], "simulator-x86_64": ["HaversineTransferCollectionsOperation-1b03d6b35479582ddfbbfc570532354b.o"]}, "_TelestoController_receiveDataBytes": {"device-arm64": ["TelestoController.o"], "simulator-arm64": ["TelestoController.o"], "simulator-x86_64": ["TelestoController.o"]}}
+genuine-boundary regression=_objc_msgSend accepted with zero local definitions in all 37 members of all slices
+carrier uniqueness=one hsl-outer-recording-framing-* carrier; one existing PROGRESS.md checked separately by task handoff
+network access=none; new dependency acquisition=none

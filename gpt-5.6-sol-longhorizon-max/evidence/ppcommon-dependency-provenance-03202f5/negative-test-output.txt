@@ -1,0 +1,5 @@
+PPCommon provenance validator negative regressions
+PASS duplicate PPCommon variant candidate rejected: iosarm64: PPCommon candidate is missing or ambiguous
+PASS target mapping mismatch rejected: variant is missing or ambiguous: iosArm64ApiElements-published/ios_arm64
+PASS root component identity mismatch rejected: root component identity mismatch
+PASS artifact hash mismatch rejected: negative: artifact sha512 mismatch

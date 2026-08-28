@@ -1,0 +1,20 @@
+label: iosarm64-hsl-sha256
+requested-url: https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine-iosarm64/03202f5/haversine-iosarm64-03202f5-cinterop-haversineSatelliteLibrary.klib.sha256
+http-status: 200
+effective-url: https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine-iosarm64/03202f5/haversine-iosarm64-03202f5-cinterop-haversineSatelliteLibrary.klib.sha256
+payload-bytes: 64
+payload-sha256: 326cd84bec35e1bbc007fe2fa14aedebdf8683ed77dd1eaea8de7a8d9ceaeadf
+response-headers:
+  Date: Thu, 27 Aug 2026 14:29:37 GMT
+  Content-Type: text/plain
+  Content-Length: 64
+  Connection: close
+cf-ray: [redacted edge identifier]
+  CF-Cache-Status: MISS
+  Accept-Ranges: bytes
+  ETag: "49da5f3c4dbb6eca7371a339699a1035"
+  Last-Modified: Mon, 06 Apr 2026 22:50:44 GMT
+  X-Checksum-MD5: 49da5f3c4dbb6eca7371a339699a1035
+  X-Checksum-SHA1: 00ab1b14f8e1f7b5f96296cecd1f9ab01ce73d57
+  Server: cloudflare
+  alt-svc: h3=":443"; ma=86400

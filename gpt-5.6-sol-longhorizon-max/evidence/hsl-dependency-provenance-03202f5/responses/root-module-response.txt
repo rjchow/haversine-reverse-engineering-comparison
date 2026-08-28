@@ -1,0 +1,21 @@
+label: root-module
+requested-url: https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine/03202f5/haversine-03202f5.module
+http-status: 200
+effective-url: https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine/03202f5/haversine-03202f5.module
+payload-bytes: 10921
+payload-sha256: fbec57094ef8dd94a9eecdfb342e355c6ba67001c8ec78165ae97c34dd13c65d
+response-headers:
+  Date: Thu, 27 Aug 2026 14:29:36 GMT
+  Content-Type: application/vnd.org.gradle.module+json
+  Content-Length: 10921
+  Connection: close
+cf-ray: [redacted edge identifier]
+  CF-Cache-Status: HIT
+  Accept-Ranges: bytes
+  Age: 368316
+  ETag: "83f088557348ce87551ab2db49c8b1c9"
+  Last-Modified: Mon, 06 Apr 2026 22:50:44 GMT
+  X-Checksum-MD5: 83f088557348ce87551ab2db49c8b1c9
+  X-Checksum-SHA1: 65c7249bbe9268898bb01182eef2927ac8d07d16
+  Server: cloudflare
+  alt-svc: h3=":443"; ma=86400

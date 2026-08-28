@@ -1,0 +1,341 @@
+PPCommon independent CLI archive/section corroboration
+scope: file type, ZIP integrity, archive members, fat headers, and section headers only
+semantic-disassembly: not performed
+
+command: /usr/bin/file ./evidence/ppcommon-dependency-provenance-03202f5/artifacts/haversine-iosarm64-03202f5-cinterop-PPCommon.klib ./evidence/ppcommon-dependency-provenance-03202f5/artifacts/haversine-iossimulatorarm64-03202f5-cinterop-PPCommon.klib ./evidence/ppcommon-dependency-provenance-03202f5/extracted/iosarm64/default/targets/ios_arm64/included/libPPCommon_static.a ./evidence/ppcommon-dependency-provenance-03202f5/extracted/iossimulatorarm64/default/targets/ios_simulator_arm64/included/libPPCommon_static.a
+exit-code: 0
+stdout:
+./evidence/ppcommon-dependency-provenance-03202f5/artifacts/haversine-iosarm64-03202f5-cinterop-PPCommon.klib:                                   Zip archive data, at least v2.0 to extract, compression method=deflate
+./evidence/ppcommon-dependency-provenance-03202f5/artifacts/haversine-iossimulatorarm64-03202f5-cinterop-PPCommon.klib:                          Zip archive data, at least v2.0 to extract, compression method=deflate
+./evidence/ppcommon-dependency-provenance-03202f5/extracted/iosarm64/default/targets/ios_arm64/included/libPPCommon_static.a:                    current ar archive random library
+./evidence/ppcommon-dependency-provenance-03202f5/extracted/iossimulatorarm64/default/targets/ios_simulator_arm64/included/libPPCommon_static.a: Mach-O universal binary with 2 architectures: [x86_64:\012- current ar archive random library] [\012- arm64:\012- current ar archive random library]
+stderr:
+
+
+command: /usr/bin/unzip -t ./evidence/ppcommon-dependency-provenance-03202f5/artifacts/haversine-iosarm64-03202f5-cinterop-PPCommon.klib
+exit-code: 0
+stdout:
+Archive:  ./evidence/ppcommon-dependency-provenance-03202f5/artifacts/haversine-iosarm64-03202f5-cinterop-PPCommon.klib
+    testing: default/                 OK
+    testing: default/manifest         OK
+    testing: default/linkdata/        OK
+    testing: default/linkdata/module   OK
+    testing: default/linkdata/package_PPCommon/   OK
+    testing: default/linkdata/package_PPCommon/0_PPCommon.knm   OK
+    testing: default/linkdata/package_PPCommon/1_PPCommon.knm   OK
+    testing: default/linkdata/package_PPCommon/2_PPCommon.knm   OK
+    testing: default/linkdata/package_PPCommon/3_PPCommon.knm   OK
+    testing: default/linkdata/package_PPCommon/4_PPCommon.knm   OK
+    testing: default/linkdata/package_PPCommon/5_PPCommon.knm   OK
+    testing: default/targets/         OK
+    testing: default/targets/ios_arm64/   OK
+    testing: default/targets/ios_arm64/included/   OK
+    testing: default/targets/ios_arm64/included/libPPCommon_static.a   OK
+    testing: default/targets/ios_arm64/native/   OK
+    testing: default/targets/ios_arm64/native/cstubs.bc   OK
+    testing: default/resources/       OK
+No errors detected in compressed data of ./evidence/ppcommon-dependency-provenance-03202f5/artifacts/haversine-iosarm64-03202f5-cinterop-PPCommon.klib.
+stderr:
+
+
+command: /usr/bin/unzip -t ./evidence/ppcommon-dependency-provenance-03202f5/artifacts/haversine-iossimulatorarm64-03202f5-cinterop-PPCommon.klib
+exit-code: 0
+stdout:
+Archive:  ./evidence/ppcommon-dependency-provenance-03202f5/artifacts/haversine-iossimulatorarm64-03202f5-cinterop-PPCommon.klib
+    testing: default/                 OK
+    testing: default/manifest         OK
+    testing: default/linkdata/        OK
+    testing: default/linkdata/module   OK
+    testing: default/linkdata/package_PPCommon/   OK
+    testing: default/linkdata/package_PPCommon/0_PPCommon.knm   OK
+    testing: default/linkdata/package_PPCommon/1_PPCommon.knm   OK
+    testing: default/linkdata/package_PPCommon/2_PPCommon.knm   OK
+    testing: default/linkdata/package_PPCommon/3_PPCommon.knm   OK
+    testing: default/linkdata/package_PPCommon/4_PPCommon.knm   OK
+    testing: default/linkdata/package_PPCommon/5_PPCommon.knm   OK
+    testing: default/targets/         OK
+    testing: default/targets/ios_simulator_arm64/   OK
+    testing: default/targets/ios_simulator_arm64/included/   OK
+    testing: default/targets/ios_simulator_arm64/included/libPPCommon_static.a   OK
+    testing: default/targets/ios_simulator_arm64/native/   OK
+    testing: default/targets/ios_simulator_arm64/native/cstubs.bc   OK
+    testing: default/resources/       OK
+No errors detected in compressed data of ./evidence/ppcommon-dependency-provenance-03202f5/artifacts/haversine-iossimulatorarm64-03202f5-cinterop-PPCommon.klib.
+stderr:
+
+
+command: /usr/bin/llvm-ar t ./evidence/ppcommon-dependency-provenance-03202f5/extracted/iosarm64/default/targets/ios_arm64/included/libPPCommon_static.a
+exit-code: 0
+stdout:
+DDRiceCompression.o
+PPSatelliteEvents.o
+PPParsing.o
+PPRebootReasons.o
+PPBluetoothUtils.o
+PPTypes.o
+PPRingApplicationData.o
+PPCollection.o
+stderr:
+
+
+command: /usr/bin/llvm-objdump --macho --archive-headers ./evidence/ppcommon-dependency-provenance-03202f5/extracted/iosarm64/default/targets/ios_arm64/included/libPPCommon_static.a
+exit-code: 0
+stdout:
+Archive : ./evidence/ppcommon-dependency-provenance-03202f5/extracted/iosarm64/default/targets/ios_arm64/included/libPPCommon_static.a
+-rw-r--r--  0/0    2676 Thu Jan  1 00:00:00 1970 __.SYMDEF SORTED
+-rw-r--r--  0/0    5348 Thu Jan  1 00:00:00 1970 DDRiceCompression.o
+-rw-r--r--  0/0    6364 Thu Jan  1 00:00:00 1970 PPSatelliteEvents.o
+-rw-r--r--  0/0    5540 Thu Jan  1 00:00:00 1970 PPParsing.o
+-rw-r--r--  0/0    5708 Thu Jan  1 00:00:00 1970 PPRebootReasons.o
+-rw-r--r--  0/0     828 Thu Jan  1 00:00:00 1970 PPBluetoothUtils.o
+-rw-r--r--  0/0    2772 Thu Jan  1 00:00:00 1970 PPTypes.o
+-rw-r--r--  0/0    4244 Thu Jan  1 00:00:00 1970 PPRingApplicationData.o
+-rw-r--r--  0/0    4748 Thu Jan  1 00:00:00 1970 PPCollection.o
+stderr:
+
+
+command: /usr/bin/llvm-objdump --macho --universal-headers ./evidence/ppcommon-dependency-provenance-03202f5/extracted/iossimulatorarm64/default/targets/ios_simulator_arm64/included/libPPCommon_static.a
+exit-code: 0
+stdout:
+Fat headers
+fat_magic FAT_MAGIC
+nfat_arch 2
+architecture x86_64
+    cputype CPU_TYPE_X86_64
+    cpusubtype CPU_SUBTYPE_X86_64_ALL
+    capabilities 0x0
+    offset 48
+    size 36560
+    align 2^3 (8)
+architecture arm64
+    cputype CPU_TYPE_ARM64
+    cpusubtype CPU_SUBTYPE_ARM64_ALL
+    capabilities 0x0
+    offset 36608
+    size 38904
+    align 2^3 (8)
+Archive : ./evidence/ppcommon-dependency-provenance-03202f5/extracted/iossimulatorarm64/default/targets/ios_simulator_arm64/included/libPPCommon_static.a
+stderr:
+
+
+command: /usr/bin/llvm-objdump --macho --arch=arm64 --archive-headers ./evidence/ppcommon-dependency-provenance-03202f5/extracted/iossimulatorarm64/default/targets/ios_simulator_arm64/included/libPPCommon_static.a
+exit-code: 0
+stdout:
+Archive : ./evidence/ppcommon-dependency-provenance-03202f5/extracted/iossimulatorarm64/default/targets/ios_simulator_arm64/included/libPPCommon_static.a
+-rw-r--r--  0/0    2676 Thu Jan  1 00:00:00 1970 __.SYMDEF SORTED
+-rw-r--r--  0/0    5364 Thu Jan  1 00:00:00 1970 DDRiceCompression.o
+-rw-r--r--  0/0    6380 Thu Jan  1 00:00:00 1970 PPSatelliteEvents.o
+-rw-r--r--  0/0    5556 Thu Jan  1 00:00:00 1970 PPParsing.o
+-rw-r--r--  0/0    5724 Thu Jan  1 00:00:00 1970 PPRebootReasons.o
+-rw-r--r--  0/0     844 Thu Jan  1 00:00:00 1970 PPBluetoothUtils.o
+-rw-r--r--  0/0    2788 Thu Jan  1 00:00:00 1970 PPTypes.o
+-rw-r--r--  0/0    4260 Thu Jan  1 00:00:00 1970 PPRingApplicationData.o
+-rw-r--r--  0/0    4764 Thu Jan  1 00:00:00 1970 PPCollection.o
+stderr:
+
+
+command: /usr/bin/llvm-objdump --macho --arch=x86_64 --archive-headers ./evidence/ppcommon-dependency-provenance-03202f5/extracted/iossimulatorarm64/default/targets/ios_simulator_arm64/included/libPPCommon_static.a
+exit-code: 0
+stdout:
+Archive : ./evidence/ppcommon-dependency-provenance-03202f5/extracted/iossimulatorarm64/default/targets/ios_simulator_arm64/included/libPPCommon_static.a
+-rw-r--r--  0/0    2676 Thu Jan  1 00:00:00 1970 __.SYMDEF SORTED
+-rw-r--r--  0/0    5060 Thu Jan  1 00:00:00 1970 DDRiceCompression.o
+-rw-r--r--  0/0    5908 Thu Jan  1 00:00:00 1970 PPSatelliteEvents.o
+-rw-r--r--  0/0    5284 Thu Jan  1 00:00:00 1970 PPParsing.o
+-rw-r--r--  0/0    5052 Thu Jan  1 00:00:00 1970 PPRebootReasons.o
+-rw-r--r--  0/0     812 Thu Jan  1 00:00:00 1970 PPBluetoothUtils.o
+-rw-r--r--  0/0    2916 Thu Jan  1 00:00:00 1970 PPTypes.o
+-rw-r--r--  0/0    3780 Thu Jan  1 00:00:00 1970 PPRingApplicationData.o
+-rw-r--r--  0/0    4524 Thu Jan  1 00:00:00 1970 PPCollection.o
+stderr:
+
+
+command: /usr/bin/llvm-objdump --macho --arch=arm64 --section-headers ./evidence/ppcommon-dependency-provenance-03202f5/extracted/iosarm64/default/targets/ios_arm64/included/libPPCommon_static.a
+exit-code: 0
+stdout:
+Archive : ./evidence/ppcommon-dependency-provenance-03202f5/extracted/iosarm64/default/targets/ios_arm64/included/libPPCommon_static.a
+
+Sections:
+Idx Name             Size     VMA              Type
+  0 __text           00000730 0000000000000000 TEXT
+  1 __const          00000005 0000000000000730 DATA
+  2 __cstring        00000112 0000000000000735 DATA
+  3 __compact_unwind 00000280 0000000000000848 DATA
+
+Sections:
+Idx Name             Size     VMA              Type
+  0 __text           00000714 0000000000000000 TEXT
+  1 __const          0000000e 0000000000000714 DATA
+  2 __cstring        0000039b 0000000000000722 DATA
+  3 __const          00000090 0000000000000ac0 DATA
+  4 __data           00000030 0000000000000b50 DATA
+  5 __compact_unwind 00000080 0000000000000b80 DATA
+
+Sections:
+Idx Name             Size     VMA              Type
+  0 __text           00000b68 0000000000000000 TEXT
+  1 __const          00000054 0000000000000b68 DATA
+  2 __literal8       00000008 0000000000000bc0 DATA
+  3 __cstring        0000003b 0000000000000bc8 DATA
+  4 __eh_frame       00000050 0000000000000c08 DATA
+  5 __compact_unwind 000001a0 0000000000000c58 DATA
+
+Sections:
+Idx Name             Size     VMA              Type
+  0 __text           00000320 0000000000000000 TEXT
+  1 __const          00000088 0000000000000320 DATA
+  2 __cstring        000005be 00000000000003a8 DATA
+  3 __compact_unwind 00000020 0000000000000968 DATA
+
+Sections:
+Idx Name             Size     VMA              Type
+  0 __text           000000c4 0000000000000000 TEXT
+  1 __compact_unwind 00000060 00000000000000c8 DATA
+
+Sections:
+Idx Name             Size     VMA              Type
+  0 __text           0000003c 0000000000000000 TEXT
+  1 __cstring        00000342 000000000000003c DATA
+  2 __const          000000c8 0000000000000380 DATA
+  3 __compact_unwind 00000060 0000000000000448 DATA
+
+Sections:
+Idx Name             Size     VMA              Type
+  0 __text           00000518 0000000000000000 TEXT
+  1 __cstring        000000b4 0000000000000518 DATA
+  2 __compact_unwind 00000220 00000000000005d0 DATA
+
+Sections:
+Idx Name             Size     VMA              Type
+  0 __text           00000784 0000000000000000 TEXT
+  1 __literal8       00000008 0000000000000788 DATA
+  2 __cstring        0000006c 0000000000000790 DATA
+  3 __compact_unwind 00000180 0000000000000800 DATA
+stderr:
+
+
+command: /usr/bin/llvm-objdump --macho --arch=arm64 --section-headers ./evidence/ppcommon-dependency-provenance-03202f5/extracted/iossimulatorarm64/default/targets/ios_simulator_arm64/included/libPPCommon_static.a
+exit-code: 0
+stdout:
+Archive : ./evidence/ppcommon-dependency-provenance-03202f5/extracted/iossimulatorarm64/default/targets/ios_simulator_arm64/included/libPPCommon_static.a
+
+Sections:
+Idx Name             Size     VMA              Type
+  0 __text           00000730 0000000000000000 TEXT
+  1 __const          00000005 0000000000000730 DATA
+  2 __cstring        00000112 0000000000000735 DATA
+  3 __compact_unwind 00000280 0000000000000848 DATA
+
+Sections:
+Idx Name             Size     VMA              Type
+  0 __text           00000714 0000000000000000 TEXT
+  1 __const          0000000e 0000000000000714 DATA
+  2 __cstring        0000039b 0000000000000722 DATA
+  3 __const          00000090 0000000000000ac0 DATA
+  4 __data           00000030 0000000000000b50 DATA
+  5 __compact_unwind 00000080 0000000000000b80 DATA
+
+Sections:
+Idx Name             Size     VMA              Type
+  0 __text           00000b68 0000000000000000 TEXT
+  1 __const          00000054 0000000000000b68 DATA
+  2 __literal8       00000008 0000000000000bc0 DATA
+  3 __cstring        0000003b 0000000000000bc8 DATA
+  4 __eh_frame       00000050 0000000000000c08 DATA
+  5 __compact_unwind 000001a0 0000000000000c58 DATA
+
+Sections:
+Idx Name             Size     VMA              Type
+  0 __text           00000320 0000000000000000 TEXT
+  1 __const          00000088 0000000000000320 DATA
+  2 __cstring        000005be 00000000000003a8 DATA
+  3 __compact_unwind 00000020 0000000000000968 DATA
+
+Sections:
+Idx Name             Size     VMA              Type
+  0 __text           000000c4 0000000000000000 TEXT
+  1 __compact_unwind 00000060 00000000000000c8 DATA
+
+Sections:
+Idx Name             Size     VMA              Type
+  0 __text           0000003c 0000000000000000 TEXT
+  1 __cstring        00000342 000000000000003c DATA
+  2 __const          000000c8 0000000000000380 DATA
+  3 __compact_unwind 00000060 0000000000000448 DATA
+
+Sections:
+Idx Name             Size     VMA              Type
+  0 __text           00000518 0000000000000000 TEXT
+  1 __cstring        000000b4 0000000000000518 DATA
+  2 __compact_unwind 00000220 00000000000005d0 DATA
+
+Sections:
+Idx Name             Size     VMA              Type
+  0 __text           00000784 0000000000000000 TEXT
+  1 __literal8       00000008 0000000000000788 DATA
+  2 __cstring        0000006c 0000000000000790 DATA
+  3 __compact_unwind 00000180 0000000000000800 DATA
+stderr:
+
+
+command: /usr/bin/llvm-objdump --macho --arch=x86_64 --section-headers ./evidence/ppcommon-dependency-provenance-03202f5/extracted/iossimulatorarm64/default/targets/ios_simulator_arm64/included/libPPCommon_static.a
+exit-code: 0
+stdout:
+Archive : ./evidence/ppcommon-dependency-provenance-03202f5/extracted/iossimulatorarm64/default/targets/ios_simulator_arm64/included/libPPCommon_static.a
+
+Sections:
+Idx Name             Size     VMA              Type
+  0 __text           00000686 0000000000000000 TEXT
+  1 __literal16      00000010 0000000000000690 DATA
+  2 __const          00000005 00000000000006a0 DATA
+  3 __cstring        00000112 00000000000006a5 DATA
+  4 __compact_unwind 00000280 00000000000007b8 DATA
+
+Sections:
+Idx Name             Size     VMA              Type
+  0 __text           00000688 0000000000000000 TEXT
+  1 __literal8       00000008 0000000000000688 DATA
+  2 __cstring        0000039b 0000000000000690 DATA
+  3 __const          00000048 0000000000000a2c DATA
+  4 __data           00000030 0000000000000a80 DATA
+  5 __compact_unwind 00000080 0000000000000ab0 DATA
+
+Sections:
+Idx Name             Size     VMA              Type
+  0 __text           00000c54 0000000000000000 TEXT
+  1 __literal8       00000008 0000000000000c58 DATA
+  2 __cstring        0000003b 0000000000000c60 DATA
+  3 __compact_unwind 000001a0 0000000000000ca0 DATA
+
+Sections:
+Idx Name             Size     VMA              Type
+  0 __text           00000504 0000000000000000 TEXT
+  1 __cstring        000005be 0000000000000504 DATA
+  2 __compact_unwind 00000020 0000000000000ac8 DATA
+
+Sections:
+Idx Name             Size     VMA              Type
+  0 __text           000000b4 0000000000000000 TEXT
+  1 __compact_unwind 00000060 00000000000000b8 DATA
+
+Sections:
+Idx Name             Size     VMA              Type
+  0 __text           00000043 0000000000000000 TEXT
+  1 __cstring        00000342 0000000000000043 DATA
+  2 __const          00000060 0000000000000388 DATA
+  3 __const          00000008 00000000000003e8 DATA
+  4 __compact_unwind 00000060 00000000000003f0 DATA
+
+Sections:
+Idx Name             Size     VMA              Type
+  0 __text           00000401 0000000000000000 TEXT
+  1 __cstring        000000b4 0000000000000401 DATA
+  2 __compact_unwind 00000220 00000000000004b8 DATA
+
+Sections:
+Idx Name             Size     VMA              Type
+  0 __text           00000733 0000000000000000 TEXT
+  1 __literal8       00000008 0000000000000738 DATA
+  2 __cstring        0000006c 0000000000000740 DATA
+  3 __compact_unwind 00000180 00000000000007b0 DATA
+stderr:

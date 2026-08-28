@@ -1,0 +1,21 @@
+label: iosarm64-ppcommon-klib
+requested-url: https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine-iosarm64/03202f5/haversine-iosarm64-03202f5-cinterop-PPCommon.klib
+http-status: 200
+effective-url: https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine-iosarm64/03202f5/haversine-iosarm64-03202f5-cinterop-PPCommon.klib
+payload-bytes: 52154
+payload-sha256: d77e25abb94f8a199dab7857cb8250d0022460e0319a843fc8805c46244d2732
+response-headers:
+  Date: Thu, 27 Aug 2026 16:23:00 GMT
+  Content-Type: application/octet-stream
+  Content-Length: 52154
+  Connection: close
+cf-ray: [redacted edge identifier]
+  CF-Cache-Status: HIT
+  Accept-Ranges: bytes
+  Age: 696150
+  ETag: "ea7520a2f11486d1b6c2d684cb4563ae"
+  Last-Modified: Mon, 06 Apr 2026 22:50:44 GMT
+  X-Checksum-MD5: ea7520a2f11486d1b6c2d684cb4563ae
+  X-Checksum-SHA1: 8f116be74171949b745bbf4a31d5e1de7df2810b
+  Server: cloudflare
+  alt-svc: h3=":443"; ma=86400

@@ -1,0 +1,21 @@
+label: iosarm64-module
+requested-url: https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine-iosarm64/03202f5/haversine-iosarm64-03202f5.module
+http-status: 200
+effective-url: https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine-iosarm64/03202f5/haversine-iosarm64-03202f5.module
+payload-bytes: 6761
+payload-sha256: 0843b1791445ab65fa537c76aede94b1d4c660a6b86acfd9c5d40b959501c6b7
+response-headers:
+  Date: Thu, 27 Aug 2026 14:29:36 GMT
+  Content-Type: application/vnd.org.gradle.module+json
+  Content-Length: 6761
+  Connection: close
+cf-ray: [redacted edge identifier]
+  CF-Cache-Status: HIT
+  Accept-Ranges: bytes
+  Age: 689344
+  ETag: "e97d48e4fd3e0eb50d83965c1dc821bc"
+  Last-Modified: Mon, 06 Apr 2026 22:50:44 GMT
+  X-Checksum-MD5: e97d48e4fd3e0eb50d83965c1dc821bc
+  X-Checksum-SHA1: 71635303682ed6159e3ce318e1270842b92ab1dd
+  Server: cloudflare
+  alt-svc: h3=":443"; ma=86400

@@ -1,0 +1,314 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "io.github.coredevices.haversine",
+    "module": "haversine",
+    "version": "03202f5",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.14.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "metadataApiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        },
+        {
+          "group": "co.touchlab",
+          "module": "kermit",
+          "version": {
+            "requires": "2.0.6"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-io-core",
+          "version": {
+            "requires": "0.7.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-core",
+          "version": {
+            "requires": "3.2.1"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-darwin",
+          "version": {
+            "requires": "3.2.1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "haversine-metadata-03202f5.jar",
+          "url": "haversine-03202f5.jar",
+          "size": 14338,
+          "sha512": "97f6c356fc0712e9810dbfc5f106865878750d13b91d558ae7ede503ff4df8749571fa4a8b133bb063cc2bce65dfdc8c606ac853d8b1c28bd7ffd3035224925a",
+          "sha256": "931f9cd31294e9d47422d9de3bc049eca02248c65e49bba184f67a269635967a",
+          "sha1": "5270e1ef7f0a53d1ebb5aedefeacaf2b7154792e",
+          "md5": "e9364402194af1fe330d7ee590efead2"
+        }
+      ]
+    },
+    {
+      "name": "metadataSourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.platform.type": "common"
+      },
+      "files": [
+        {
+          "name": "haversine-kotlin-03202f5-sources.jar",
+          "url": "haversine-03202f5-sources.jar",
+          "size": 166,
+          "sha512": "7583c9311914975c87dccffd15235a3413f3390f78cb5fc574ca4dc13d84b0da4a15d9c594d9559e83d00fec1fd01888d451c38861c5d02228f838744f32e6e1",
+          "sha256": "5ef40301c6893f8e705607093a5d972c5bd20339107cfc84a4c48a2dce23b117",
+          "sha1": "9aa038eebe39df498b41c5099c5a7ccfb7e0600c",
+          "md5": "5291309fe0dd2de50f0467f2f6a1b5d6"
+        }
+      ]
+    },
+    {
+      "name": "debugApiElements-published",
+      "attributes": {
+        "com.android.build.api.attributes.BuildTypeAttr": "debug",
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../haversine-android-debug/03202f5/haversine-android-debug-03202f5.module",
+        "group": "io.github.coredevices.haversine",
+        "module": "haversine-android-debug",
+        "version": "03202f5"
+      }
+    },
+    {
+      "name": "debugRuntimeElements-published",
+      "attributes": {
+        "com.android.build.api.attributes.BuildTypeAttr": "debug",
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../haversine-android-debug/03202f5/haversine-android-debug-03202f5.module",
+        "group": "io.github.coredevices.haversine",
+        "module": "haversine-android-debug",
+        "version": "03202f5"
+      }
+    },
+    {
+      "name": "debugSourcesElements-published",
+      "attributes": {
+        "com.android.build.api.attributes.BuildTypeAttr": "debug",
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../haversine-android-debug/03202f5/haversine-android-debug-03202f5.module",
+        "group": "io.github.coredevices.haversine",
+        "module": "haversine-android-debug",
+        "version": "03202f5"
+      }
+    },
+    {
+      "name": "releaseApiElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../haversine-android/03202f5/haversine-android-03202f5.module",
+        "group": "io.github.coredevices.haversine",
+        "module": "haversine-android",
+        "version": "03202f5"
+      }
+    },
+    {
+      "name": "releaseRuntimeElements-published",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../haversine-android/03202f5/haversine-android-03202f5.module",
+        "group": "io.github.coredevices.haversine",
+        "module": "haversine-android",
+        "version": "03202f5"
+      }
+    },
+    {
+      "name": "releaseSourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "android",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "androidJvm"
+      },
+      "available-at": {
+        "url": "../../haversine-android/03202f5/haversine-android-03202f5.module",
+        "group": "io.github.coredevices.haversine",
+        "module": "haversine-android",
+        "version": "03202f5"
+      }
+    },
+    {
+      "name": "iosArm64ApiElements-published",
+      "attributes": {
+        "artifactType": "org.jetbrains.kotlin.klib",
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../haversine-iosarm64/03202f5/haversine-iosarm64-03202f5.module",
+        "group": "io.github.coredevices.haversine",
+        "module": "haversine-iosarm64",
+        "version": "03202f5"
+      }
+    },
+    {
+      "name": "iosArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../haversine-iosarm64/03202f5/haversine-iosarm64-03202f5.module",
+        "group": "io.github.coredevices.haversine",
+        "module": "haversine-iosarm64",
+        "version": "03202f5"
+      }
+    },
+    {
+      "name": "iosArm64MetadataElements-published",
+      "attributes": {
+        "artifactType": "org.jetbrains.kotlin.klib",
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../haversine-iosarm64/03202f5/haversine-iosarm64-03202f5.module",
+        "group": "io.github.coredevices.haversine",
+        "module": "haversine-iosarm64",
+        "version": "03202f5"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "artifactType": "org.jetbrains.kotlin.klib",
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../haversine-iossimulatorarm64/03202f5/haversine-iossimulatorarm64-03202f5.module",
+        "group": "io.github.coredevices.haversine",
+        "module": "haversine-iossimulatorarm64",
+        "version": "03202f5"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../haversine-iossimulatorarm64/03202f5/haversine-iossimulatorarm64-03202f5.module",
+        "group": "io.github.coredevices.haversine",
+        "module": "haversine-iossimulatorarm64",
+        "version": "03202f5"
+      }
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "artifactType": "org.jetbrains.kotlin.klib",
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "available-at": {
+        "url": "../../haversine-iossimulatorarm64/03202f5/haversine-iossimulatorarm64-03202f5.module",
+        "group": "io.github.coredevices.haversine",
+        "module": "haversine-iossimulatorarm64",
+        "version": "03202f5"
+      }
+    }
+  ]
+}

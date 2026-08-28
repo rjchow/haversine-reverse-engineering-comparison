@@ -1,0 +1,19 @@
+index	compressed	uncompressed	crc32	sha256	kind	member
+0	2	0	00000000	-	directory	default/
+1	795	1564	0ff1e499	a23f7bf562c4f0af4a9a5f5ac7babdeae69d3457bebec5a6e2d44de16d7e69fb	UTF-8 text	default/manifest
+2	2	0	00000000	-	directory	default/linkdata/
+3	65	77	53b18c73	06dce289633710325f4a5a2a1cb7d4eadde31afe1c0c087d8fa04a93688def7a	UTF-8 text	default/linkdata/module
+4	2	0	00000000	-	directory	default/linkdata/package_PPCommon/
+5	7723	40528	e5729b64	613f5d751ea52c291e31310ed987587c6d09043d21900e7220d712bcf92bc0bb	binary/serialized data	default/linkdata/package_PPCommon/0_PPCommon.knm
+6	4657	16580	e162dd84	244650fa05f8e49e7612a6aca51850f624501b04be795107fb4ad1f73d0b8f52	binary/serialized data	default/linkdata/package_PPCommon/1_PPCommon.knm
+7	279	476	063a67e2	e73131bca9d12d8feda4f3ac905709806bdfecf11bd38cb4cf86f62c59fad924	binary/serialized data	default/linkdata/package_PPCommon/2_PPCommon.knm
+8	4794	16047	0d280bad	4c0404f9c520776ce4808f8e5ff056ea057223fa8db0e7756ccf76fdc3214ca4	binary/serialized data	default/linkdata/package_PPCommon/3_PPCommon.knm
+9	2111	7768	e5e84f20	75c1ddb660df31b85a140f75efc67cca1dc6d7d90857663ac12d653655c8e2a9	binary/serialized data	default/linkdata/package_PPCommon/4_PPCommon.knm
+10	710	1663	a57d251c	68278214cffb7009fdf083d56d5dd03a98b0d9bea0515b1e33560315d0f98c15	binary/serialized data	default/linkdata/package_PPCommon/5_PPCommon.knm
+11	2	0	00000000	-	directory	default/targets/
+12	2	0	00000000	-	directory	default/targets/ios_arm64/
+13	2	0	00000000	-	directory	default/targets/ios_arm64/included/
+14	14686	38776	60903b4f	83101cb5c59856f54c9f76e366ce58a324bb5f76abf17f11219efb7760fe56fb	Unix ar archive	default/targets/ios_arm64/included/libPPCommon_static.a
+15	2	0	00000000	-	directory	default/targets/ios_arm64/native/
+16	13706	38032	15c04e1e	68c4774db60fa32c6042ecd6a53d7a0fb05363c8f26fb276ab86cf5ad67563c4	LLVM bitcode wrapper	default/targets/ios_arm64/native/cstubs.bc
+17	2	0	00000000	-	directory	default/resources/

@@ -1,0 +1,21 @@
+label: iosarm64-pom
+requested-url: https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine-iosarm64/03202f5/haversine-iosarm64-03202f5.pom
+http-status: 200
+effective-url: https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine-iosarm64/03202f5/haversine-iosarm64-03202f5.pom
+payload-bytes: 2820
+payload-sha256: 949988ead06a440c0d573ca25abb033741a6514495e78c88418c943d17ae2168
+response-headers:
+  Date: Thu, 27 Aug 2026 14:29:36 GMT
+  Content-Type: text/xml
+  Content-Length: 2820
+  Connection: close
+cf-ray: [redacted edge identifier]
+  CF-Cache-Status: HIT
+  Accept-Ranges: bytes
+  Age: 368362
+  ETag: "562867937bb765b793ee689435296684"
+  Last-Modified: Mon, 06 Apr 2026 22:50:44 GMT
+  X-Checksum-MD5: 562867937bb765b793ee689435296684
+  X-Checksum-SHA1: d51751dc8a942d8d166a6f0b10ee53564a8a89ce
+  Server: cloudflare
+  alt-svc: h3=":443"; ma=86400

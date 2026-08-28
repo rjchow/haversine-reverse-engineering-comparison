@@ -1,0 +1,15 @@
+Ring storage / pre-callback boundary validation: PASS
+analyzer sha256=a06c97e89c8529e181b901665d17e3d43d184c1994f79ea3fee2e7f4864d989b
+raw-output bytes=23130319 lines=152279 sha256=98f49bcc410617c957fbee65b6116f46b18d8397814e8e87fb7b19641df51cb5
+narrative bytes=21826 lines=492 sha256=c4386afc848bebf9e720d3ed90a2e773a18b0c3c599a60d018b7853857f044dd
+identity=brief, canonical KLIBs, exact HSL/PPCommon publications/artifacts/manifests/archives/slices, and admitted predecessor carriers revalidated
+coverage=3 slices x (37 HSL + 8 PPCommon members); 35039 symbol records; every undefined name resolved against the combined 45-member slice
+candidate search=every member symbol table, printable byte strings, and text relocations searched with saved per-member coverage/results
+trace=10 callback boundary bodies + complete 14-function read-last C member + exact 12-function PP collection/audio closure, all disassembled across 3 slices
+relocations=complete llvm-objdump relocation output saved for 8 relevant HSL and 3 relevant PPCommon members per slice
+boundary=_objc_msgSend/value/CoreBluetooth accepted only after zero definitions in all 45 members of all slices
+false-boundary regressions={"_DDRiceDecompressionChannel_decodeDiff": {"device-arm64": ["ppcommon:DDRiceCompression.o"], "simulator-arm64": ["ppcommon:DDRiceCompression.o"], "simulator-x86_64": ["ppcommon:DDRiceCompression.o"]}, "_GSParseRecordsInRawData": {"device-arm64": ["ppcommon:PPParsing.o"], "simulator-arm64": ["ppcommon:PPParsing.o"], "simulator-x86_64": ["ppcommon:PPParsing.o"]}, "_HaversineReadLastAudioSamplesOperation_init": {"device-arm64": ["hsl:HaversineReadLastAudioSamplesOperation.o"], "simulator-arm64": ["hsl:HaversineReadLastAudioSamplesOperation.o"], "simulator-x86_64": ["hsl:HaversineReadLastAudioSamplesOperation.o"]}, "_PPCollection_createAudioTimeline": {"device-arm64": ["ppcommon:PPCollection.o"], "simulator-arm64": ["ppcommon:PPCollection.o"], "simulator-x86_64": ["ppcommon:PPCollection.o"]}, "_PPCollection_createFromBinaryData": {"device-arm64": ["ppcommon:PPCollection.o"], "simulator-arm64": ["ppcommon:PPCollection.o"], "simulator-x86_64": ["ppcommon:PPCollection.o"]}, "_TelestoController_receiveDataBytes": {"device-arm64": ["hsl:TelestoController.o"], "simulator-arm64": ["hsl:TelestoController.o"], "simulator-x86_64": ["hsl:TelestoController.o"]}}
+layers=stored bytes, firmware pre-callback behavior, HSL callback copying, read-last diagnostic transform, PPCommon records, and outer transport separately classified
+comparison=device ARM64, simulator ARM64, and simulator x86_64 coverage/similarities/differences/uncertainty asserted
+carrier uniqueness=one ring-storage-precallback-* carrier; existing PROGRESS.md contains final increment and outstanding security/report work
+network access=none; new dependency acquisition=none

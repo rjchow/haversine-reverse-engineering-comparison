@@ -1,0 +1,6 @@
+PASS archive SHA-256 values match recorded values and Maven Central sidecars
+PASS both ZIP/KLIB archives pass full integrity tests
+PASS extracted manifests identify ios_arm64 and ios_simulator_arm64
+PASS target native directories contain no files and extracted members have no Mach-O identification
+PASS exactly two canonical downloads and two canonical extracted roots exist; no partial candidates remain
+PASS durable provenance and progress records exist and Phase 1 remains explicitly outstanding

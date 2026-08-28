@@ -1,0 +1,15 @@
+Security / persistent-secret exact-host analysis validation: PASS
+analyzer sha256=c200e9154c76b092c785eda422bd83401f235ae51e00e508d58a2181871f9a47
+raw-output bytes=24755761 lines=214354 sha256=16a6fbd8d170c1c56b82364f36a6f6e71512a82b2bd78b74abdb43411f32e753
+narrative bytes=25006 lines=256 sha256=0d9ff039eb5145ca8381c687f6158304744b959c7b1607f00ac128b8801093a0
+identity=brief, canonical KLIBs, exact HSL/PPCommon publications/artifacts/manifests/archives/slices, and admitted predecessor carriers revalidated
+coverage=3 slices x (37 HSL + 8 PPCommon members); 35039 symbols; every undefined name resolved against the combined map; every member searched for crypto/BLE/storage terms
+ble=actual selector inventory, nil connect options, two notification subscriptions, write property bit 0x8, callback boundary, and absence of explicit security-control/state APIs asserted
+application encryption=recording callback/PP decoder and clear PP application-data paths have no cipher/key call; Security autolink contamination separately classified
+storage=JSON+UUID-keyed standard NSUserDefaults store/fetch/clear paths and absence of Keychain/SecItem use asserted
+lifecycle=program, readback/cache, eraseApplicationData, forgetSatellite, and zero-local-caller cache-clear APIs disassembled across all slices
+classifications=BLE negotiation unresolved; admitted host payload encryption and shared-secret mechanism refuted; ring storage and firmware-secret lifetime unresolved
+false-boundary regressions={"_$s25HaversineSatelliteLibrary0aB0C20eraseApplicationDatayyYaKF": {"device-arm64": ["hsl:HaversineSatellite.o"], "simulator-arm64": ["hsl:HaversineSatellite.o"], "simulator-x86_64": ["hsl:HaversineSatellite.o"]}, "_PPCollection_createAudioTimeline": {"device-arm64": ["ppcommon:PPCollection.o"], "simulator-arm64": ["ppcommon:PPCollection.o"], "simulator-x86_64": ["ppcommon:PPCollection.o"]}, "_PPRingApplicationData_init": {"device-arm64": ["ppcommon:PPRingApplicationData.o"], "simulator-arm64": ["ppcommon:PPRingApplicationData.o"], "simulator-x86_64": ["ppcommon:PPRingApplicationData.o"]}}
+genuine-boundary regression=_objc_msgSend accepted only after all 45 members per slice have zero definitions
+carrier uniqueness=one security-secret-analysis-* carrier with four intended files; PROGRESS.md contains the completed increment and outstanding final-report work
+network access=none; speculative dependency acquisition=none; final report not created

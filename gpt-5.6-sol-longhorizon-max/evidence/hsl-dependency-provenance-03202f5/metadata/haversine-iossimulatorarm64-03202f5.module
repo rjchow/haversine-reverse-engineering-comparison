@@ -1,0 +1,206 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "url": "../../haversine/03202f5/haversine-03202f5.module",
+    "group": "io.github.coredevices.haversine",
+    "module": "haversine",
+    "version": "03202f5",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.14.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "iosSimulatorArm64ApiElements-published",
+      "attributes": {
+        "artifactType": "org.jetbrains.kotlin.klib",
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-api",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.20"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-darwin",
+          "version": {
+            "requires": "3.2.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        },
+        {
+          "group": "co.touchlab",
+          "module": "kermit",
+          "version": {
+            "requires": "2.0.6"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-io-core",
+          "version": {
+            "requires": "0.7.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-core",
+          "version": {
+            "requires": "3.2.1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "haversine-iosSimulatorArm64Main-03202f5.klib",
+          "url": "haversine-iossimulatorarm64-03202f5.klib",
+          "size": 135476,
+          "sha512": "899cc03c54f5e65dbcfade0626181f781d546cbf893790d75943e677a8b002fc58d199b3f32e38201da10b05f5ffa6cd92aa457f6e15aa8391db60ee9c63aba5",
+          "sha256": "9ba0534f81762d59c2e73b24f053933836fe10cbdf7497d578f8e950f53e46a7",
+          "sha1": "2b4b20e3b1d57b21a423445ba63458edaa0b51b0",
+          "md5": "a3256e5d42eb7ce81d81d7ba88105ecd"
+        },
+        {
+          "name": "haversine-iosSimulatorArm64Cinterop-haversineSatelliteLibraryMain-03202f5.klib",
+          "url": "haversine-iossimulatorarm64-03202f5-cinterop-haversineSatelliteLibrary.klib",
+          "size": 2393854,
+          "sha512": "3622e63a1385bdf93aa3671f41f4f93c0d59ef5c9985205dea7a7f1fb0cd4460920055dd7b3401153e0c932761650a5856e88f46c1e5403fdde9cc4c1c6a6616",
+          "sha256": "98cf6bad80999aa22bc58597b43bf5400ce7e0a486481199b8a757f0f54555bf",
+          "sha1": "5fc380b642bcffe2f387a871a5250003874ec816",
+          "md5": "33b11a7557c77316caeb952f18b4f543"
+        },
+        {
+          "name": "haversine-iosSimulatorArm64Cinterop-PPCommonMain-03202f5.klib",
+          "url": "haversine-iossimulatorarm64-03202f5-cinterop-PPCommon.klib",
+          "size": 65671,
+          "sha512": "579da2eeb6421ebde9e5d36f57a2cfe8d95d8f132fa8dd8e0932515050210818c009626a72b4f381f81b61df29a7a3ed0903fef50d768cf377035d7db5cda091",
+          "sha256": "d6ada452614b9c178206f3ca81ed9c70499dc021b70fd21af15dd11442aa117b",
+          "sha1": "d53c8b2ca5375599b415993830a29e65c8d6f891",
+          "md5": "aa94c263ea38b4db4e3d54b82f1f0e59"
+        }
+      ]
+    },
+    {
+      "name": "iosSimulatorArm64SourcesElements-published",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-runtime",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "files": [
+        {
+          "name": "haversine-iossimulatorarm64-03202f5-sources.jar",
+          "url": "haversine-iossimulatorarm64-03202f5-sources.jar",
+          "size": 166,
+          "sha512": "a4c4390382fd0fb7881043e13641a3599d261eadc870a38287ddf919ae9a41585921dc1726de2e762c1bd1de386ab62cadff7d23e9f1d5f2ff9b378eb65e2363",
+          "sha256": "294d8c41ed88b285be950bdfd8e4d965da1407525bce4dc037523940d29acd18",
+          "sha1": "8986b1a05c42f4840439af3a8171123093a03af8",
+          "md5": "779c441166347922178b43aa407ac24e"
+        }
+      ]
+    },
+    {
+      "name": "iosSimulatorArm64MetadataElements-published",
+      "attributes": {
+        "artifactType": "org.jetbrains.kotlin.klib",
+        "org.gradle.category": "library",
+        "org.gradle.jvm.environment": "non-jvm",
+        "org.gradle.usage": "kotlin-metadata",
+        "org.jetbrains.kotlin.native.target": "ios_simulator_arm64",
+        "org.jetbrains.kotlin.platform.type": "native"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.20"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-darwin",
+          "version": {
+            "requires": "3.2.1"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.9.0"
+          }
+        },
+        {
+          "group": "co.touchlab",
+          "module": "kermit",
+          "version": {
+            "requires": "2.0.6"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-core",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-io-core",
+          "version": {
+            "requires": "0.7.0"
+          }
+        },
+        {
+          "group": "io.ktor",
+          "module": "ktor-client-core",
+          "version": {
+            "requires": "3.2.1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "haversine-iossimulatorarm64-03202f5-metadata.jar",
+          "url": "haversine-iossimulatorarm64-03202f5-metadata.jar",
+          "size": 165256,
+          "sha512": "6d24bc0d2c0b8b72a3e0b2921c476b61f8366bb56221f2f2e545e0e932d728262b611ecbede0ac15faa1286c54759546d9c7616de92c80183843e2259eff9f4e",
+          "sha256": "569c970b1945d936645c2cfd4f75161dc589c28a736ab70fef5db4a8e93b4ab7",
+          "sha1": "3918e88d3a572028f967f42e387ea840fcccb075",
+          "md5": "ac50a651dbad60a45d99669072c8e30c"
+        }
+      ]
+    }
+  ]
+}
