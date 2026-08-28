@@ -1,0 +1,42 @@
+target-key: iossimulatorarm64
+canonical-manifest-dependency: io.github.coredevices.haversine:haversine-cinterop-haversineSatelliteLibrary
+canonical-manifest-dependency-version: absent
+component-coordinate: io.github.coredevices.haversine:haversine:03202f5
+platform-publication-module: io.github.coredevices.haversine:haversine-iossimulatorarm64:03202f5
+variant-name: iosSimulatorArm64ApiElements-published
+variant-native-target: ios_simulator_arm64
+logical-file-name: haversine-iosSimulatorArm64Cinterop-haversineSatelliteLibraryMain-03202f5.klib
+artifact-url-name: haversine-iossimulatorarm64-03202f5-cinterop-haversineSatelliteLibrary.klib
+artifact-bytes: 2393854
+artifact-sha512: 3622e63a1385bdf93aa3671f41f4f93c0d59ef5c9985205dea7a7f1fb0cd4460920055dd7b3401153e0c932761650a5856e88f46c1e5403fdde9cc4c1c6a6616
+artifact-sha256: 98cf6bad80999aa22bc58597b43bf5400ce7e0a486481199b8a757f0f54555bf
+artifact-sha1: 5fc380b642bcffe2f387a871a5250003874ec816
+artifact-md5: 33b11a7557c77316caeb952f18b4f543
+archive-entry-count: 16
+manifest-member: default/manifest
+manifest-unique_name: io.github.coredevices.haversine:haversine-cinterop-haversineSatelliteLibrary
+manifest-native_targets: ios_simulator_arm64
+serialized-ir-body-container-count: 0
+target/native-payload-member-count: 2
+direct-Mach-O-member-count: 1
+direct-LLVM-bitcode-member-count: 1
+fat-container-count: 1
+fat-slice-count: 2
+fat-ar-slice-count: 2
+ar-container-count: 0
+ar-object-count: 74
+ar-Mach-O-object-count: 74
+ar-LLVM-bitcode-object-count: 0
+Mach-O-code-object-count: 70
+Mach-O-code-section-count: 70
+Mach-O-code-section-bytes: 1408123
+classification: implementation-bearing native Mach-O object bodies present (nonzero code sections)
+
+Serialized IR body containers:
+
+Target/native payload members:
+- default/targets/ios_simulator_arm64/included/libHaversineSatelliteLibrary.a	9005008	Mach-O universal/fat big-endian
+- default/targets/ios_simulator_arm64/native/cstubs.bc	66256	LLVM bitcode wrapper
+
+Scope note: payload presence/classification is an acquisition fact only.
+No behavioral, codec, framing, encryption, or secret conclusion is made.

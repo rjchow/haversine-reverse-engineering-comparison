@@ -1,0 +1,16 @@
+PPCommon native analysis validation: PASS
+analyzer sha256=1b885138f5a406c5b96629e1bdda30dae13a2e30881105c7b8027d3b04f013e4
+device-klib sha256=d77e25abb94f8a199dab7857cb8250d0022460e0319a843fc8805c46244d2732
+simulator-klib sha256=d6ada452614b9c178206f3ca81ed9c70499dc021b70fd21af15dd11442aa117b
+raw-output bytes=750804 lines=8836 sha256=3eaeff5f0d37b540f2f79512ed9747778bda11eaaf2605cba3f32afaf25604e5
+narrative bytes=25572 lines=254 sha256=b7a062d51b06261a6e812a46d2fc45cbbec09f586299736e704d8ec81f61c8c6
+archive coverage=3 exact slices x 8 implementation objects; complete symbols and complete llvm-objdump relocations saved
+trace coverage=14 canonical PPCommon references, all exact knifunptr/cstub/native bridges, 27-function recursive local closure, and 32 selected relevant functions in all slices
+framing/codec=KLIB constants and native cases 2/53/80/81/82/83/84, envelope/field offsets, property flow, and local DD-Rice instruction assertions passed
+application-data=137-byte in-memory and 141-byte v1 serialization/fingerprint assertions passed
+comparison=69 linkable (member,symbol) definitions identical across device ARM64, simulator ARM64, simulator x86_64
+false-boundary regression=_GSParseRecordsInRawData rejected with {'device-arm64': ['PPParsing.o'], 'simulator-arm64': ['PPParsing.o'], 'simulator-x86_64': ['PPParsing.o']}
+cold-helper regression=_PPCollection_createAudioTimeline.cold.1 rejected with {'device-arm64': ['PPCollection.o'], 'simulator-arm64': ['PPCollection.o'], 'simulator-x86_64': ['PPCollection.o']}
+genuine-unresolved regression=_malloc accepted with zero local definitions in all slices
+carrier uniqueness=one ppcommon-native-*-03202f5 carrier
+network access=none; alternate acquisition=none

@@ -1,0 +1,23 @@
+PPCommon dependency retrieval record
+retrieved-at-utc: 2026-08-27T16:23:01Z
+source-boundary: audited canonical manifests plus exact audited HSL/root/platform metadata
+resolved-component-version: io.github.coredevices.haversine:haversine:03202f5
+canonical-dependency-unique-name: io.github.coredevices.haversine:haversine-cinterop-PPCommon
+standalone-PPCommon-version-in-canonical-manifest: absent
+semantic-analysis-performed: no
+
+label	http	bytes	sha256	redirects	requested/effective URL
+root-module	200	10921	fbec57094ef8dd94a9eecdfb342e355c6ba67001c8ec78165ae97c34dd13c65d	0	https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine/03202f5/haversine-03202f5.module
+root-pom	200	2731	cdf4798be78acfe894b5f8cea17eb074a3e5bbd95350ab6b4e44884eb0a7ce8e	0	https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine/03202f5/haversine-03202f5.pom
+iosarm64-module	200	6761	0843b1791445ab65fa537c76aede94b1d4c660a6b86acfd9c5d40b959501c6b7	0	https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine-iosarm64/03202f5/haversine-iosarm64-03202f5.module
+iosarm64-pom	200	2820	949988ead06a440c0d573ca25abb033741a6514495e78c88418c943d17ae2168	0	https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine-iosarm64/03202f5/haversine-iosarm64-03202f5.pom
+iosarm64-ppcommon-klib	200	52154	d77e25abb94f8a199dab7857cb8250d0022460e0319a843fc8805c46244d2732	0	https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine-iosarm64/03202f5/haversine-iosarm64-03202f5-cinterop-PPCommon.klib
+iosarm64-ppcommon-sha256	200	64	3365a620052bdc8b37a2c8faacb67efc1855351bf5079d4a2f3cb7c84094aeee	0	https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine-iosarm64/03202f5/haversine-iosarm64-03202f5-cinterop-PPCommon.klib.sha256
+iossimulatorarm64-module	200	6908	c875d15237509df26c0f3b460cf70fcc2da1c95f958c9418a967a9422beb5b00	0	https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine-iossimulatorarm64/03202f5/haversine-iossimulatorarm64-03202f5.module
+iossimulatorarm64-pom	200	2883	83a79100580e17ca61adb59a02ab526ebc580bff0856ab10fbaff475c8265ad9	0	https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine-iossimulatorarm64/03202f5/haversine-iossimulatorarm64-03202f5.pom
+iossimulatorarm64-ppcommon-klib	200	65671	d6ada452614b9c178206f3ca81ed9c70499dc021b70fd21af15dd11442aa117b	0	https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine-iossimulatorarm64/03202f5/haversine-iossimulatorarm64-03202f5-cinterop-PPCommon.klib
+iossimulatorarm64-ppcommon-sha256	200	64	6e15dd9bf644804a248ed11c674c047c2a1a65bcfe22e72e9cb62b289f9dde9b	0	https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine-iossimulatorarm64/03202f5/haversine-iossimulatorarm64-03202f5-cinterop-PPCommon.klib.sha256
+
+All metadata responses byte-match the admitted round_008 HSL provenance carrier.
+Only the two metadata-selected PPCommon KLIBs and their exact SHA-256 sidecars were added.
+No alternate version, publication, architecture, mirror, repository, or source snapshot was queried.

@@ -1,0 +1,21 @@
+label: root-pom
+requested-url: https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine/03202f5/haversine-03202f5.pom
+http-status: 200
+effective-url: https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine/03202f5/haversine-03202f5.pom
+payload-bytes: 2731
+payload-sha256: cdf4798be78acfe894b5f8cea17eb074a3e5bbd95350ab6b4e44884eb0a7ce8e
+response-headers:
+  Date: Thu, 27 Aug 2026 14:29:36 GMT
+  Content-Type: text/xml
+  Content-Length: 2731
+  Connection: close
+cf-ray: [redacted edge identifier]
+  CF-Cache-Status: HIT
+  Accept-Ranges: bytes
+  Age: 166302
+  ETag: "9a87374dcd07d1ac866a1ddd68b74adc"
+  Last-Modified: Mon, 06 Apr 2026 22:50:44 GMT
+  X-Checksum-MD5: 9a87374dcd07d1ac866a1ddd68b74adc
+  X-Checksum-SHA1: 2040b5c104fc211032ad97f516663e3f243333d3
+  Server: cloudflare
+  alt-svc: h3=":443"; ma=86400

@@ -1,0 +1,42 @@
+target-key: iosarm64
+canonical-manifest-dependency: io.github.coredevices.haversine:haversine-cinterop-haversineSatelliteLibrary
+canonical-manifest-dependency-version: absent
+component-coordinate: io.github.coredevices.haversine:haversine:03202f5
+platform-publication-module: io.github.coredevices.haversine:haversine-iosarm64:03202f5
+variant-name: iosArm64ApiElements-published
+variant-native-target: ios_arm64
+logical-file-name: haversine-iosArm64Cinterop-haversineSatelliteLibraryMain-03202f5.klib
+artifact-url-name: haversine-iosarm64-03202f5-cinterop-haversineSatelliteLibrary.klib
+artifact-bytes: 1269615
+artifact-sha512: 925e8ac746ccc47f2fd8d834d7b672fc1e76ee1620d850edf0241672b548740246a655cfd2ec3fef62585685d849a48e5bc1ca0f8d9737a2b196fbc197d714d2
+artifact-sha256: d515f1a62ad2ed7479fa964cbeb2f63e68443d4309d83c87fed4ba8f9ab1dc21
+artifact-sha1: f6801d1ed6fe4af7cae8a591b4a1f47f8c959c81
+artifact-md5: 3ce1bc668626be89ef74d7e934dcc3c2
+archive-entry-count: 16
+manifest-member: default/manifest
+manifest-unique_name: io.github.coredevices.haversine:haversine-cinterop-haversineSatelliteLibrary
+manifest-native_targets: ios_arm64
+serialized-ir-body-container-count: 0
+target/native-payload-member-count: 2
+direct-Mach-O-member-count: 0
+direct-LLVM-bitcode-member-count: 1
+fat-container-count: 0
+fat-slice-count: 0
+fat-ar-slice-count: 0
+ar-container-count: 1
+ar-object-count: 37
+ar-Mach-O-object-count: 37
+ar-LLVM-bitcode-object-count: 0
+Mach-O-code-object-count: 35
+Mach-O-code-section-count: 35
+Mach-O-code-section-bytes: 675296
+classification: implementation-bearing native Mach-O object bodies present (nonzero code sections)
+
+Serialized IR body containers:
+
+Target/native payload members:
+- default/targets/ios_arm64/included/libHaversineSatelliteLibrary.a	4571936	Unix ar archive
+- default/targets/ios_arm64/native/cstubs.bc	64192	LLVM bitcode wrapper
+
+Scope note: payload presence/classification is an acquisition fact only.
+No behavioral, codec, framing, encryption, or secret conclusion is made.

@@ -1,0 +1,40 @@
+./artifacts/03202f5/extracted/iosarm64/default/manifest:                                                       ASCII text, with very long lines (1143)
+./artifacts/03202f5/extracted/iosarm64/default/ir/bodies.knb:                                                  Adobe Photoshop Color swatch, version 0, 29 colors; 1st RGB space (0), w 0x4, x 0, y 0xf4, z 0; 2nd space (24362), w 0, x 0x4, y 0, z 0x2c0d
+./artifacts/03202f5/extracted/iosarm64/default/ir/debugInfo.knd:                                               Adobe Photoshop Color swatch, version 0, 29 colors; 1st RGB space (0), w 0x85, x 0, y 0x9d, z 0; 2nd space (6252), w 0, x 0x4, y 0, z 0x5dd
+./artifacts/03202f5/extracted/iosarm64/default/ir/fileEntries.knf:                                             Adobe Photoshop Color swatch, version 0, 29 colors; 1st RGB space (0), w 0x94, x 0, y 0x8a, z 0; 2nd space (626), w 0, x 0x9d, y 0, z 0xc0
+./artifacts/03202f5/extracted/iosarm64/default/ir/files.knf:                                                   Adobe Photoshop Color swatch, version 0, 29 colors; 1st RGB space (0), w 0x9, x 0, y 0x9, z 0; 2nd wide CMYK space (9), w 0, x 0x6, y 0, z 0xc
+./artifacts/03202f5/extracted/iosarm64/default/ir/irDeclarations.knd:                                          Adobe Photoshop Color swatch, version 0, 29 colors; 1st RGB space (0), w 0xa2, x 0, y 0x106, z 0; 2nd space (4368), w 0, x 0x4, y 0, z 0xc35
+./artifacts/03202f5/extracted/iosarm64/default/ir/irInlineDeclarations.knd:                                    data
+./artifacts/03202f5/extracted/iosarm64/default/ir/signatures.knt:                                              Adobe Photoshop Color swatch, version 0, 29 colors; 1st RGB space (0), w 0xa8, x 0, y 0x159, z 0; 2nd space (6673), w 0, x 0x4, y 0, z 0x93c
+./artifacts/03202f5/extracted/iosarm64/default/ir/strings.knt:                                                 Adobe Photoshop Color swatch, version 0, 29 colors; 1st RGB space (0), w 0x144, x 0, y 0x165, z 0; 2nd space (4828), w 0, x 0x20, y 0, z 0x5b8
+./artifacts/03202f5/extracted/iosarm64/default/ir/types.knt:                                                   Adobe Photoshop Color swatch, version 0, 29 colors; 1st RGB space (0), w 0x3d, x 0, y 0x50, z 0; 2nd space (796), w 0, x 0x4, y 0, z 0xc7
+./artifacts/03202f5/extracted/iosarm64/default/linkdata/module:                                                data
+./artifacts/03202f5/extracted/iosarm64/default/linkdata/package_coredevices.haversine/00_haversine.knm:        data
+./artifacts/03202f5/extracted/iosarm64/default/linkdata/package_coredevices.haversine/01_haversine.knm:        data
+./artifacts/03202f5/extracted/iosarm64/default/linkdata/package_coredevices.haversine/02_haversine.knm:        data
+./artifacts/03202f5/extracted/iosarm64/default/linkdata/package_coredevices.haversine/03_haversine.knm:        data
+./artifacts/03202f5/extracted/iosarm64/default/linkdata/package_coredevices.haversine/04_haversine.knm:        data
+./artifacts/03202f5/extracted/iosarm64/default/linkdata/package_coredevices.haversine/05_haversine.knm:        data
+./artifacts/03202f5/extracted/iosarm64/default/linkdata/package_coredevices.haversine/06_haversine.knm:        data
+./artifacts/03202f5/extracted/iosarm64/default/linkdata/package_coredevices.haversine/07_haversine.knm:        data
+./artifacts/03202f5/extracted/iosarm64/default/linkdata/package_coredevices.haversine/08_haversine.knm:        data
+./artifacts/03202f5/extracted/iosarm64/default/linkdata/package_coredevices.haversine/09_haversine.knm:        data
+./artifacts/03202f5/extracted/iosarm64/default/linkdata/package_coredevices.haversine/10_haversine.knm:        data
+./artifacts/03202f5/extracted/iosarm64/default/linkdata/package_coredevices.haversine/11_haversine.knm:        data
+./artifacts/03202f5/extracted/iosarm64/default/linkdata/package_coredevices.haversine/12_haversine.knm:        data
+./artifacts/03202f5/extracted/iosarm64/default/linkdata/package_coredevices.haversine/13_haversine.knm:        data
+./artifacts/03202f5/extracted/iosarm64/default/linkdata/package_coredevices.haversine/14_haversine.knm:        data
+./artifacts/03202f5/extracted/iosarm64/default/linkdata/package_coredevices.haversine/15_haversine.knm:        data
+./artifacts/03202f5/extracted/iosarm64/default/linkdata/package_coredevices.haversine/16_haversine.knm:        data
+./artifacts/03202f5/extracted/iosarm64/default/linkdata/package_coredevices.haversine/17_haversine.knm:        data
+./artifacts/03202f5/extracted/iosarm64/default/linkdata/package_coredevices.haversine/18_haversine.knm:        data
+./artifacts/03202f5/extracted/iosarm64/default/linkdata/package_coredevices.haversine/19_haversine.knm:        data
+./artifacts/03202f5/extracted/iosarm64/default/linkdata/package_coredevices.haversine/20_haversine.knm:        data
+./artifacts/03202f5/extracted/iosarm64/default/linkdata/package_coredevices.haversine/21_haversine.knm:        data
+./artifacts/03202f5/extracted/iosarm64/default/linkdata/package_coredevices.haversine/22_haversine.knm:        data
+./artifacts/03202f5/extracted/iosarm64/default/linkdata/package_coredevices.haversine/23_haversine.knm:        data
+./artifacts/03202f5/extracted/iosarm64/default/linkdata/package_coredevices.haversine/24_haversine.knm:        data
+./artifacts/03202f5/extracted/iosarm64/default/linkdata/package_coredevices.haversine.ppcommon/0_ppcommon.knm: data
+./artifacts/03202f5/extracted/iosarm64/default/linkdata/package_coredevices.haversine.ppcommon/1_ppcommon.knm: data
+./artifacts/03202f5/extracted/iosarm64/default/linkdata/package_coredevices.haversine.ppcommon/2_ppcommon.knm: data
+./artifacts/03202f5/extracted/iosarm64/default/linkdata/package_coredevices.haversine.ppcommon/3_ppcommon.knm: data

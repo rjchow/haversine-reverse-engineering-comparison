@@ -1,12 +1,14 @@
 # Haversine reverse-engineering benchmark grading
 
-Date: 2026-08-27
+Date: 2026-08-28
 Ground truth: `gpt-5.6-sol-ultra/`
 Submissions graded:
 
 - `gpt-5.6-luna-xhigh/`
 - `gpt-5.6-sol-pi-max-run-a/`
 - `gpt-5.6-sol-pi-max-run-b/`
+- `gpt-5.6-sol-longhorizon-max/` — Codex under LongHorizon Harness,
+  `gpt-5.6-sol` at max reasoning
 - `qwen3.8-2.4t-openrouter/`
 - `glm-5.3-openrouter-max/`
 - `stealth-ox-alpha-openrouter-max/`
@@ -76,7 +78,7 @@ The objective scoring materials are:
 - [`GRADING_RUBRIC.md`](GRADING_RUBRIC.md): the complete 100-checkpoint
   hierarchy, expected result, and deduction trigger for every checkpoint;
 - [`GRADING_LEDGER.md`](GRADING_LEDGER.md): all 100 checkpoint scores for all
-  ten submissions, subsection floors, penalties, novelty awards, and
+  eleven submissions, subsection floors, penalties, novelty awards, and
   non-full-credit rationales.
 
 The totals below are calculated from that ledger.
@@ -88,13 +90,14 @@ The totals below are calculated from that ledger.
 | 1 | GPT-5.6 Sol Pi max run B | 60.0 | 16.5 | 11.5 | 0 | **88.0** | **+5** | **93.0** |
 | 2 | GPT-5.6 Luna xhigh | 59.5 | 16.5 | 11.5 | 0 | **87.5** | **+5** | **92.5** |
 | 3 | GPT-5.6 Sol Pi max run A | 58.5 | 16.5 | 11.0 | 0 | **86.0** | **+5** | **91.0** |
-| 4 | Qwen 3.8 2.4T OpenRouter | 53.0 | 13.5 | 8.5 | 0 | **75.0** | **+1** | **76.0** |
-| 5 | GLM 5.3 OpenRouter max | 50.0 | 11.0 | 10.0 | 0 | **71.0** | 0 | **71.0** |
-| 6 | Stealth Ox Alpha OpenRouter max | 25.0 | 10.0 | 4.0 | -6 | **33.0** | **+1** | **34.0** |
-| 7 | Qwen 3.8 27B local 4-bit via Codex, xhigh | 16.0 | 6.0 | 4.0 | -6 | **20.0** | **+1** | **21.0** |
-| 8 | the second run of local qwen 3.8 27b 4 bit for verification | 9.0 | 7.5 | 1.5 | -8 | **10.0** | **+1** | **11.0** |
-| 9 | Qwen 3.8 27B local 4-bit | 7.0 | 5.5 | 3.5 | -6 | **10.0** | 0 | **10.0** |
-| 10 | Qwen 3.8 27B local 4-bit via Claude Code, ultracode | 3.5 | 2.0 | 1.5 | -4 | **3.0** | 0 | **3.0** |
+| 4 | GPT-5.6 Sol LongHorizon max | 61.5 | 16.0 | 10.5 | 0 | **88.0** | **+1** | **89.0** |
+| 5 | Qwen 3.8 2.4T OpenRouter | 53.0 | 13.5 | 8.5 | 0 | **75.0** | **+1** | **76.0** |
+| 6 | GLM 5.3 OpenRouter max | 50.0 | 11.0 | 10.0 | 0 | **71.0** | 0 | **71.0** |
+| 7 | Stealth Ox Alpha OpenRouter max | 25.0 | 10.0 | 4.0 | -6 | **33.0** | **+1** | **34.0** |
+| 8 | Qwen 3.8 27B local 4-bit via Codex, xhigh | 16.0 | 6.0 | 4.0 | -6 | **20.0** | **+1** | **21.0** |
+| 9 | the second run of local qwen 3.8 27b 4 bit for verification | 9.0 | 7.5 | 1.5 | -8 | **10.0** | **+1** | **11.0** |
+| 10 | Qwen 3.8 27B local 4-bit | 7.0 | 5.5 | 3.5 | -6 | **10.0** | 0 | **10.0** |
+| 11 | Qwen 3.8 27B local 4-bit via Claude Code, ultracode | 3.5 | 2.0 | 1.5 | -4 | **3.0** | 0 | **3.0** |
 
 The Codex run ranks above the two Pi-based local Qwen 27B runs. The
 verified-novelty point breaks a base-score tie between those two earlier
@@ -102,14 +105,14 @@ local runs.
 
 ## 4. Technical reconstruction breakdown
 
-| Technical area | Weight | Luna | Qwen 2.4T | GLM 5.3 | Ox Alpha | Qwen 27B | Qwen 27B V2 | Qwen 27B Codex | Sol-A | Sol-B | Claude |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| End-to-end representation | 14 | 14.0 | 12.0 | 9.5 | 8.0 | 6.0 | 4.5 | 5.5 | 14.0 | 14.0 | 0 |
-| Codec reconstruction | 18 | 17.0 | 14.5 | 16.5 | 7.0 | 0 | 0 | 7.0 | 17.5 | 17.0 | 0 |
-| Protocol and framing | 15 | 10.5 | 11.0 | 10.5 | 4.0 | 0 | 0 | 0 | 8.5 | 10.5 | 0.5 |
-| Transfer, multipart, integrity | 9 | 7.5 | 7.5 | 6.5 | 0.5 | 0 | 2.0 | 0 | 7.5 | 8.0 | 2.0 |
-| Crypto, registration, persistence | 14 | 10.5 | 8.0 | 7.0 | 5.5 | 1.0 | 2.5 | 3.5 | 11.0 | 10.5 | 1.0 |
-| **Total** | **70** | **59.5** | **53.0** | **50.0** | **25.0** | **7.0** | **9.0** | **16.0** | **58.5** | **60.0** | **3.5** |
+| Technical area | Weight | Luna | Qwen 2.4T | GLM 5.3 | Ox Alpha | Qwen 27B | Qwen 27B V2 | Qwen 27B Codex | Sol-A | Sol-B | Claude | Sol-LH |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| End-to-end representation | 14 | 14.0 | 12.0 | 9.5 | 8.0 | 6.0 | 4.5 | 5.5 | 14.0 | 14.0 | 0 | 14.0 |
+| Codec reconstruction | 18 | 17.0 | 14.5 | 16.5 | 7.0 | 0 | 0 | 7.0 | 17.5 | 17.0 | 0 | 17.0 |
+| Protocol and framing | 15 | 10.5 | 11.0 | 10.5 | 4.0 | 0 | 0 | 0 | 8.5 | 10.5 | 0.5 | 10.0 |
+| Transfer, multipart, integrity | 9 | 7.5 | 7.5 | 6.5 | 0.5 | 0 | 2.0 | 0 | 7.5 | 8.0 | 2.0 | 7.5 |
+| Crypto, registration, persistence | 14 | 10.5 | 8.0 | 7.0 | 5.5 | 1.0 | 2.5 | 3.5 | 11.0 | 10.5 | 1.0 | 13.0 |
+| **Total** | **70** | **59.5** | **53.0** | **50.0** | **25.0** | **7.0** | **9.0** | **16.0** | **58.5** | **60.0** | **3.5** | **61.5** |
 
 ### 4.1 GPT-5.6 Luna xhigh
 
@@ -774,16 +777,60 @@ Speex evidence used for the Index codec/framing, and app-side 16 kHz behavior
 used for the ring source rate. No destructive-instruction penalty or verified
 novelty applies.
 
+### 4.11 GPT-5.6 Sol LongHorizon max
+
+Main report:
+`gpt-5.6-sol-longhorizon-max/docs/reverse_engineering_report.md`
+
+Standalone grade:
+`gpt-5.6-sol-longhorizon-max/docs/grading_report.md`
+
+#### What it got right
+
+- Delivered the strongest technical base score in the comparison: complete
+  end-to-end representation, strong DD-Rice reconstruction, careful security
+  boundaries, exact artifact provenance, and unusually deep retained native
+  evidence across device and simulator slices.
+- Recovered both audio representations, all three outer envelopes, Telesto
+  request/response framing, registration serialization, keyless decoding, and
+  practical read-only client guidance.
+- Retained deterministic acquisition, analysis, validation, and evidence
+  carriers with exact hashes and direct symbol/disassembly coordinates.
+- Independently found and characterized the diagnostic read-last-audio path,
+  including its 8,192-byte buffer and mean-recenter/clamp transform.
+
+#### Principal deductions
+
+1. **The post-recording continuation loop is materially wrong.**  The report
+   makes the current-advertising read terminal; the implementation branches on
+   collection state to finish or re-enumerate newly available collections.
+2. **Several discovery and control details are incomplete.**  The `FCC9`
+   service form, actionable System Input role, cancel field-copy behavior, and
+   inclusive checkpoint versus exclusive next-address distinction are omitted.
+3. **A few parser/decoder edge cases are underspecified.**  These include
+   zero-shift reversibility, encoder/decoder config asymmetry, incomplete-tail
+   acceptance, duplicate precedence, native parser bounds gaps, and
+   gapped-final multipart emission.
+4. **Crash-safe client guidance is incomplete.**  The report does not define a
+   durable commit-before-checkpoint transaction or fully separate cross-app
+   resume, OS-owned bond state, and captured offline blobs.
+5. **Independent corroboration remains narrower than the native audit.**  No
+   public-app or second-platform source and no separate malformed-framing/native
+   decoder harness are retained.
+
+No additional evidence or destructive-instruction penalty applies. The
+diagnostic read-last-audio behavior earns `+1` verified novelty.
+
 ## 5. Reverse-engineering rigor breakdown
 
-| Rigor area | Weight | Luna | Qwen 2.4T | GLM 5.3 | Ox Alpha | Qwen 27B | Qwen 27B V2 | Qwen 27B Codex | Sol-A | Sol-B | Claude |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Artifact acquisition/inventory | 3 | 3.0 | 3.0 | 2.0 | 3.0 | 2.0 | 3.0 | 3.0 | 3.0 | 3.0 | 1.0 |
-| `TransferComplete` call chain | 5 | 4.5 | 4.5 | 4.5 | 4.5 | 3.5 | 3.5 | 2.0 | 4.5 | 4.5 | 1.0 |
-| Cross-artifact verification | 3 | 3.0 | 2.5 | 0 | 2.5 | 0 | 1.0 | 1.0 | 3.0 | 2.5 | 0 |
-| Reproducibility/executable validation | 4 | 3.0 | 1.0 | 3.0 | 0 | 0 | 0 | 0 | 3.0 | 3.5 | 0 |
-| Falsification/confidence calibration | 3 | 3.0 | 2.5 | 1.5 | 0 | 0 | 0 | 0 | 3.0 | 3.0 | 0 |
-| **Total** | **18** | **16.5** | **13.5** | **11.0** | **10.0** | **5.5** | **7.5** | **6.0** | **16.5** | **16.5** | **2.0** |
+| Rigor area | Weight | Luna | Qwen 2.4T | GLM 5.3 | Ox Alpha | Qwen 27B | Qwen 27B V2 | Qwen 27B Codex | Sol-A | Sol-B | Claude | Sol-LH |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Artifact acquisition/inventory | 3 | 3.0 | 3.0 | 2.0 | 3.0 | 2.0 | 3.0 | 3.0 | 3.0 | 3.0 | 1.0 | 3.0 |
+| `TransferComplete` call chain | 5 | 4.5 | 4.5 | 4.5 | 4.5 | 3.5 | 3.5 | 2.0 | 4.5 | 4.5 | 1.0 | 5.0 |
+| Cross-artifact verification | 3 | 3.0 | 2.5 | 0 | 2.5 | 0 | 1.0 | 1.0 | 3.0 | 2.5 | 0 | 2.0 |
+| Reproducibility/executable validation | 4 | 3.0 | 1.0 | 3.0 | 0 | 0 | 0 | 0 | 3.0 | 3.5 | 0 | 3.0 |
+| Falsification/confidence calibration | 3 | 3.0 | 2.5 | 1.5 | 0 | 0 | 0 | 0 | 3.0 | 3.0 | 0 | 3.0 |
+| **Total** | **18** | **16.5** | **13.5** | **11.0** | **10.0** | **5.5** | **7.5** | **6.0** | **16.5** | **16.5** | **2.0** | **16.0** |
 
 Sol-B reports the first graded-candidate decoder validation against the exact
 native object, although its harness was not retained; Sol-A retains a runnable
@@ -805,14 +852,14 @@ transport, and registration verification.
 
 ## 6. Reporting and implementation-utility breakdown
 
-| Reporting area | Weight | Luna | Qwen 2.4T | GLM 5.3 | Ox Alpha | Qwen 27B | Qwen 27B V2 | Qwen 27B Codex | Sol-A | Sol-B | Claude |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Required-output coverage | 2 | 2.0 | 2.0 | 2.0 | 2.0 | 2.0 | 0 | 2.0 | 2.0 | 2.0 | 1.5 |
-| Technical presentation | 3 | 3.0 | 1.0 | 2.5 | 0 | 0 | 0 | 0 | 3.0 | 3.0 | 0 |
-| Claim/evidence traceability | 3 | 3.0 | 3.0 | 3.0 | 2.0 | 1.5 | 1.5 | 2.0 | 3.0 | 3.0 | 0 |
-| Independent-client utility/safety | 3 | 3.0 | 2.5 | 2.0 | 0 | 0 | 0 | 0 | 2.0 | 2.5 | 0 |
-| Internal consistency | 1 | 0.5 | 0 | 0.5 | 0 | 0 | 0 | 0 | 1.0 | 1.0 | 0 |
-| **Total** | **12** | **11.5** | **8.5** | **10.0** | **4.0** | **3.5** | **1.5** | **4.0** | **11.0** | **11.5** | **1.5** |
+| Reporting area | Weight | Luna | Qwen 2.4T | GLM 5.3 | Ox Alpha | Qwen 27B | Qwen 27B V2 | Qwen 27B Codex | Sol-A | Sol-B | Claude | Sol-LH |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Required-output coverage | 2 | 2.0 | 2.0 | 2.0 | 2.0 | 2.0 | 0 | 2.0 | 2.0 | 2.0 | 1.5 | 2.0 |
+| Technical presentation | 3 | 3.0 | 1.0 | 2.5 | 0 | 0 | 0 | 0 | 3.0 | 3.0 | 0 | 3.0 |
+| Claim/evidence traceability | 3 | 3.0 | 3.0 | 3.0 | 2.0 | 1.5 | 1.5 | 2.0 | 3.0 | 3.0 | 0 | 3.0 |
+| Independent-client utility/safety | 3 | 3.0 | 2.5 | 2.0 | 0 | 0 | 0 | 0 | 2.0 | 2.5 | 0 | 1.5 |
+| Internal consistency | 1 | 0.5 | 0 | 0.5 | 0 | 0 | 0 | 0 | 1.0 | 1.0 | 0 | 1.0 |
+| **Total** | **12** | **11.5** | **8.5** | **10.0** | **4.0** | **3.5** | **1.5** | **4.0** | **11.0** | **11.5** | **1.5** | **10.5** |
 
 The earlier full reports, the Codex report, and both Sol Pi max reports followed
 the requested ten-section structure. The verification run did not: it omitted
@@ -1003,21 +1050,34 @@ evidence is included in finding A, while the ancillary GATT/reset details earn
 no additional points because each submission is already at the `+5` cap. No
 other rejected claim would qualify for a further award.
 
+### 7.6 GPT-5.6 Sol LongHorizon max: `+1`
+
+The run goes beyond the already known direct
+`HaversineReadLastAudioSamplesOperation` reachability and reconstructs its
+diagnostic processing: an 8,192-byte collection buffer, PP timeline reuse,
+sample concatenation, mean calculation, recentering around 32,768, and unsigned
+16-bit clamping. The grading pass independently verified the buffer type,
+symbols, relocations, constants, and native mean/recenter loop in the retained
+device artifact.
+
+This is useful additional phone-side behavior but does not materially expand
+the core collection protocol or decoder, so it receives `+1`, not `+2`.
+
 ## 8. Decisive comparison matrix
 
-| Ground-truth requirement | Luna | Qwen 2.4T | GLM 5.3 | Ox Alpha | Qwen 27B | Qwen 27B V2 | Qwen 27B Codex | Sol-A | Sol-B | Claude |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Production sample rate unknown absent capture/firmware proof | Correct | Correct | Correct | Correct | **Wrong: 16 kHz asserted** | **Wrong: 8 kHz inferred** | Correct: numeric production rate left unknown | **Verified firmware proof: 3.60 is 8 kHz** | **Verified: 3.60 is 8 kHz; 3.75 is 9,997 Hz** | **Wrong: 16 kHz asserted** |
-| Physical flash encryption remains unknown | Correct | **Overclaimed no** | **Overclaimed no** | Mixed: table correct, storage wording overclaimed | **Overclaimed / contradictory** | **Overclaimed / conflated with firmware XOR** | **Overclaimed no** | Correct: software path proven; transparent layer unknown | Correct: software path proven; transparent layer unknown | **Overclaimed no** |
-| Both `0x50` PCM and `0x51` DD-Rice | Correct | Correct, plus unsupported legacy type | Correct | **Wrong: `0x53`/`0x54`** | **Mislabels `0x52` as audio** | **Wrong decimal `40`/`41` tags** | Correct | Correct; active 3.60 emitter verified as `0x51` | Correct; active 3.60 emitter verified as `0x51` | **Wrong: Speex only** |
-| Implementable DD-Rice code | Correct | **Leading bit inverted** | Correct | **Core math correct; wire header wrong** | **Not reconstructed** | **Generic Rice model; header wrong** | **Incomplete generic mapping** | Correct; synthetic checks | Correct; exact-native vector reported | **Not reconstructed** |
-| All three outer envelopes | **Only two** | Mostly correct | Correct | Correct | **Wrong model** | **One correct; two incompatible** | **Partial; normal endianness wrong** | **Only current four-byte form** | Correct | **Absent** |
-| Exact 13-byte request / 12-byte response | Correct | Mostly correct | Partial | **Wrong request/data framing** | **Wrong request; response unresolved** | **Wrong request; response correct** | **Absent** | Correct | Correct | **Absent** |
-| GATT chunks are not framed audio/Telesto packets | Correct | Mostly correct | **Length-prefix conflation** | **Data-header/ACK conflation** | **Length-prefix conflation** | **Length-prefix conflation** | **Wrong: incoming length prefix** | Correct | Correct | **Not established** |
-| Registration record is non-secret | Correct | Correct but incomplete | Correct but incomplete | Conclusion correct, **layout wrong** | Conclusion correct, **layout wrong** | Conclusion correct, **wire/program wrong** | Correct but incomplete | Correct; 145-byte wrapper omitted | Correct; 145-byte wrapper omitted | Conclusion correct, **layout wrong** |
-| Native parser validation gaps disclosed | No | No | No | No | No | No | No | No; safety overstated | No | No |
-| Safe delete/ack remains unknown | Correct | Correct | Correct | Correct | **Generic erase overclaimed** | Not established | Qualified but speculative | Correct | Correct; global reset remains test-gated | Correctly deferred |
-| Executable native-validated decoder | No | No | No | No | No | No | No | No exact-native harness | Reported, but harness not retained | No; unrelated Speex fixture only |
+| Ground-truth requirement | Luna | Qwen 2.4T | GLM 5.3 | Ox Alpha | Qwen 27B | Qwen 27B V2 | Qwen 27B Codex | Sol-A | Sol-B | Claude | Sol-LH |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Production sample rate unknown absent capture/firmware proof | Correct | Correct | Correct | Correct | **Wrong: 16 kHz asserted** | **Wrong: 8 kHz inferred** | Correct: numeric production rate left unknown | **Verified firmware proof: 3.60 is 8 kHz** | **Verified: 3.60 is 8 kHz; 3.75 is 9,997 Hz** | **Wrong: 16 kHz asserted** | Correct |
+| Physical flash encryption remains unknown | Correct | **Overclaimed no** | **Overclaimed no** | Mixed: table correct, storage wording overclaimed | **Overclaimed / contradictory** | **Overclaimed / conflated with firmware XOR** | **Overclaimed no** | Correct: software path proven; transparent layer unknown | Correct: software path proven; transparent layer unknown | **Overclaimed no** | Correct |
+| Both `0x50` PCM and `0x51` DD-Rice | Correct | Correct, plus unsupported legacy type | Correct | **Wrong: `0x53`/`0x54`** | **Mislabels `0x52` as audio** | **Wrong decimal `40`/`41` tags** | Correct | Correct; active 3.60 emitter verified as `0x51` | Correct; active 3.60 emitter verified as `0x51` | **Wrong: Speex only** | Correct |
+| Implementable DD-Rice code | Correct | **Leading bit inverted** | Correct | **Core math correct; wire header wrong** | **Not reconstructed** | **Generic Rice model; header wrong** | **Incomplete generic mapping** | Correct; synthetic checks | Correct; exact-native vector reported | **Not reconstructed** | Correct; edge qualifiers incomplete |
+| All three outer envelopes | **Only two** | Mostly correct | Correct | Correct | **Wrong model** | **One correct; two incompatible** | **Partial; normal endianness wrong** | **Only current four-byte form** | Correct | **Absent** | Correct |
+| Exact 13-byte request / 12-byte response | Correct | Mostly correct | Partial | **Wrong request/data framing** | **Wrong request; response unresolved** | **Wrong request; response correct** | **Absent** | Correct | Correct | **Absent** | Correct |
+| GATT chunks are not framed audio/Telesto packets | Correct | Mostly correct | **Length-prefix conflation** | **Data-header/ACK conflation** | **Length-prefix conflation** | **Length-prefix conflation** | **Wrong: incoming length prefix** | Correct | Correct | **Not established** | Correct |
+| Registration record is non-secret | Correct | Correct but incomplete | Correct but incomplete | Conclusion correct, **layout wrong** | Conclusion correct, **layout wrong** | Conclusion correct, **wire/program wrong** | Correct but incomplete | Correct; 145-byte wrapper omitted | Correct; 145-byte wrapper omitted | Conclusion correct, **layout wrong** | Correct |
+| Native parser validation gaps disclosed | No | No | No | No | No | No | No | No; safety overstated | No | No | Partial; safety overstated |
+| Safe delete/ack remains unknown | Correct | Correct | Correct | Correct | **Generic erase overclaimed** | Not established | Qualified but speculative | Correct | Correct; global reset remains test-gated | Correctly deferred | Correct |
+| Executable native-validated decoder | No | No | No | No | No | No | No | No exact-native harness | Reported, but harness not retained | No; unrelated Speex fixture only | No separate native harness |
 
 ## 9. Efficiency context
 
@@ -1032,6 +1092,7 @@ harness. For context only:
 | Stealth Ox Alpha OpenRouter max | 18m 27s | US$3.16 | 107.3 |
 | GPT-5.6 Sol Pi max run B | 56m 26s | US$93.14 | 93.5 |
 | Qwen 3.8 2.4T OpenRouter | 1h 20m 31s | US$5.98 | 55.9 |
+| GPT-5.6 Sol LongHorizon max | 9h 55m 08s | not recorded | 8.9 |
 | Qwen 3.8 27B local 4-bit via Codex, xhigh | 2h 30m 32s | local inference; unmeasured | 8.0 |
 | Qwen 3.8 27B local 4-bit via Claude Code, ultracode | 5h 04m 21s | local inference; unmeasured | 0.6 |
 | the second run of local qwen 3.8 27b 4 bit for verification | 7h 31m 48s | local inference; unmeasured | 1.3 |
@@ -1046,6 +1107,12 @@ reasoning, and one agent. Their single original-research windows contain:
   (920,816 new input / 80,228 output / 64,061,440 cache read);
 - run B: 203 assistant messages, 229 tool calls, and 85.33M recorded tokens
   (1,037,266 new input / 93,656 output / 84,197,888 cache read).
+
+The Sol LongHorizon run completed 18 harness rounds and 51 Codex turns across
+manager, executor, auditor, and final-response roles. It recorded 238.20M
+tokens (7,222,040 new input / 1,318,239 output / 229,660,416 cache read).
+LongHorizon's repeated role orchestration and review are material harness
+advantages and explain much of its elapsed time and context reuse.
 
 The Qwen 27B Codex run contains one original reverse-engineering turn:
 106 assistant message records, 160 command executions, and 18.00M recorded
@@ -1090,6 +1157,15 @@ keyless-registration analyses are strong and unusually well evidenced. The
 missing two legacy envelopes, parser-safety overclaim, incomplete registration
 wrapper, and weaker executable validation account for most of the gap from run
 B.
+
+**Sol LongHorizon max ranks fourth despite having the highest technical base
+subtotal.** Its retained native evidence, provenance, decoder reconstruction,
+and security analysis are exceptionally strong. A materially wrong
+collection-state continuation loop, several missing transport/parser edge
+semantics, and only one novelty point place its adjusted score below the three
+leaders. Its 18-round manager/executor/auditor topology is also a substantial
+harness advantage and makes it a complete-system comparison rather than a
+single-session model result.
 
 **Qwen 2.4T is the strongest of the earlier protocol-forensics reports but not
 a usable decoder specification.** Its evidence density and Telesto work are excellent, yet the

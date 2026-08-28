@@ -1,0 +1,13 @@
+PASS brief SHA-256 941cb0d94c37b5ac9373faaa431ec149e962137768db92a4c55d76420babbaf4
+PASS audited Phase 3 carrier identities unchanged (3 files)
+PASS audited Phase 1-2 carrier identities unchanged (4 files)
+PASS both canonical extracted-tree inventories unchanged (40 files each)
+PASS authoritative component io.github.coredevices.haversine:haversine:03202f5 metadata/POM identity
+PASS iosarm64 iosArm64ApiElements-published -> haversine-iosarm64-03202f5-cinterop-haversineSatelliteLibrary.klib bytes=1269615 sha256=d515f1a62ad2ed7479fa964cbeb2f63e68443d4309d83c87fed4ba8f9ab1dc21
+PASS iosarm64 KLIB entries=16 target=ios_arm64 ir-bodies=0 ar=1 fat-slices=0 Mach-O-objects=37 code-objects=35 code-bytes=675296 LLVM-bitcode-members/objects=1
+PASS iosarm64 classification: implementation-bearing native Mach-O object bodies present (nonzero code sections)
+PASS iossimulatorarm64 iosSimulatorArm64ApiElements-published -> haversine-iossimulatorarm64-03202f5-cinterop-haversineSatelliteLibrary.klib bytes=2393854 sha256=98cf6bad80999aa22bc58597b43bf5400ce7e0a486481199b8a757f0f54555bf
+PASS iossimulatorarm64 KLIB entries=16 target=ios_simulator_arm64 ir-bodies=0 ar=0 fat-slices=2 Mach-O-objects=74 code-objects=70 code-bytes=1408123 LLVM-bitcode-members/objects=1
+PASS iossimulatorarm64 classification: implementation-bearing native Mach-O object bodies present (nonzero code sections)
+PASS canonical archives and audited Phase 3 carriers preserved
+PASS PPCommon artifact acquisition intentionally excluded

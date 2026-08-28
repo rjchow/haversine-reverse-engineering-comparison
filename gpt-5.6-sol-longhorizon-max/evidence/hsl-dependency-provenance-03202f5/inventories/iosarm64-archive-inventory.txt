@@ -1,0 +1,17 @@
+index	compressed	uncompressed	crc32	sha256	kind	member
+0	2	0	00000000	-	directory	default/
+1	1216	2249	99115962	0b5467168703cfbd8d22e1e0c227e8bddb9d06d5d1994f1ce5596a936d2538ab	UTF-8 text	default/manifest
+2	2	0	00000000	-	directory	default/linkdata/
+3	76	111	8d7db9d0	8869e03e61e6a5acd1d813848ef9f3ba37ca4b26369d85a27d69afd8164263db	UTF-8 text	default/linkdata/module
+4	2	0	00000000	-	directory	default/linkdata/package_HaversineSatelliteLibrary/
+5	11736	53232	f358f1a0	e20bd5887962effe5525a2625d1307cfdeb86c20505fa7c7d7339ac7022f0854	binary/serialized data	default/linkdata/package_HaversineSatelliteLibrary/0_HaversineSatelliteLibrary.knm
+6	3080	9752	f407205d	5ff30e450cebe00da3a56dbc37bf4b9f0e8474bc984f11ec584e0628d9fe2760	binary/serialized data	default/linkdata/package_HaversineSatelliteLibrary/1_HaversineSatelliteLibrary.knm
+7	4388	17879	39fac203	da206a297144476486900f74516e04cd12248bcdce88d035e8a550b70ea449e3	binary/serialized data	default/linkdata/package_HaversineSatelliteLibrary/2_HaversineSatelliteLibrary.knm
+8	2073	7283	4fcf7093	fb80c4b28842266ef3cc31787682a51f57589c4b7ab1086b273552828dc19cca	binary/serialized data	default/linkdata/package_HaversineSatelliteLibrary/3_HaversineSatelliteLibrary.knm
+9	2	0	00000000	-	directory	default/targets/
+10	2	0	00000000	-	directory	default/targets/ios_arm64/
+11	2	0	00000000	-	directory	default/targets/ios_arm64/included/
+12	1226094	4571936	c0e4b44e	3683659731383b6ca779a75b05b249bacad12bbae727ccf7a948a3369c99cdaa	Unix ar archive	default/targets/ios_arm64/included/libHaversineSatelliteLibrary.a
+13	2	0	00000000	-	directory	default/targets/ios_arm64/native/
+14	18342	64192	130340a6	73889b6685864fc76dfc199a4ee0817e26609ed76158e8bec92a3dae111622cb	LLVM bitcode wrapper	default/targets/ios_arm64/native/cstubs.bc
+15	2	0	00000000	-	directory	default/resources/

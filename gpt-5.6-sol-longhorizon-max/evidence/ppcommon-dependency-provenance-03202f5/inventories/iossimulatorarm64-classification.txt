@@ -1,0 +1,41 @@
+target-key: iossimulatorarm64
+canonical-manifest-dependency: io.github.coredevices.haversine:haversine-cinterop-PPCommon
+canonical-manifest-dependency-version: absent
+resolved-root-component: io.github.coredevices.haversine:haversine:03202f5
+platform-publication: io.github.coredevices.haversine:haversine-iossimulatorarm64:03202f5
+variant-name: iosSimulatorArm64ApiElements-published
+variant-native-target: ios_simulator_arm64
+root-available-at-url: ../../haversine-iossimulatorarm64/03202f5/haversine-iossimulatorarm64-03202f5.module
+logical-file-name: haversine-iosSimulatorArm64Cinterop-PPCommonMain-03202f5.klib
+artifact-url-name: haversine-iossimulatorarm64-03202f5-cinterop-PPCommon.klib
+artifact-endpoint: https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine-iossimulatorarm64/03202f5/haversine-iossimulatorarm64-03202f5-cinterop-PPCommon.klib
+artifact-bytes: 65671
+artifact-sha512: 579da2eeb6421ebde9e5d36f57a2cfe8d95d8f132fa8dd8e0932515050210818c009626a72b4f381f81b61df29a7a3ed0903fef50d768cf377035d7db5cda091
+artifact-sha256: d6ada452614b9c178206f3ca81ed9c70499dc021b70fd21af15dd11442aa117b
+artifact-sha1: d53c8b2ca5375599b415993830a29e65c8d6f891
+artifact-md5: aa94c263ea38b4db4e3d54b82f1f0e59
+archive-entry-count: 18
+manifest-member: default/manifest
+manifest-unique_name: io.github.coredevices.haversine:haversine-cinterop-PPCommon
+manifest-native_targets: ios_simulator_arm64
+serialized-ir-body-container-count: 0
+target/native-payload-member-count: 2
+ar-container-count: 2
+fat-container-count: 1
+fat-slice-count: 2
+Mach-O-object-count: 16
+Mach-O-code-object-count: 16
+Mach-O-code-section-count: 16
+Mach-O-code-section-bytes: 21753
+LLVM-bitcode-payload-count: 1
+architecture-inventory: arm64,x86_64
+classification: implementation-bearing native Mach-O object bodies present
+
+Serialized IR body containers:
+
+Target/native payload members:
+- default/targets/ios_simulator_arm64/included/libPPCommon_static.a	75512	Mach-O universal/fat big-endian
+- default/targets/ios_simulator_arm64/native/cstubs.bc	40752	LLVM bitcode wrapper
+
+Scope: direct payload/section presence only. No PPCommon behavioral, codec, framing,
+encryption, BLE-security, or secret-lifetime conclusion is made.

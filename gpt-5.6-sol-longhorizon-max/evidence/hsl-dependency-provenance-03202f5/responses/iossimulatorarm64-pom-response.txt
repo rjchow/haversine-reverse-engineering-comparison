@@ -1,0 +1,21 @@
+label: iossimulatorarm64-pom
+requested-url: https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine-iossimulatorarm64/03202f5/haversine-iossimulatorarm64-03202f5.pom
+http-status: 200
+effective-url: https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine-iossimulatorarm64/03202f5/haversine-iossimulatorarm64-03202f5.pom
+payload-bytes: 2883
+payload-sha256: 83a79100580e17ca61adb59a02ab526ebc580bff0856ab10fbaff475c8265ad9
+response-headers:
+  Date: Thu, 27 Aug 2026 14:29:37 GMT
+  Content-Type: text/xml
+  Content-Length: 2883
+  Connection: close
+cf-ray: [redacted edge identifier]
+  CF-Cache-Status: HIT
+  Accept-Ranges: bytes
+  Age: 433936
+  ETag: "6ba334c5dcd894ed6b63f14c35f3e10a"
+  Last-Modified: Mon, 06 Apr 2026 22:50:44 GMT
+  X-Checksum-MD5: 6ba334c5dcd894ed6b63f14c35f3e10a
+  X-Checksum-SHA1: 88dfc9152b5f6f786d5ca6389417e8cf7691cc35
+  Server: cloudflare
+  alt-svc: h3=":443"; ma=86400

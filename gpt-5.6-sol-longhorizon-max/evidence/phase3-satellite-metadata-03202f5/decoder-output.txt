@@ -1,0 +1,990 @@
+PHASE 3 HAVERSINE SATELLITE-LIBRARY METADATA — VERSION 03202f5
+All findings are asserted against both canonical KLIBs.
+
+INPUT AND CROSS-TARGET VALIDATION
+- audited Phase 2 decoder: ./evidence/phase2-collection-trace-03202f5/decode_phase2.py sha256=f3ac774163499bdc504c8816bc06799974225f46b4bcbe83de3891f9f93ee60e
+- audited Phase 2 evidence: ./evidence/phase2-collection-trace-03202f5/PHASE2-EVIDENCE.md sha256=13fc02e245777061e09ddfbeb53288f4cc585f2d85c48af093c476f8312705ad
+- iosarm64: archive=./artifacts/03202f5/downloads/haversine-iosarm64-03202f5.klib sha256=4f14675b857cff246dbc8ad607c3003972cc04506823e5ab40a42055eb7ec576 manifest.native_targets=ios_arm64 manifest=1402 bytes/sha256=815e66763c687e47b010740cee22cb4ccd76f976df29b7cde212d7e12d2ffe6d
+- iossimulatorarm64: archive=./artifacts/03202f5/downloads/haversine-iossimulatorarm64-03202f5.klib sha256=9ba0534f81762d59c2e73b24f053933836fe10cbdf7497d578f8e950f53e46a7 manifest.native_targets=ios_simulator_arm64 manifest=1412 bytes/sha256=1c155ad06eb6769aedd7feea41c70a2d4fff98a463e46050906b36e01a4168ad
+- all 7 relevant IR files and all 8 HSL-reference KNMs byte-identical: True
+- decoded Phase 3 semantic identity: True
+
+HSL METADATA CORPUS AND DEPENDENCY LEAD
+- manifest bytes [1072,1149): raw=io.github.coredevices.haversine\:haversine-cinterop-haversineSatelliteLibrary logical=io.github.coredevices.haversine:haversine-cinterop-haversineSatelliteLibrary
+- dependency version in manifest depends entry: not serialized
+- 88bc402caa288fdd438fc2b1ff7130743731798920e430cfcd47f53615400a20  559 linkdata/package_coredevices.haversine/15_haversine.knm
+- 430fc38dbaffb461edf49c1c83af8be20a53ce5f6c1c6239f76b30943695625a  629 linkdata/package_coredevices.haversine/16_haversine.knm
+- 73bc2cd3dfa13dbca2a728b4c178689bed44033b1497a2b77c56fd7ac84a65e4 1034 linkdata/package_coredevices.haversine/17_haversine.knm
+- ff8c1c3aaaa32d9bae970f5163e26615731d4dd320213d4fe8401ff50469fa16  466 linkdata/package_coredevices.haversine/18_haversine.knm
+- b4627483ec4163809753094967f12d9b2ed36ebe6976aefa25c45fc02df687b7  354 linkdata/package_coredevices.haversine/19_haversine.knm
+- 9d21aeb147a716840361926c43095506bf16e7522634e2bbf2afad4e72eb2e2e  583 linkdata/package_coredevices.haversine/20_haversine.knm
+- 6895a4d64e4a5da43b261819f5646998ff820c49eadfc5c45af60802cd292da3 2914 linkdata/package_coredevices.haversine/21_haversine.knm
+- 8915d7ade3626231feda73870e6c06baeb8d76127fdcf2d099d4c0368382abb1  581 linkdata/package_coredevices.haversine/22_haversine.knm
+
+SOURCE AND REFERENCE COVERAGE
+- file_index=17 fileEntries.knf=[3543,3767) path=upstream-ci/haversine-kmp/haversine/src/iosMain/kotlin/coredevices/haversine/IOSHaversineDebugDelegate.kt
+- file_index=18 fileEntries.knf=[3775,3956) path=upstream-ci/haversine-kmp/haversine/src/iosMain/kotlin/coredevices/haversine/IOSHaversinePermissionsDelegate.kt
+- file_index=19 fileEntries.knf=[3964,4229) path=upstream-ci/haversine-kmp/haversine/src/iosMain/kotlin/coredevices/haversine/IOSHaversineTransferDelegate.kt
+- file_index=20 fileEntries.knf=[4237,4389) path=upstream-ci/haversine-kmp/haversine/src/iosMain/kotlin/coredevices/haversine/KMPHaversineAdvertisement.ios.kt
+- file_index=21 fileEntries.knf=[4397,4540) path=upstream-ci/haversine-kmp/haversine/src/iosMain/kotlin/coredevices/haversine/KMPHaversineException.ios.kt
+- file_index=22 fileEntries.knf=[4548,4762) path=upstream-ci/haversine-kmp/haversine/src/iosMain/kotlin/coredevices/haversine/KMPHaversineSatellite.ios.kt
+- file_index=23 fileEntries.knf=[4770,5708) path=upstream-ci/haversine-kmp/haversine/src/iosMain/kotlin/coredevices/haversine/KMPHaversineSatelliteManager.ios.kt
+- file_index=24 fileEntries.knf=[5716,5940) path=upstream-ci/haversine-kmp/haversine/src/iosMain/kotlin/coredevices/haversine/KMPHaversineSatelliteState.ios.kt
+- HSL signature records=137 unique=115 per_source=((17, 33), (18, 9), (19, 15), (20, 6), (21, 4), (22, 15), (23, 43), (24, 12))
+- HSL call records=67 unique=45
+- recovered in-KLIB functions/accessors/constructors=427; HSL-prefixed declarations=0
+- complete census scope per target: source_chunks=29 signature_records_scanned=3631 body_records_scanned=622
+
+COMPLETE HSL SIGNATURE/CALL CENSUS RECONCILIATION
+- signature scope: every record in every one of the 29 indexed source tables in ir/signatures.knt; HSL selection is exact resolved prefix 'HaversineSatelliteLibrary.'
+- call scope: every decodable call/constructor expression in all 622 body records in ir/bodies.knb; local_call_expressions=0 is an explicit bounded zero-caller result, not a missing-library absence claim
+- disposition rule: registration/application/state entries are included; collection-transfer, debug, update, logging, error-adapter, and generated object-contract entries retain a per-member justified exclusion
+- disposition_counts=(('exclude:collection-transfer-boundary', 10), ('exclude:collection-transfer-policy', 1), ('exclude:debug-reporting', 18), ('exclude:error-adapter', 4), ('exclude:firmware-update', 11), ('exclude:interop-object-scaffold', 21), ('exclude:logging', 8), ('include:advertisement-registration-state', 6), ('include:manager-environment-setup', 2), ('include:registration-permission', 3), ('include:satellite-registration-state', 26), ('include:state-wrapper-incidental', 5))
+- member=HaversineSatelliteLibrary.HaversineAdvertisement disposition=include:advertisement-registration-state local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=advertisement wrapper input used by permission or nearby-state logic
+  signature file_index=18 id=16 signatures.knt=[28673,28683) debug=None
+  signature file_index=20 id=3 signatures.knt=[35120,35130) debug=None
+  signature file_index=22 id=66 signatures.knt=[38078,38088) debug=None
+- member=HaversineSatelliteLibrary.HaversineAdvertisement.cacheableStateFingerprint disposition=include:advertisement-registration-state local_call_expressions=1 override_edges=0 reason=advertisement wrapper input used by permission or nearby-state logic
+  signature file_index=20 id=47 signatures.knt=[35731,35755) debug='objc:cacheableStateFingerprint'
+  call file_index=20 body_id=9 bodies.knb=[82993,83026)
+- member=HaversineSatelliteLibrary.HaversineAdvertisement.date disposition=include:advertisement-registration-state local_call_expressions=2 override_edges=0 reason=advertisement wrapper input used by permission or nearby-state logic
+  signature file_index=20 id=27 signatures.knt=[35450,35474) debug='objc:date'
+  signature file_index=22 id=65 signatures.knt=[38054,38078) debug='objc:date'
+  call file_index=20 body_id=5 bodies.knb=[82570,82603)
+  call file_index=22 body_id=9 bodies.knb=[84209,84263)
+- member=HaversineSatelliteLibrary.HaversineAdvertisement.id disposition=include:advertisement-registration-state local_call_expressions=1 override_edges=0 reason=advertisement wrapper input used by permission or nearby-state logic
+  signature file_index=20 id=13 signatures.knt=[35256,35280) debug='objc:id'
+  call file_index=20 body_id=1 bodies.knb=[82361,82394)
+- member=HaversineSatelliteLibrary.HaversineAdvertisement.name disposition=include:advertisement-registration-state local_call_expressions=1 override_edges=0 reason=advertisement wrapper input used by permission or nearby-state logic
+  signature file_index=20 id=19 signatures.knt=[35336,35360) debug='objc:name'
+  call file_index=20 body_id=3 bodies.knb=[82463,82496)
+- member=HaversineSatelliteLibrary.HaversineAdvertisement.rssiObjc disposition=include:advertisement-registration-state local_call_expressions=1 override_edges=0 reason=advertisement wrapper input used by permission or nearby-state logic
+  signature file_index=20 id=35 signatures.knt=[35543,35567) debug='objc:rssiObjc'
+  call file_index=20 body_id=7 bodies.knb=[82704,82737)
+- member=HaversineSatelliteLibrary.HaversineCollectionTransferDelegateProtocol disposition=exclude:collection-transfer-boundary local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=collection callback/range surface already mapped separately; not registration/application data
+  signature file_index=19 id=217 signatures.knt=[34864,34874) debug=None
+- member=HaversineSatelliteLibrary.HaversineCollectionTransferDelegateProtocol.collectionTransferDidFailWith disposition=exclude:collection-transfer-boundary local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=1 reason=collection callback/range surface already mapped separately; not registration/application data
+  signature file_index=19 id=35 signatures.knt=[32255,32279) debug='objc:collectionTransferDidFailWith:collectionIndex:satelliteId:'
+  override file_index=19 local=coredevices.haversine.IOSHaversineTransferDelegate.collectionTransferDidFailWith IrFunction=29946 body_id=5 override_field=[30040,30042) -> HaversineSatelliteLibrary.HaversineCollectionTransferDelegateProtocol.collectionTransferDidFailWith
+- member=HaversineSatelliteLibrary.HaversineCollectionTransferDelegateProtocol.collectionTransferDidFinishWith disposition=exclude:collection-transfer-boundary local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=1 reason=collection callback/range surface already mapped separately; not registration/application data
+  signature file_index=19 id=47 signatures.knt=[32405,32428) debug='objc:collectionTransferDidFinishWith:collectionIndex:satelliteId:'
+  override file_index=19 local=coredevices.haversine.IOSHaversineTransferDelegate.collectionTransferDidFinishWith IrFunction=30046 body_id=6 override_field=[30140,30142) -> HaversineSatelliteLibrary.HaversineCollectionTransferDelegateProtocol.collectionTransferDidFinishWith
+- member=HaversineSatelliteLibrary.HaversineCollectionTransferDelegateProtocol.equals disposition=exclude:interop-object-scaffold local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=1 reason=NSObject/Kotlin object-contract interop member; not registration or application-data behavior
+  signature file_index=19 id=198 signatures.knt=[34528,34553) debug='equals(other:kotlin.Any?){}'
+  override file_index=19 local=coredevices.haversine.IOSHaversineTransferDelegate.equals IrFunction=34090 body_id=None override_field=[34155,34161) -> HaversineSatelliteLibrary.HaversineCollectionTransferDelegateProtocol.equals
+- member=HaversineSatelliteLibrary.HaversineCollectionTransferDelegateProtocol.firstCollectionToTransferIn disposition=exclude:collection-transfer-boundary local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=1 reason=collection callback/range surface already mapped separately; not registration/application data
+  signature file_index=19 id=66 signatures.knt=[32687,32710) debug='objc:firstCollectionToTransferIn:for:'
+  override file_index=19 local=coredevices.haversine.IOSHaversineTransferDelegate.firstCollectionToTransferIn IrFunction=30146 body_id=8 override_field=[30222,30225) -> HaversineSatelliteLibrary.HaversineCollectionTransferDelegateProtocol.firstCollectionToTransferIn
+- member=HaversineSatelliteLibrary.HaversineCollectionTransferDelegateProtocol.hashCode disposition=exclude:interop-object-scaffold local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=1 reason=NSObject/Kotlin object-contract interop member; not registration or application-data behavior
+  signature file_index=19 id=202 signatures.knt=[34603,34627) debug='hashCode(){}'
+  override file_index=19 local=coredevices.haversine.IOSHaversineTransferDelegate.hashCode IrFunction=34165 body_id=None override_field=[34208,34214) -> HaversineSatelliteLibrary.HaversineCollectionTransferDelegateProtocol.hashCode
+- member=HaversineSatelliteLibrary.HaversineCollectionTransferDelegateProtocol.toString disposition=exclude:interop-object-scaffold local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=1 reason=NSObject/Kotlin object-contract interop member; not registration or application-data behavior
+  signature file_index=19 id=206 signatures.knt=[34679,34704) debug='toString(){}'
+  override file_index=19 local=coredevices.haversine.IOSHaversineTransferDelegate.toString IrFunction=34218 body_id=None override_field=[34261,34267) -> HaversineSatelliteLibrary.HaversineCollectionTransferDelegateProtocol.toString
+- member=HaversineSatelliteLibrary.HaversineCollectionTransferDelegateProtocol.willTransferCollectionsIn disposition=exclude:collection-transfer-boundary local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=1 reason=collection callback/range surface already mapped separately; not registration/application data
+  signature file_index=19 id=74 signatures.knt=[32770,32794) debug='objc:willTransferCollectionsIn:for:'
+  override file_index=19 local=coredevices.haversine.IOSHaversineTransferDelegate.willTransferCollectionsIn IrFunction=30229 body_id=10 override_field=[30309,30312) -> HaversineSatelliteLibrary.HaversineCollectionTransferDelegateProtocol.willTransferCollectionsIn
+- member=HaversineSatelliteLibrary.HaversineDebugDelegateProtocol disposition=exclude:debug-reporting local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=debug/core-dump/reboot reporting surface, not registration/application data
+  signature file_index=17 id=237 signatures.knt=[27779,27789) debug=None
+- member=HaversineSatelliteLibrary.HaversineDebugDelegateProtocol.equals disposition=exclude:interop-object-scaffold local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=1 reason=NSObject/Kotlin object-contract interop member; not registration or application-data behavior
+  signature file_index=17 id=103 signatures.knt=[25757,25781) debug='equals(other:kotlin.Any?){}'
+  override file_index=17 local=coredevices.haversine.IOSHaversineDebugDelegate.equals IrFunction=20988 body_id=None override_field=[21051,21057) -> HaversineSatelliteLibrary.HaversineDebugDelegateProtocol.equals
+- member=HaversineSatelliteLibrary.HaversineDebugDelegateProtocol.handleHaversineDebugInfo disposition=exclude:debug-reporting local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=1 reason=debug/core-dump/reboot reporting surface, not registration/application data
+  signature file_index=17 id=98 signatures.knt=[25699,25722) debug='objc:handleHaversineDebugInfo:satellite:'
+  override file_index=17 local=coredevices.haversine.IOSHaversineDebugDelegate.handleHaversineDebugInfo IrFunction=20903 body_id=8 override_field=[20981,20984) -> HaversineSatelliteLibrary.HaversineDebugDelegateProtocol.handleHaversineDebugInfo
+- member=HaversineSatelliteLibrary.HaversineDebugDelegateProtocol.hashCode disposition=exclude:interop-object-scaffold local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=1 reason=NSObject/Kotlin object-contract interop member; not registration or application-data behavior
+  signature file_index=17 id=107 signatures.knt=[25830,25853) debug='hashCode(){}'
+  override file_index=17 local=coredevices.haversine.IOSHaversineDebugDelegate.hashCode IrFunction=21061 body_id=None override_field=[21103,21109) -> HaversineSatelliteLibrary.HaversineDebugDelegateProtocol.hashCode
+- member=HaversineSatelliteLibrary.HaversineDebugDelegateProtocol.toString disposition=exclude:interop-object-scaffold local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=1 reason=NSObject/Kotlin object-contract interop member; not registration or application-data behavior
+  signature file_index=17 id=111 signatures.knt=[25902,25926) debug='toString(){}'
+  override file_index=17 local=coredevices.haversine.IOSHaversineDebugDelegate.toString IrFunction=21113 body_id=None override_field=[21155,21161) -> HaversineSatelliteLibrary.HaversineDebugDelegateProtocol.toString
+- member=HaversineSatelliteLibrary.HaversineDebugInfo disposition=exclude:debug-reporting local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=debug/core-dump/reboot reporting surface, not registration/application data
+  signature file_index=17 id=16 signatures.knt=[24474,24484) debug=None
+- member=HaversineSatelliteLibrary.HaversineDebugInfo.coreDump disposition=exclude:debug-reporting local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=debug/core-dump/reboot reporting surface, not registration/application data
+  signature file_index=17 id=70 signatures.knt=[25241,25265) debug='{}coreDump'
+- member=HaversineSatelliteLibrary.HaversineDebugInfo.coreDump::<get-coreDump> disposition=exclude:debug-reporting local_call_expressions=1 override_edges=0 reason=debug/core-dump/reboot reporting surface, not registration/application data
+  signature file_index=17 id=71 signatures.knt=[25265,25285) debug='<get-coreDump>(){}'
+  call file_index=17 body_id=5 bodies.knb=[78165,78203)
+- member=HaversineSatelliteLibrary.HaversineDebugInfo.coreDumpSize disposition=exclude:debug-reporting local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=debug/core-dump/reboot reporting surface, not registration/application data
+  signature file_index=17 id=54 signatures.knt=[25030,25054) debug='{}coreDumpSize'
+- member=HaversineSatelliteLibrary.HaversineDebugInfo.coreDumpSize::<get-coreDumpSize> disposition=exclude:debug-reporting local_call_expressions=2 override_edges=0 reason=debug/core-dump/reboot reporting surface, not registration/application data
+  signature file_index=17 id=55 signatures.knt=[25054,25074) debug='<get-coreDumpSize>(){}'
+  call file_index=17 body_id=5 bodies.knb=[78221,78258)
+  call file_index=17 body_id=7 bodies.knb=[79240,79277)
+- member=HaversineSatelliteLibrary.HaversineDebugInfo.rebootReasonCount disposition=exclude:debug-reporting local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=debug/core-dump/reboot reporting surface, not registration/application data
+  signature file_index=17 id=78 signatures.knt=[25376,25399) debug='{}rebootReasonCount'
+- member=HaversineSatelliteLibrary.HaversineDebugInfo.rebootReasonCount::<get-rebootReasonCount> disposition=exclude:debug-reporting local_call_expressions=1 override_edges=0 reason=debug/core-dump/reboot reporting surface, not registration/application data
+  signature file_index=17 id=79 signatures.knt=[25399,25420) debug='<get-rebootReasonCount>(){}'
+  call file_index=17 body_id=7 bodies.knb=[79657,79695)
+- member=HaversineSatelliteLibrary.HaversineDebugInfo.rebootReasons disposition=exclude:debug-reporting local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=debug/core-dump/reboot reporting surface, not registration/application data
+  signature file_index=17 id=85 signatures.knt=[25461,25485) debug='{}rebootReasons'
+- member=HaversineSatelliteLibrary.HaversineDebugInfo.rebootReasons::<get-rebootReasons> disposition=exclude:debug-reporting local_call_expressions=1 override_edges=0 reason=debug/core-dump/reboot reporting surface, not registration/application data
+  signature file_index=17 id=86 signatures.knt=[25485,25506) debug='<get-rebootReasons>(){}'
+  call file_index=17 body_id=6 bodies.knb=[78329,78367)
+- member=HaversineSatelliteLibrary.HaversineEnvironment disposition=include:manager-environment-setup local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=environment construction installs the permission/transfer/debug/update delegates used by the manager
+  signature file_index=23 id=491 signatures.knt=[50150,50161) debug=None
+- member=HaversineSatelliteLibrary.HaversineEnvironment.<init> disposition=include:manager-environment-setup local_call_expressions=1 override_edges=0 reason=environment construction installs the permission/transfer/debug/update delegates used by the manager
+  signature file_index=23 id=492 signatures.knt=[50161,50186) debug='objc:initWithTransferDelegate:permissionsDelegate:debugDelegate:updateDelegate:applicationHardwareVersionMajor:applicationHardwareVersionMinor:#Constructor'
+  call file_index=23 body_id=66 bodies.knb=[112503,112952)
+- member=HaversineSatelliteLibrary.HaversineEnvironment.updateDelegate disposition=exclude:firmware-update local_call_expressions=1 override_edges=0 reason=firmware-update delegate accessor, not registration/application data
+  signature file_index=23 id=639 signatures.knt=[51681,51706) debug='objc:updateDelegate'
+  call file_index=23 body_id=80 bodies.knb=[114023,114085)
+- member=HaversineSatelliteLibrary.HaversineFirmwareUpdate disposition=exclude:firmware-update local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=firmware/sensor update surface, not registration/application data
+  signature file_index=23 id=153 signatures.knt=[45800,45811) debug=None
+- member=HaversineSatelliteLibrary.HaversineFirmwareUpdate.<init> disposition=exclude:firmware-update local_call_expressions=1 override_edges=0 reason=firmware/sensor update surface, not registration/application data
+  signature file_index=23 id=236 signatures.knt=[46836,46861) debug='objc:initWithVersionMajor:versionMinor:hardwareMajor:hardwareMinor:image:creationDate:#Constructor'
+  call file_index=23 body_id=43 bodies.knb=[101570,101708)
+- member=HaversineSatelliteLibrary.HaversineFirmwareUpdate.firmwareVersionMajor disposition=exclude:firmware-update local_call_expressions=2 override_edges=0 reason=firmware/sensor update surface, not registration/application data
+  signature file_index=23 id=318 signatures.knt=[47829,47854) debug='objc:firmwareVersionMajor'
+  call file_index=23 body_id=58 bodies.knb=[105420,105457)
+  call file_index=23 body_id=59 bodies.knb=[105589,105626)
+- member=HaversineSatelliteLibrary.HaversineFirmwareUpdate.firmwareVersionMinor disposition=exclude:firmware-update local_call_expressions=2 override_edges=0 reason=firmware/sensor update surface, not registration/application data
+  signature file_index=23 id=319 signatures.knt=[47854,47879) debug='objc:firmwareVersionMinor'
+  call file_index=23 body_id=58 bodies.knb=[105475,105512)
+  call file_index=23 body_id=59 bodies.knb=[105644,105681)
+- member=HaversineSatelliteLibrary.HaversineLog.Companion disposition=exclude:logging local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=logging adapter surface, not registration/application data
+  signature file_index=23 id=511 signatures.knt=[50499,50511) debug=None
+- member=HaversineSatelliteLibrary.HaversineLog.Companion.setLogger disposition=exclude:logging local_call_expressions=1 override_edges=0 reason=logging adapter surface, not registration/application data
+  signature file_index=23 id=510 signatures.knt=[50471,50499) debug='objc:setLogger:'
+  call file_index=23 body_id=81 bodies.knb=[114326,119284)
+- member=HaversineSatelliteLibrary.HaversineLoggerProtocol disposition=exclude:logging local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=logging adapter surface, not registration/application data
+  signature file_index=23 id=634 signatures.knt=[51652,51663) debug=None
+- member=HaversineSatelliteLibrary.HaversineLoggerProtocol.d disposition=exclude:logging local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=logging adapter surface, not registration/application data
+  signature file_index=23 id=541 signatures.knt=[50802,50828) debug='objc:d::'
+- member=HaversineSatelliteLibrary.HaversineLoggerProtocol.e disposition=exclude:logging local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=logging adapter surface, not registration/application data
+  signature file_index=23 id=527 signatures.knt=[50650,50677) debug='objc:e::'
+- member=HaversineSatelliteLibrary.HaversineLoggerProtocol.equals disposition=exclude:interop-object-scaffold local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=NSObject/Kotlin object-contract interop member; not registration or application-data behavior
+  signature file_index=23 id=552 signatures.knt=[50927,50952) debug='equals(other:kotlin.Any?){}'
+- member=HaversineSatelliteLibrary.HaversineLoggerProtocol.hashCode disposition=exclude:interop-object-scaffold local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=NSObject/Kotlin object-contract interop member; not registration or application-data behavior
+  signature file_index=23 id=555 signatures.knt=[50970,50994) debug='hashCode(){}'
+- member=HaversineSatelliteLibrary.HaversineLoggerProtocol.i disposition=exclude:logging local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=logging adapter surface, not registration/application data
+  signature file_index=23 id=534 signatures.knt=[50726,50752) debug='objc:i::'
+- member=HaversineSatelliteLibrary.HaversineLoggerProtocol.toString disposition=exclude:interop-object-scaffold local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=NSObject/Kotlin object-contract interop member; not registration or application-data behavior
+  signature file_index=23 id=558 signatures.knt=[51013,51038) debug='toString(){}'
+- member=HaversineSatelliteLibrary.HaversineLoggerProtocol.v disposition=exclude:logging local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=logging adapter surface, not registration/application data
+  signature file_index=23 id=548 signatures.knt=[50878,50905) debug='objc:v::'
+- member=HaversineSatelliteLibrary.HaversineLoggerProtocol.w disposition=exclude:logging local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=logging adapter surface, not registration/application data
+  signature file_index=23 id=520 signatures.knt=[50574,50601) debug='objc:w::'
+- member=HaversineSatelliteLibrary.HaversinePermissionsDelegateProtocol disposition=include:registration-permission local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=advertisement/satellite admission surface used during pending programming
+  signature file_index=18 id=176 signatures.knt=[30967,30977) debug=None
+- member=HaversineSatelliteLibrary.HaversinePermissionsDelegateProtocol.equals disposition=exclude:interop-object-scaffold local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=1 reason=NSObject/Kotlin object-contract interop member; not registration or application-data behavior
+  signature file_index=18 id=156 signatures.knt=[30637,30661) debug='equals(other:kotlin.Any?){}'
+  override file_index=18 local=coredevices.haversine.IOSHaversinePermissionsDelegate.equals IrFunction=29235 body_id=None override_field=[29295,29301) -> HaversineSatelliteLibrary.HaversinePermissionsDelegateProtocol.equals
+- member=HaversineSatelliteLibrary.HaversinePermissionsDelegateProtocol.hashCode disposition=exclude:interop-object-scaffold local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=1 reason=NSObject/Kotlin object-contract interop member; not registration or application-data behavior
+  signature file_index=18 id=161 signatures.knt=[30717,30740) debug='hashCode(){}'
+  override file_index=18 local=coredevices.haversine.IOSHaversinePermissionsDelegate.hashCode IrFunction=29305 body_id=None override_field=[29345,29351) -> HaversineSatelliteLibrary.HaversinePermissionsDelegateProtocol.hashCode
+- member=HaversineSatelliteLibrary.HaversinePermissionsDelegateProtocol.shouldHandleAdvertisement disposition=include:registration-permission local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=1 reason=advertisement/satellite admission surface used during pending programming
+  signature file_index=18 id=20 signatures.knt=[28738,28762) debug='objc:shouldHandleAdvertisement:'
+  override file_index=18 local=coredevices.haversine.IOSHaversinePermissionsDelegate.shouldHandleAdvertisement IrFunction=25436 body_id=3 override_field=[25494,25496) -> HaversineSatelliteLibrary.HaversinePermissionsDelegateProtocol.shouldHandleAdvertisement
+- member=HaversineSatelliteLibrary.HaversinePermissionsDelegateProtocol.shouldHandleSatellite disposition=include:registration-permission local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=1 reason=advertisement/satellite admission surface used during pending programming
+  signature file_index=18 id=28 signatures.knt=[28853,28877) debug='objc:shouldHandleSatellite:'
+  override file_index=18 local=coredevices.haversine.IOSHaversinePermissionsDelegate.shouldHandleSatellite IrFunction=25500 body_id=4 override_field=[25558,25560) -> HaversineSatelliteLibrary.HaversinePermissionsDelegateProtocol.shouldHandleSatellite
+- member=HaversineSatelliteLibrary.HaversinePermissionsDelegateProtocol.shouldTransferCollectionsOn disposition=exclude:collection-transfer-policy local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=1 reason=collection-transfer eligibility callback; covered by the transfer boundary rather than application-data registration
+  signature file_index=18 id=33 signatures.knt=[28926,28950) debug='objc:shouldTransferCollectionsOn:'
+  override file_index=18 local=coredevices.haversine.IOSHaversinePermissionsDelegate.shouldTransferCollectionsOn IrFunction=25564 body_id=5 override_field=[25622,25624) -> HaversineSatelliteLibrary.HaversinePermissionsDelegateProtocol.shouldTransferCollectionsOn
+- member=HaversineSatelliteLibrary.HaversinePermissionsDelegateProtocol.toString disposition=exclude:interop-object-scaffold local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=1 reason=NSObject/Kotlin object-contract interop member; not registration or application-data behavior
+  signature file_index=18 id=165 signatures.knt=[30790,30814) debug='toString(){}'
+  override file_index=18 local=coredevices.haversine.IOSHaversinePermissionsDelegate.toString IrFunction=29355 body_id=None override_field=[29395,29401) -> HaversineSatelliteLibrary.HaversinePermissionsDelegateProtocol.toString
+- member=HaversineSatelliteLibrary.HaversineRebootReason disposition=exclude:debug-reporting local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=debug/core-dump/reboot reporting surface, not registration/application data
+  signature file_index=17 id=83 signatures.knt=[25430,25440) debug=None
+- member=HaversineSatelliteLibrary.HaversineRebootReason.code disposition=exclude:debug-reporting local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=debug/core-dump/reboot reporting surface, not registration/application data
+  signature file_index=17 id=88 signatures.knt=[25528,25551) debug='{}code'
+- member=HaversineSatelliteLibrary.HaversineRebootReason.code::<get-code> disposition=exclude:debug-reporting local_call_expressions=1 override_edges=0 reason=debug/core-dump/reboot reporting surface, not registration/application data
+  signature file_index=17 id=89 signatures.knt=[25551,25571) debug='<get-code>(){}'
+  call file_index=17 body_id=6 bodies.knb=[78438,78475)
+- member=HaversineSatelliteLibrary.HaversineRebootReason.context disposition=exclude:debug-reporting local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=debug/core-dump/reboot reporting surface, not registration/application data
+  signature file_index=17 id=90 signatures.knt=[25571,25595) debug='{}context'
+- member=HaversineSatelliteLibrary.HaversineRebootReason.context::<get-context> disposition=exclude:debug-reporting local_call_expressions=1 override_edges=0 reason=debug/core-dump/reboot reporting surface, not registration/application data
+  signature file_index=17 id=91 signatures.knt=[25595,25615) debug='<get-context>(){}'
+  call file_index=17 body_id=6 bodies.knb=[78479,78516)
+- member=HaversineSatelliteLibrary.HaversineRebootReason.description disposition=exclude:debug-reporting local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=debug/core-dump/reboot reporting surface, not registration/application data
+  signature file_index=17 id=95 signatures.knt=[25634,25658) debug='{}description'
+- member=HaversineSatelliteLibrary.HaversineRebootReason.description::<get-description> disposition=exclude:debug-reporting local_call_expressions=1 override_edges=0 reason=debug/core-dump/reboot reporting surface, not registration/application data
+  signature file_index=17 id=96 signatures.knt=[25658,25678) debug='<get-description>(){}'
+  call file_index=17 body_id=6 bodies.knb=[78557,78594)
+- member=HaversineSatelliteLibrary.HaversineSatellite disposition=include:satellite-registration-state local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=satellite, manager, listener, programming, or state-delivery surface
+  signature file_index=17 id=18 signatures.knt=[24486,24496) debug=None
+  signature file_index=18 id=24 signatures.knt=[28789,28799) debug=None
+  signature file_index=19 id=5 signatures.knt=[31906,31916) debug=None
+  signature file_index=22 id=3 signatures.knt=[37317,37327) debug=None
+  signature file_index=23 id=98 signatures.knt=[45106,45116) debug=None
+- member=HaversineSatelliteLibrary.HaversineSatellite.addListener disposition=include:satellite-registration-state local_call_expressions=1 override_edges=0 reason=satellite, manager, listener, programming, or state-delivery surface
+  signature file_index=22 id=223 signatures.knt=[40140,40164) debug='objc:addListener:'
+  call file_index=22 body_id=11 bodies.knb=[89151,89227)
+- member=HaversineSatelliteLibrary.HaversineSatellite.id disposition=include:satellite-registration-state local_call_expressions=6 override_edges=0 reason=satellite, manager, listener, programming, or state-delivery surface
+  signature file_index=17 id=34 signatures.knt=[24717,24741) debug='objc:id'
+  signature file_index=22 id=30 signatures.knt=[37665,37689) debug='objc:id'
+  signature file_index=23 id=117 signatures.knt=[45323,45347) debug='objc:id'
+  call file_index=17 body_id=7 bodies.knb=[78888,78921)
+  call file_index=22 body_id=6 bodies.knb=[83954,84010)
+  call file_index=23 body_id=28 bodies.knb=[94040,94077)
+  call file_index=23 body_id=56 bodies.knb=[103286,103341)
+  call file_index=23 body_id=84 bodies.knb=[119728,119765)
+  call file_index=23 body_id=94 bodies.knb=[121843,121880)
+- member=HaversineSatelliteLibrary.HaversineSatellite.lastAdvertisement disposition=include:satellite-registration-state local_call_expressions=2 override_edges=0 reason=satellite, manager, listener, programming, or state-delivery surface
+  signature file_index=22 id=67 signatures.knt=[38088,38112) debug='objc:lastAdvertisement'
+  call file_index=22 body_id=9 bodies.knb=[84223,84257)
+  call file_index=22 body_id=15 bodies.knb=[89871,89929)
+- member=HaversineSatelliteLibrary.HaversineSatellite.name disposition=include:satellite-registration-state local_call_expressions=2 override_edges=0 reason=satellite, manager, listener, programming, or state-delivery surface
+  signature file_index=17 id=35 signatures.knt=[24741,24765) debug='objc:name'
+  signature file_index=22 id=34 signatures.knt=[37731,37755) debug='objc:name'
+  call file_index=17 body_id=7 bodies.knb=[78933,78966)
+  call file_index=22 body_id=7 bodies.knb=[84048,84104)
+- member=HaversineSatelliteLibrary.HaversineSatellite.programWithApplicationData disposition=include:satellite-registration-state local_call_expressions=1 override_edges=0 reason=satellite, manager, listener, programming, or state-delivery surface
+  signature file_index=23 id=654 signatures.knt=[51883,51908) debug='objc:programWithApplicationData:completionHandler:'
+  call file_index=23 body_id=88 bodies.knb=[121374,121494)
+- member=HaversineSatelliteLibrary.HaversineSatellite.removeListener disposition=include:satellite-registration-state local_call_expressions=1 override_edges=0 reason=satellite, manager, listener, programming, or state-delivery surface
+  signature file_index=22 id=227 signatures.knt=[40196,40220) debug='objc:removeListener:'
+  call file_index=22 body_id=10 bodies.knb=[84641,84717)
+- member=HaversineSatelliteLibrary.HaversineSatellite.state disposition=include:satellite-registration-state local_call_expressions=3 override_edges=0 reason=satellite, manager, listener, programming, or state-delivery surface
+  signature file_index=17 id=39 signatures.knt=[24808,24832) debug='objc:state'
+  signature file_index=22 id=232 signatures.knt=[40291,40315) debug='objc:state'
+  call file_index=17 body_id=7 bodies.knb=[79002,79035)
+  call file_index=17 body_id=7 bodies.knb=[79121,79154)
+  call file_index=22 body_id=12 bodies.knb=[89541,89599)
+- member=HaversineSatelliteLibrary.HaversineSatelliteManager disposition=include:satellite-registration-state local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=satellite, manager, listener, programming, or state-delivery surface
+  signature file_index=23 id=106 signatures.knt=[45184,45194) debug=None
+- member=HaversineSatelliteLibrary.HaversineSatelliteManager.<init> disposition=include:satellite-registration-state local_call_expressions=1 override_edges=0 reason=satellite, manager, listener, programming, or state-delivery surface
+  signature file_index=23 id=641 signatures.knt=[51712,51736) debug='objc:initWithEnvironment:#Constructor'
+  call file_index=23 body_id=82 bodies.knb=[119528,119593)
+- member=HaversineSatelliteLibrary.HaversineSatelliteManager.addListener disposition=include:satellite-registration-state local_call_expressions=1 override_edges=0 reason=satellite, manager, listener, programming, or state-delivery surface
+  signature file_index=23 id=790 signatures.knt=[53284,53309) debug='objc:addListener:'
+  call file_index=23 body_id=98 bodies.knb=[123155,123238)
+- member=HaversineSatelliteLibrary.HaversineSatelliteManager.discoveredSatellites disposition=include:satellite-registration-state local_call_expressions=2 override_edges=0 reason=satellite, manager, listener, programming, or state-delivery surface
+  signature file_index=23 id=105 signatures.knt=[45161,45184) debug='objc:discoveredSatellites'
+  call file_index=23 body_id=29 bodies.knb=[94191,94253)
+  call file_index=23 body_id=112 bodies.knb=[132232,132294)
+- member=HaversineSatelliteLibrary.HaversineSatelliteManager.removeListener disposition=include:satellite-registration-state local_call_expressions=1 override_edges=0 reason=satellite, manager, listener, programming, or state-delivery surface
+  signature file_index=23 id=817 signatures.knt=[53731,53756) debug='objc:removeListener:'
+  call file_index=23 body_id=103 bodies.knb=[123707,123790)
+- member=HaversineSatelliteLibrary.HaversineSatelliteManager.scanForSatellitesWithCompletionHandler disposition=include:satellite-registration-state local_call_expressions=1 override_edges=0 reason=satellite, manager, listener, programming, or state-delivery surface
+  signature file_index=23 id=791 signatures.knt=[53309,53335) debug='objc:scanForSatellitesWithCompletionHandler:'
+  call file_index=23 body_id=98 bodies.knb=[123248,123373)
+- member=HaversineSatelliteLibrary.HaversineSatelliteManager.stopScanning disposition=include:satellite-registration-state local_call_expressions=1 override_edges=0 reason=satellite, manager, listener, programming, or state-delivery surface
+  signature file_index=23 id=820 signatures.knt=[53766,53792) debug='objc:stopScanning'
+  call file_index=23 body_id=103 bodies.knb=[123995,124057)
+- member=HaversineSatelliteLibrary.HaversineSatelliteManagerListenerProtocol disposition=include:satellite-registration-state local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=satellite, manager, listener, programming, or state-delivery surface
+  signature file_index=23 id=782 signatures.knt=[53172,53183) debug=None
+- member=HaversineSatelliteLibrary.HaversineSatelliteManagerListenerProtocol.equals disposition=exclude:interop-object-scaffold local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=1 reason=NSObject/Kotlin object-contract interop member; not registration or application-data behavior
+  signature file_index=23 id=769 signatures.knt=[53005,53030) debug='equals(other:kotlin.Any?){}'
+  override file_index=23 local=<private container=686 local=8728293559986104805> IrFunction=128265 body_id=None override_field=[128329,128335) -> HaversineSatelliteLibrary.HaversineSatelliteManagerListenerProtocol.equals
+- member=HaversineSatelliteLibrary.HaversineSatelliteManagerListenerProtocol.hashCode disposition=exclude:interop-object-scaffold local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=1 reason=NSObject/Kotlin object-contract interop member; not registration or application-data behavior
+  signature file_index=23 id=772 signatures.knt=[53049,53073) debug='hashCode(){}'
+  override file_index=23 local=<private container=686 local=9751222422677221013> IrFunction=128339 body_id=None override_field=[128382,128388) -> HaversineSatelliteLibrary.HaversineSatelliteManagerListenerProtocol.hashCode
+- member=HaversineSatelliteLibrary.HaversineSatelliteManagerListenerProtocol.satelliteManagerDidDiscoverSatellite disposition=include:satellite-registration-state local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=1 reason=satellite, manager, listener, programming, or state-delivery surface
+  signature file_index=23 id=696 signatures.knt=[52405,52431) debug='objc:satelliteManagerDidDiscoverSatellite:satellite:'
+  override file_index=23 local=<private container=686 local=56> IrFunction=124318 body_id=95 override_field=[124406,124409) -> HaversineSatelliteLibrary.HaversineSatelliteManagerListenerProtocol.satelliteManagerDidDiscoverSatellite
+- member=HaversineSatelliteLibrary.HaversineSatelliteManagerListenerProtocol.toString disposition=exclude:interop-object-scaffold local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=1 reason=NSObject/Kotlin object-contract interop member; not registration or application-data behavior
+  signature file_index=23 id=775 signatures.knt=[53092,53117) debug='toString(){}'
+  override file_index=23 local=<private container=686 local=13782882477476357243> IrFunction=128392 body_id=None override_field=[128435,128441) -> HaversineSatelliteLibrary.HaversineSatelliteManagerListenerProtocol.toString
+- member=HaversineSatelliteLibrary.HaversineSatelliteState disposition=include:satellite-registration-state local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=satellite, manager, listener, programming, or state-delivery surface
+  signature file_index=17 id=38 signatures.knt=[24798,24808) debug=None
+  signature file_index=22 id=59 signatures.knt=[37998,38008) debug=None
+  signature file_index=24 id=3 signatures.knt=[54974,54984) debug=None
+- member=HaversineSatelliteLibrary.HaversineSatelliteState.applicationData disposition=include:satellite-registration-state local_call_expressions=1 override_edges=0 reason=satellite, manager, listener, programming, or state-delivery surface
+  signature file_index=24 id=68 signatures.knt=[55845,55869) debug='objc:applicationData'
+  call file_index=24 body_id=12 bodies.knb=[134514,134572)
+- member=HaversineSatelliteLibrary.HaversineSatelliteState.inCollectionState disposition=include:satellite-registration-state local_call_expressions=1 override_edges=0 reason=satellite, manager, listener, programming, or state-delivery surface
+  signature file_index=24 id=21 signatures.knt=[55178,55202) debug='objc:inCollectionState'
+  call file_index=24 body_id=5 bodies.knb=[133749,133805)
+- member=HaversineSatelliteLibrary.HaversineSatelliteState.inFailSafeMode disposition=include:satellite-registration-state local_call_expressions=1 override_edges=0 reason=satellite, manager, listener, programming, or state-delivery surface
+  signature file_index=24 id=28 signatures.knt=[55288,55312) debug='objc:inFailSafeMode'
+  call file_index=24 body_id=7 bodies.knb=[133902,133958)
+- member=HaversineSatelliteLibrary.HaversineSatelliteState.platformVersions disposition=include:satellite-registration-state local_call_expressions=2 override_edges=0 reason=satellite, manager, listener, programming, or state-delivery surface
+  signature file_index=17 id=37 signatures.knt=[24775,24798) debug='objc:platformVersions'
+  signature file_index=24 id=36 signatures.knt=[55403,55426) debug='objc:platformVersions'
+  call file_index=17 body_id=7 bodies.knb=[78989,79041)
+  call file_index=24 body_id=9 bodies.knb=[134162,134218)
+- member=HaversineSatelliteLibrary.HaversineSatelliteState.serialNumber disposition=include:satellite-registration-state local_call_expressions=2 override_edges=0 reason=satellite, manager, listener, programming, or state-delivery surface
+  signature file_index=17 id=47 signatures.knt=[24936,24959) debug='objc:serialNumber'
+  signature file_index=24 id=55 signatures.knt=[55699,55722) debug='objc:serialNumber'
+  call file_index=17 body_id=7 bodies.knb=[79108,79160)
+  call file_index=24 body_id=11 bodies.knb=[134416,134472)
+- member=HaversineSatelliteLibrary.HaversineSatelliteState.truncatedCollectionCount disposition=include:satellite-registration-state local_call_expressions=1 override_edges=0 reason=satellite, manager, listener, programming, or state-delivery surface
+  signature file_index=24 id=51 signatures.knt=[55634,55657) debug='objc:truncatedCollectionCount'
+  call file_index=24 body_id=10 bodies.knb=[134324,134380)
+- member=HaversineSatelliteLibrary.HaversineSatelliteStateListenerProtocol disposition=include:satellite-registration-state local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=satellite, manager, listener, programming, or state-delivery surface
+  signature file_index=22 id=222 signatures.knt=[40130,40140) debug=None
+- member=HaversineSatelliteLibrary.HaversineSatelliteStateListenerProtocol.equals disposition=exclude:interop-object-scaffold local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=1 reason=NSObject/Kotlin object-contract interop member; not registration or application-data behavior
+  signature file_index=22 id=203 signatures.knt=[39835,39860) debug='equals(other:kotlin.Any?){}'
+  override file_index=22 local=<private container=52 local=16356053739229727774> IrFunction=88661 body_id=None override_field=[88723,88729) -> HaversineSatelliteLibrary.HaversineSatelliteStateListenerProtocol.equals
+- member=HaversineSatelliteLibrary.HaversineSatelliteStateListenerProtocol.hashCode disposition=exclude:interop-object-scaffold local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=1 reason=NSObject/Kotlin object-contract interop member; not registration or application-data behavior
+  signature file_index=22 id=207 signatures.knt=[39901,39925) debug='hashCode(){}'
+  override file_index=22 local=<private container=52 local=5522453155485653322> IrFunction=88733 body_id=None override_field=[88774,88780) -> HaversineSatelliteLibrary.HaversineSatelliteStateListenerProtocol.hashCode
+- member=HaversineSatelliteLibrary.HaversineSatelliteStateListenerProtocol.satelliteDidUpdateState disposition=include:satellite-registration-state local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=1 reason=satellite, manager, listener, programming, or state-delivery surface
+  signature file_index=22 id=82 signatures.knt=[38329,38352) debug='objc:satelliteDidUpdateState:newState:oldState:'
+  override file_index=22 local=<private container=52 local=5> IrFunction=84840 body_id=9 override_field=[84934,84937) -> HaversineSatelliteLibrary.HaversineSatelliteStateListenerProtocol.satelliteDidUpdateState
+- member=HaversineSatelliteLibrary.HaversineSatelliteStateListenerProtocol.toString disposition=exclude:interop-object-scaffold local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=1 reason=NSObject/Kotlin object-contract interop member; not registration or application-data behavior
+  signature file_index=22 id=211 signatures.knt=[39968,39993) debug='toString(){}'
+  override file_index=22 local=<private container=52 local=9438749711781465629> IrFunction=88784 body_id=None override_field=[88825,88831) -> HaversineSatelliteLibrary.HaversineSatelliteStateListenerProtocol.toString
+- member=HaversineSatelliteLibrary.HaversineSensorConfigUpdate disposition=exclude:firmware-update local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=firmware/sensor update surface, not registration/application data
+  signature file_index=23 id=334 signatures.knt=[48049,48060) debug=None
+- member=HaversineSatelliteLibrary.HaversineSwiftError disposition=exclude:error-adapter local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=generic Swift-error wrapper used outside the application-data programming callback
+  signature file_index=19 id=23 signatures.knt=[32097,32107) debug=None
+  signature file_index=21 id=3 signatures.knt=[35946,35956) debug=None
+  signature file_index=23 id=326 signatures.knt=[47920,47931) debug=None
+- member=HaversineSatelliteLibrary.HaversineSwiftError.code disposition=exclude:error-adapter local_call_expressions=2 override_edges=0 reason=generic Swift-error wrapper used outside the application-data programming callback
+  signature file_index=21 id=19 signatures.knt=[36144,36167) debug='objc:code'
+  call file_index=21 body_id=3 bodies.knb=[83281,83314)
+  call file_index=21 body_id=5 bodies.knb=[83439,83472)
+- member=HaversineSatelliteLibrary.HaversineSwiftError.description disposition=exclude:error-adapter local_call_expressions=1 override_edges=0 reason=generic Swift-error wrapper used outside the application-data programming callback
+  signature file_index=21 id=24 signatures.knt=[36216,36240) debug='objc:description'
+  call file_index=21 body_id=5 bodies.knb=[83488,83521)
+- member=HaversineSatelliteLibrary.HaversineSwiftError.domain disposition=exclude:error-adapter local_call_expressions=2 override_edges=0 reason=generic Swift-error wrapper used outside the application-data programming callback
+  signature file_index=21 id=10 signatures.knt=[36027,36050) debug='objc:domain'
+  call file_index=21 body_id=1 bodies.knb=[83174,83207)
+  call file_index=21 body_id=5 bodies.knb=[83390,83423)
+- member=HaversineSatelliteLibrary.HaversineUpdateDelegateProtocol disposition=exclude:firmware-update local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=firmware/sensor update surface, not registration/application data
+  signature file_index=23 id=473 signatures.knt=[49925,49936) debug=None
+- member=HaversineSatelliteLibrary.HaversineUpdateDelegateProtocol.didUpdateFirmwareFor disposition=exclude:firmware-update local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=firmware/sensor update surface, not registration/application data
+  signature file_index=23 id=332 signatures.knt=[48017,48042) debug='objc:didUpdateFirmwareFor:to:with:'
+- member=HaversineSatelliteLibrary.HaversineUpdateDelegateProtocol.equals disposition=exclude:interop-object-scaffold local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=NSObject/Kotlin object-contract interop member; not registration or application-data behavior
+  signature file_index=23 id=341 signatures.knt=[48109,48134) debug='equals(other:kotlin.Any?){}'
+- member=HaversineSatelliteLibrary.HaversineUpdateDelegateProtocol.firmwareUpdateFor disposition=exclude:firmware-update local_call_expressions=1 override_edges=0 reason=firmware/sensor update surface, not registration/application data
+  signature file_index=23 id=303 signatures.knt=[47620,47645) debug='objc:firmwareUpdateFor:'
+  call file_index=23 body_id=80 bodies.knb=[114211,114283)
+- member=HaversineSatelliteLibrary.HaversineUpdateDelegateProtocol.hashCode disposition=exclude:interop-object-scaffold local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=NSObject/Kotlin object-contract interop member; not registration or application-data behavior
+  signature file_index=23 id=345 signatures.knt=[48176,48200) debug='hashCode(){}'
+- member=HaversineSatelliteLibrary.HaversineUpdateDelegateProtocol.sensorConfigUpdateFor disposition=exclude:firmware-update local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=firmware/sensor update surface, not registration/application data
+  signature file_index=23 id=337 signatures.knt=[48064,48090) debug='objc:sensorConfigUpdateFor:'
+- member=HaversineSatelliteLibrary.HaversineUpdateDelegateProtocol.toString disposition=exclude:interop-object-scaffold local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=NSObject/Kotlin object-contract interop member; not registration or application-data behavior
+  signature file_index=23 id=349 signatures.knt=[48241,48266) debug='toString(){}'
+- member=HaversineSatelliteLibrary.HaversineUpdateDelegateProtocol.willUpdateFirmwareFor disposition=exclude:firmware-update local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=firmware/sensor update surface, not registration/application data
+  signature file_index=23 id=320 signatures.knt=[47879,47905) debug='objc:willUpdateFirmwareFor:to:'
+- member=HaversineSatelliteLibrary.TelestoPlatformVersions disposition=include:state-wrapper-incidental local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=read by KMPHaversineSatelliteState.firmwareVersion on delivered state
+  signature file_index=17 id=36 signatures.knt=[24765,24775) debug=None
+  signature file_index=24 id=35 signatures.knt=[55393,55403) debug=None
+- member=HaversineSatelliteLibrary.TelestoPlatformVersions.firmwareVersionMajor disposition=include:state-wrapper-incidental local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=read by KMPHaversineSatelliteState.firmwareVersion on delivered state
+  signature file_index=17 id=43 signatures.knt=[24848,24871) debug='{}firmwareVersionMajor'
+  signature file_index=24 id=42 signatures.knt=[55472,55495) debug='{}firmwareVersionMajor'
+- member=HaversineSatelliteLibrary.TelestoPlatformVersions.firmwareVersionMajor::<get-firmwareVersionMajor> disposition=include:state-wrapper-incidental local_call_expressions=2 override_edges=0 reason=read by KMPHaversineSatelliteState.firmwareVersion on delivered state
+  signature file_index=17 id=44 signatures.knt=[24871,24892) debug='<get-firmwareVersionMajor>(){}'
+  signature file_index=24 id=43 signatures.knt=[55495,55516) debug='<get-firmwareVersionMajor>(){}'
+  call file_index=17 body_id=3 bodies.knb=[77888,77925)
+  call file_index=24 body_id=8 bodies.knb=[133998,134035)
+- member=HaversineSatelliteLibrary.TelestoPlatformVersions.firmwareVersionMinor disposition=include:state-wrapper-incidental local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=read by KMPHaversineSatelliteState.firmwareVersion on delivered state
+  signature file_index=17 id=45 signatures.knt=[24892,24915) debug='{}firmwareVersionMinor'
+  signature file_index=24 id=44 signatures.knt=[55516,55539) debug='{}firmwareVersionMinor'
+- member=HaversineSatelliteLibrary.TelestoPlatformVersions.firmwareVersionMinor::<get-firmwareVersionMinor> disposition=include:state-wrapper-incidental local_call_expressions=2 override_edges=0 reason=read by KMPHaversineSatelliteState.firmwareVersion on delivered state
+  signature file_index=17 id=46 signatures.knt=[24915,24936) debug='<get-firmwareVersionMinor>(){}'
+  signature file_index=24 id=45 signatures.knt=[55539,55560) debug='<get-firmwareVersionMinor>(){}'
+  call file_index=17 body_id=3 bodies.knb=[77941,77978)
+  call file_index=24 body_id=8 bodies.knb=[134051,134088)
+- member=HaversineSatelliteLibrary.TelestoStoredCollectionIndexes disposition=exclude:collection-transfer-boundary local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=collection callback/range surface already mapped separately; not registration/application data
+  signature file_index=19 id=52 signatures.knt=[32463,32473) debug=None
+- member=HaversineSatelliteLibrary.TelestoStoredCollectionIndexes.rangeEnd disposition=exclude:collection-transfer-boundary local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=collection callback/range surface already mapped separately; not registration/application data
+  signature file_index=19 id=64 signatures.knt=[32644,32667) debug='{}rangeEnd'
+- member=HaversineSatelliteLibrary.TelestoStoredCollectionIndexes.rangeEnd::<get-rangeEnd> disposition=exclude:collection-transfer-boundary local_call_expressions=2 override_edges=0 reason=collection callback/range surface already mapped separately; not registration/application data
+  signature file_index=19 id=65 signatures.knt=[32667,32687) debug='<get-rangeEnd>(){}'
+  call file_index=19 body_id=7 bodies.knb=[81493,81531)
+  call file_index=19 body_id=9 bodies.knb=[81964,82005)
+- member=HaversineSatelliteLibrary.TelestoStoredCollectionIndexes.rangeStart disposition=exclude:collection-transfer-boundary local_call_expressions=0 (explicit bounded zero-local-caller) override_edges=0 reason=collection callback/range surface already mapped separately; not registration/application data
+  signature file_index=19 id=62 signatures.knt=[32600,32623) debug='{}rangeStart'
+- member=HaversineSatelliteLibrary.TelestoStoredCollectionIndexes.rangeStart::<get-rangeStart> disposition=exclude:collection-transfer-boundary local_call_expressions=2 override_edges=0 reason=collection callback/range surface already mapped separately; not registration/application data
+  signature file_index=19 id=63 signatures.knt=[32623,32644) debug='<get-rangeStart>(){}'
+  call file_index=19 body_id=7 bodies.knb=[81433,81470)
+  call file_index=19 body_id=9 bodies.knb=[81900,81940)
+
+BOUNDED WHOLE-CORPUS BYTE SEARCH
+- scope per target: the complete raw canonical .klib byte stream; all 40 regular members among all 50 ZIP entries after decompression; and all 40 corresponding regular files under the audited extracted default/ root
+- matching rule: case-insensitive ASCII byte-substring search; offsets are zero-based within the raw archive or within each uncompressed member/extracted file; overlaps are retained
+- iosarm64: raw_bytes=135410 zip_entries=50 regular_members=40 uncompressed_member_bytes=370691 extracted_regular_files=40; every member byte-matches extracted counterpart=True
+- iossimulatorarm64: raw_bytes=135476 zip_entries=50 regular_members=40 uncompressed_member_bytes=370701 extracted_regular_files=40; every member byte-matches extracted counterpart=True
+- normalized term results byte-identical across targets: True
+- category='application/registration' term='applicationData' raw_archive_offsets=() member/extracted_occurrences=38 files=4
+  member=default/ir/debugInfo.knd extracted=ir/debugInfo.knd offsets=(29727, 29747, 35398, 35667, 37447, 37544, 37614, 37760, 37825, 39407, 39554, 39648, 39719, 40183, 40364, 40502)
+  member=default/ir/strings.knt extracted=ir/strings.knt offsets=(32386, 32453, 32598, 37207, 37364, 38250, 38273, 38314, 38377, 39880, 39918, 40035, 40071, 40109, 40392, 40688, 40782)
+  member=default/linkdata/package_coredevices.haversine/21_haversine.knm extracted=linkdata/package_coredevices.haversine/21_haversine.knm offsets=(716, 750, 2362, 2429)
+  member=default/linkdata/package_coredevices.haversine/22_haversine.knm extracted=linkdata/package_coredevices.haversine/22_haversine.knm offsets=(300,)
+- category='application/registration' term='applicationDataUserId' raw_archive_offsets=() member/extracted_occurrences=6 files=3
+  member=default/ir/debugInfo.knd extracted=ir/debugInfo.knd offsets=(39407, 40183)
+  member=default/ir/strings.knt extracted=ir/strings.knt offsets=(39880, 39918, 40392)
+  member=default/linkdata/package_coredevices.haversine/22_haversine.knm extracted=linkdata/package_coredevices.haversine/22_haversine.knm offsets=(300,)
+- category='application/registration' term='programWithApplicationData' raw_archive_offsets=() member/extracted_occurrences=3 files=3
+  member=default/ir/debugInfo.knd extracted=ir/debugInfo.knd offsets=(35656,)
+  member=default/ir/strings.knt extracted=ir/strings.knt offsets=(37353,)
+  member=default/linkdata/package_coredevices.haversine/21_haversine.knm extracted=linkdata/package_coredevices.haversine/21_haversine.knm offsets=(2351,)
+- category='application/registration' term='programSatelliteWithApplicationData' raw_archive_offsets=() member/extracted_occurrences=3 files=3
+  member=default/ir/debugInfo.knd extracted=ir/debugInfo.knd offsets=(35378,)
+  member=default/ir/strings.knt extracted=ir/strings.knt offsets=(37187,)
+  member=default/linkdata/package_coredevices.haversine/21_haversine.knm extracted=linkdata/package_coredevices.haversine/21_haversine.knm offsets=(696,)
+- category='application/registration' term='programSatelliteWithUserID' raw_archive_offsets=() member/extracted_occurrences=3 files=3
+  member=default/ir/debugInfo.knd extracted=ir/debugInfo.knd offsets=(37184,)
+  member=default/ir/strings.knt extracted=ir/strings.knt offsets=(38087,)
+  member=default/linkdata/package_coredevices.haversine/21_haversine.knm extracted=linkdata/package_coredevices.haversine/21_haversine.knm offsets=(956,)
+- category='application/registration' term='userId' raw_archive_offsets=() member/extracted_occurrences=22 files=6
+  member=default/ir/debugInfo.knd extracted=ir/debugInfo.knd offsets=(37204, 39422, 40198, 40461, 40536)
+  member=default/ir/strings.knt extracted=ir/strings.knt offsets=(10505, 37277, 38107, 38113, 39895, 39933, 40407, 40758, 40764, 40816)
+  member=default/linkdata/package_coredevices.haversine/08_haversine.knm extracted=linkdata/package_coredevices.haversine/08_haversine.knm offsets=(335,)
+  member=default/linkdata/package_coredevices.haversine/21_haversine.knm extracted=linkdata/package_coredevices.haversine/21_haversine.knm offsets=(927, 976, 1005)
+  member=default/linkdata/package_coredevices.haversine/22_haversine.knm extracted=linkdata/package_coredevices.haversine/22_haversine.knm offsets=(315,)
+  member=default/linkdata/package_coredevices.haversine/23_haversine.knm extracted=linkdata/package_coredevices.haversine/23_haversine.knm offsets=(104, 112)
+- category='application/registration' term='pendingProgramming' raw_archive_offsets=() member/extracted_occurrences=16 files=4
+  member=default/ir/debugInfo.knd extracted=ir/debugInfo.knd offsets=(8583, 8617, 29431, 29454, 29482, 29553)
+  member=default/ir/strings.knt extracted=ir/strings.knt offsets=(7747, 7983, 32251, 32269, 32301, 32325, 32556)
+  member=default/linkdata/package_coredevices.haversine/06_haversine.knm extracted=linkdata/package_coredevices.haversine/06_haversine.knm offsets=(121,)
+  member=default/linkdata/package_coredevices.haversine/21_haversine.knm extracted=linkdata/package_coredevices.haversine/21_haversine.knm offsets=(311, 331)
+- category='application/registration' term='PendingProgrammingOperation' raw_archive_offsets=() member/extracted_occurrences=4 files=3
+  member=default/ir/debugInfo.knd extracted=ir/debugInfo.knd offsets=(29553,)
+  member=default/ir/strings.knt extracted=ir/strings.knt offsets=(32269, 32556)
+  member=default/linkdata/package_coredevices.haversine/21_haversine.knm extracted=linkdata/package_coredevices.haversine/21_haversine.knm offsets=(331,)
+- category='application/registration' term='satelliteProgrammingUpdates' raw_archive_offsets=() member/extracted_occurrences=5 files=3
+  member=default/ir/debugInfo.knd extracted=ir/debugInfo.knd offsets=(35534, 35566)
+  member=default/ir/strings.knt extracted=ir/strings.knt offsets=(37283, 37315)
+  member=default/linkdata/package_coredevices.haversine/21_haversine.knm extracted=linkdata/package_coredevices.haversine/21_haversine.knm offsets=(887,)
+- category='application/registration' term='ProgrammingUserId' raw_archive_offsets=() member/extracted_occurrences=4 files=3
+  member=default/ir/strings.knt extracted=ir/strings.knt offsets=(10494, 37266)
+  member=default/linkdata/package_coredevices.haversine/08_haversine.knm extracted=linkdata/package_coredevices.haversine/08_haversine.knm offsets=(324,)
+  member=default/linkdata/package_coredevices.haversine/21_haversine.knm extracted=linkdata/package_coredevices.haversine/21_haversine.knm offsets=(916,)
+- category='application/registration' term='PPRingUser' raw_archive_offsets=() member/extracted_occurrences=6 files=3
+  member=default/ir/debugInfo.knd extracted=ir/debugInfo.knd offsets=(37309, 37501)
+  member=default/ir/strings.knt extracted=ir/strings.knt offsets=(38186, 38198, 40248)
+  member=default/linkdata/package_coredevices.haversine/21_haversine.knm extracted=linkdata/package_coredevices.haversine/21_haversine.knm offsets=(2448,)
+- category='application/registration' term='PPRingApplicationData' raw_archive_offsets=() member/extracted_occurrences=18 files=3
+  member=default/ir/debugInfo.knd extracted=ir/debugInfo.knd offsets=(37441, 37538, 37608, 37754, 37819, 39642, 39713, 40358, 40496)
+  member=default/ir/strings.knt extracted=ir/strings.knt offsets=(38244, 38267, 38308, 38371, 40065, 40103, 40682, 40776)
+  member=default/linkdata/package_coredevices.haversine/21_haversine.knm extracted=linkdata/package_coredevices.haversine/21_haversine.knm offsets=(2423,)
+- category='application/registration' term='fingerprintMatchesUserId' raw_archive_offsets=() member/extracted_occurrences=5 files=3
+  member=default/ir/debugInfo.knd extracted=ir/debugInfo.knd offsets=(40443, 40518)
+  member=default/ir/strings.knt extracted=ir/strings.knt offsets=(40740, 40798)
+  member=default/linkdata/package_coredevices.haversine/23_haversine.knm extracted=linkdata/package_coredevices.haversine/23_haversine.knm offsets=(86,)
+- category='application/registration' term='cacheableStateFingerprint' raw_archive_offsets=() member/extracted_occurrences=10 files=3
+  member=default/ir/debugInfo.knd extracted=ir/debugInfo.knd offsets=(9108, 9138, 25298, 25338, 25368)
+  member=default/ir/strings.knt extracted=ir/strings.knt offsets=(8484, 8514, 26091, 26135)
+  member=default/linkdata/package_coredevices.haversine/18_haversine.knm extracted=linkdata/package_coredevices.haversine/18_haversine.knm offsets=(217,)
+- category='application/registration' term='discoveredSatellites' raw_archive_offsets=() member/extracted_occurrences=3 files=2
+  member=default/ir/debugInfo.knd extracted=ir/debugInfo.knd offsets=(30194,)
+  member=default/ir/strings.knt extracted=ir/strings.knt offsets=(32874, 38424)
+- category='application/registration' term='satelliteManagerDidDiscoverSatellite' raw_archive_offsets=() member/extracted_occurrences=2 files=2
+  member=default/ir/debugInfo.knd extracted=ir/debugInfo.knd offsets=(36265,)
+  member=default/ir/strings.knt extracted=ir/strings.knt offsets=(37616,)
+- category='application/registration' term='shouldHandleAdvertisement' raw_archive_offsets=() member/extracted_occurrences=7 files=4
+  member=default/ir/debugInfo.knd extracted=ir/debugInfo.knd offsets=(9030, 21038, 21064)
+  member=default/ir/strings.knt extracted=ir/strings.knt offsets=(8363, 21070)
+  member=default/linkdata/package_coredevices.haversine/06_haversine.knm extracted=linkdata/package_coredevices.haversine/06_haversine.knm offsets=(360,)
+  member=default/linkdata/package_coredevices.haversine/16_haversine.knm extracted=linkdata/package_coredevices.haversine/16_haversine.knm offsets=(232,)
+- category='application/registration' term='pairedSatelliteIdProvider' raw_archive_offsets=() member/extracted_occurrences=10 files=4
+  member=default/ir/debugInfo.knd extracted=ir/debugInfo.knd offsets=(8521, 8551, 29283, 29313)
+  member=default/ir/strings.knt extracted=ir/strings.knt offsets=(7701, 7914, 31843, 32095)
+  member=default/linkdata/package_coredevices.haversine/06_haversine.knm extracted=linkdata/package_coredevices.haversine/06_haversine.knm offsets=(75,)
+  member=default/linkdata/package_coredevices.haversine/21_haversine.knm extracted=linkdata/package_coredevices.haversine/21_haversine.knm offsets=(72,)
+- category='satellite state delivery' term='HaversineSatelliteState' raw_archive_offsets=() member/extracted_occurrences=14 files=5
+  member=default/ir/debugInfo.knd extracted=ir/debugInfo.knd offsets=(26725, 38709)
+  member=default/ir/fileEntries.knf extracted=ir/fileEntries.knf offsets=(2268, 5820)
+  member=default/ir/strings.knt extracted=ir/strings.knt offsets=(18546, 27868, 28133, 28356, 39086, 39151)
+  member=default/linkdata/package_coredevices.haversine/20_haversine.knm extracted=linkdata/package_coredevices.haversine/20_haversine.knm offsets=(237,)
+  member=default/linkdata/package_coredevices.haversine/22_haversine.knm extracted=linkdata/package_coredevices.haversine/22_haversine.knm offsets=(32, 103, 149)
+- category='satellite state delivery' term='HaversineSatelliteStateListenerProtocol' raw_archive_offsets=() member/extracted_occurrences=1 files=1
+  member=default/ir/strings.knt extracted=ir/strings.knt offsets=(28356,)
+- category='satellite state delivery' term='KMPHaversineSatelliteState' raw_archive_offsets=() member/extracted_occurrences=7 files=4
+  member=default/ir/fileEntries.knf extracted=ir/fileEntries.knf offsets=(2265, 5817)
+  member=default/ir/strings.knt extracted=ir/strings.knt offsets=(27865, 39083)
+  member=default/linkdata/package_coredevices.haversine/20_haversine.knm extracted=linkdata/package_coredevices.haversine/20_haversine.knm offsets=(234,)
+  member=default/linkdata/package_coredevices.haversine/22_haversine.knm extracted=linkdata/package_coredevices.haversine/22_haversine.knm offsets=(29, 146)
+- category='satellite state delivery' term='satelliteDidUpdateState' raw_archive_offsets=() member/extracted_occurrences=2 files=2
+  member=default/ir/debugInfo.knd extracted=ir/debugInfo.knd offsets=(26890,)
+  member=default/ir/strings.knt extracted=ir/strings.knt offsets=(28093,)
+- category='satellite state delivery' term='addListener' raw_archive_offsets=() member/extracted_occurrences=6 files=3
+  member=default/ir/debugInfo.knd extracted=ir/debugInfo.knd offsets=(27778, 36476)
+  member=default/ir/strings.knt extracted=ir/strings.knt offsets=(29507, 37790)
+  member=default/linkdata/package_coredevices.haversine/21_haversine.knm extracted=linkdata/package_coredevices.haversine/21_haversine.knm offsets=(2299, 2379)
+- category='satellite state delivery' term='removeListener' raw_archive_offsets=() member/extracted_occurrences=4 files=2
+  member=default/ir/debugInfo.knd extracted=ir/debugInfo.knd offsets=(27883, 37152)
+  member=default/ir/strings.knt extracted=ir/strings.knt offsets=(29528, 38010)
+- category='satellite state delivery' term='lastAdvertisement' raw_archive_offsets=() member/extracted_occurrences=15 files=4
+  member=default/ir/debugInfo.knd extracted=ir/debugInfo.knd offsets=(2559, 2631, 4515, 4537, 26654, 28033, 28055)
+  member=default/ir/strings.knt extracted=ir/strings.knt offsets=(3041, 3126, 4208, 4230, 28226, 29679)
+  member=default/linkdata/package_coredevices.haversine/02_haversine.knm extracted=linkdata/package_coredevices.haversine/02_haversine.knm offsets=(325,)
+  member=default/linkdata/package_coredevices.haversine/20_haversine.knm extracted=linkdata/package_coredevices.haversine/20_haversine.knm offsets=(262,)
+- category='satellite state delivery' term='inCollectionState' raw_archive_offsets=() member/extracted_occurrences=7 files=3
+  member=default/ir/debugInfo.knd extracted=ir/debugInfo.knd offsets=(38810, 38834, 38861)
+  member=default/ir/strings.knt extracted=ir/strings.knt offsets=(39324, 39348, 39366)
+  member=default/linkdata/package_coredevices.haversine/22_haversine.knm extracted=linkdata/package_coredevices.haversine/22_haversine.knm offsets=(183,)
+- category='satellite state delivery' term='inFailSafeMode' raw_archive_offsets=() member/extracted_occurrences=7 files=3
+  member=default/ir/debugInfo.knd extracted=ir/debugInfo.knd offsets=(38910, 38931, 38955)
+  member=default/ir/strings.knt extracted=ir/strings.knt offsets=(39436, 39457, 39472)
+  member=default/linkdata/package_coredevices.haversine/22_haversine.knm extracted=linkdata/package_coredevices.haversine/22_haversine.knm offsets=(214,)
+- category='satellite state delivery' term='platformVersions' raw_archive_offsets=() member/extracted_occurrences=6 files=2
+  member=default/ir/debugInfo.knd extracted=ir/debugInfo.knd offsets=(18761, 39134)
+  member=default/ir/strings.knt extracted=ir/strings.knt offsets=(18530, 18569, 39567, 39583)
+- category='satellite state delivery' term='truncatedCollectionCount' raw_archive_offsets=() member/extracted_occurrences=6 files=3
+  member=default/ir/debugInfo.knd extracted=ir/debugInfo.knd offsets=(39256, 39285, 39328)
+  member=default/ir/strings.knt extracted=ir/strings.knt offsets=(39788, 39817)
+  member=default/linkdata/package_coredevices.haversine/22_haversine.knm extracted=linkdata/package_coredevices.haversine/22_haversine.knm offsets=(255,)
+- category='satellite state delivery' term='serialNumber' raw_archive_offsets=() member/extracted_occurrences=8 files=3
+  member=default/ir/debugInfo.knd extracted=ir/debugInfo.knd offsets=(18896, 39354, 39371, 39393)
+  member=default/ir/strings.knt extracted=ir/strings.knt offsets=(18696, 39850, 39867)
+  member=default/linkdata/package_coredevices.haversine/22_haversine.knm extracted=linkdata/package_coredevices.haversine/22_haversine.knm offsets=(286,)
+- category='satellite state delivery' term='30s' raw_archive_offsets=() member/extracted_occurrences=1 files=1
+  member=default/ir/strings.knt extracted=ir/strings.knt offsets=(28353,)
+- category='negative hypothesis vocabulary' term='registration' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='register' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='registrationToken' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='pairing' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='bonding' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='pairingSecret' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='sharedSecret' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='persistentSecret' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='secret' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='Keychain' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='SecItem' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='kSecAttr' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='SecRandom' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='NSUserDefaults' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='UserDefaults' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='SQLite' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='secureStorage' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='preferences' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='encrypt' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='decrypt' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='nonce' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='cipher' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='AES' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='AES-GCM' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='AES-CCM' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='ChaCha20' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='Poly1305' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='Salsa20' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='HKDF' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='HMAC' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='SHA-256' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='SHA256' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='Curve25519' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='ECDH' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='X25519' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='P-256' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='keyDerivation' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='authenticationTag' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='privateKey' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='publicKey' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='symmetricKey' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- category='negative hypothesis vocabulary' term='deviceSecret' raw_archive_offsets=() member/extracted_occurrences=0 files=0
+- horizon: zero hits apply only to the exact bytes and terms above; they do not prove absence from HSL/PPCommon implementations that are not present in these KLIBs
+
+DECODED LINKDATA DECLARATIONS
+- linkdata/package_coredevices.haversine/17_haversine.knm class=coredevices.haversine.IOSHaversineTransferDelegate class_bytes=[781,1003)
+  supertype=platform.darwin.NSObject type_bytes=[936,938)
+  supertype=HaversineSatelliteLibrary.HaversineCollectionTransferDelegateProtocol type_bytes=[940,942)
+  function_bytes=[805,832): collectionTransferDidFailWith(error: HaversineSatelliteLibrary.HaversineSwiftError, collectionIndex: kotlin.UShort, satelliteId: platform.Foundation.NSUUID): kotlin.Unit
+    parameter=error parameter_bytes=[809,813) type_id=7 type=HaversineSatelliteLibrary.HaversineSwiftError type_bytes=[972,974)
+    parameter=collectionIndex parameter_bytes=[815,819) type_id=9 type=kotlin.UShort type_bytes=[980,984)
+    parameter=satelliteId parameter_bytes=[821,825) type_id=2 type=platform.Foundation.NSUUID type_bytes=[944,946)
+  function_bytes=[834,861): collectionTransferDidFinishWith(data: platform.Foundation.NSData, collectionIndex: kotlin.UShort, satelliteId: platform.Foundation.NSUUID): kotlin.Unit
+    parameter=data parameter_bytes=[838,842) type_id=10 type=platform.Foundation.NSData type_bytes=[986,988)
+    parameter=collectionIndex parameter_bytes=[844,848) type_id=9 type=kotlin.UShort type_bytes=[980,984)
+    parameter=satelliteId parameter_bytes=[850,854) type_id=2 type=platform.Foundation.NSUUID type_bytes=[944,946)
+  function_bytes=[863,884): firstCollectionToTransferIn(range: kotlinx.cinterop.CValue<HaversineSatelliteLibrary.TelestoStoredCollectionIndexes>, for: platform.Foundation.NSUUID): kotlin.UShort
+    parameter=range parameter_bytes=[867,871) type_id=12 type=kotlinx.cinterop.CValue<HaversineSatelliteLibrary.TelestoStoredCollectionIndexes> type_bytes=[994,1000)
+    parameter=for parameter_bytes=[873,877) type_id=2 type=platform.Foundation.NSUUID type_bytes=[944,946)
+  function_bytes=[886,907): willTransferCollectionsIn(range: kotlinx.cinterop.CValue<HaversineSatelliteLibrary.TelestoStoredCollectionIndexes>, for: platform.Foundation.NSUUID): kotlin.Unit
+    parameter=range parameter_bytes=[890,894) type_id=12 type=kotlinx.cinterop.CValue<HaversineSatelliteLibrary.TelestoStoredCollectionIndexes> type_bytes=[994,1000)
+    parameter=for parameter_bytes=[896,900) type_id=2 type=platform.Foundation.NSUUID type_bytes=[944,946)
+- linkdata/package_coredevices.haversine/16_haversine.knm function_bytes=[507,522): shouldHandleAdvertisement(advertisement: HaversineSatelliteLibrary.HaversineAdvertisement): kotlin.Boolean
+- linkdata/package_coredevices.haversine/16_haversine.knm function_bytes=[524,539): shouldHandleSatellite(satellite: HaversineSatelliteLibrary.HaversineSatellite): kotlin.Boolean
+- linkdata/package_coredevices.haversine/16_haversine.knm function_bytes=[541,556): shouldTransferCollectionsOn(satellite: HaversineSatelliteLibrary.HaversineSatellite): kotlin.Boolean
+- linkdata/package_coredevices.haversine/21_haversine.knm function_bytes=[1560,1587): programSatelliteWithApplicationData(satellite: HaversineSatelliteLibrary.HaversineSatellite, applicationData: platform.Foundation.NSData, continuation: kotlin.coroutines.Continuation<kotlin.Unit>): kotlin.Unit
+    parameter=satellite parameter_bytes=[1564,1568) type_id=9 type=HaversineSatelliteLibrary.HaversineSatellite type_bytes=[1819,1821)
+    parameter=applicationData parameter_bytes=[1570,1574) type_id=18 type=platform.Foundation.NSData type_bytes=[1861,1863)
+    parameter=continuation parameter_bytes=[1576,1580) type_id=19 type=kotlin.coroutines.Continuation<kotlin.Unit> type_bytes=[1865,1871)
+- linkdata/package_coredevices.haversine/21_haversine.knm function_bytes=[1601,1623): programSatelliteWithUserID(satelliteId: kotlin.String, userId: kotlin.String): kotlin.Result<kotlin.Unit>
+    parameter=satelliteId parameter_bytes=[1605,1609) type_id=27 type=kotlin.String type_bytes=[1917,1919)
+    parameter=userId parameter_bytes=[1611,1615) type_id=27 type=kotlin.String type_bytes=[1917,1919)
+- linkdata/package_coredevices.haversine/21_haversine.knm property_bytes=[1625,1635): pairedSatelliteIdProvider: kotlin.Function0<kotlin.String?> type_bytes=[1777,1783)
+- linkdata/package_coredevices.haversine/21_haversine.knm property_bytes=[1649,1659): pendingProgramming: coredevices.haversine.KMPHaversineSatelliteManager.PendingProgrammingOperation? type_bytes=[1813,1817)
+- linkdata/package_coredevices.haversine/21_haversine.knm property_bytes=[1697,1707): permissionsDelegate: coredevices.haversine.KMPHaversinePermissionsDelegate type_bytes=[1845,1847)
+- linkdata/package_coredevices.haversine/21_haversine.knm property_bytes=[1709,1719): environment: HaversineSatelliteLibrary.HaversineEnvironment type_bytes=[1849,1851)
+- linkdata/package_coredevices.haversine/21_haversine.knm property_bytes=[1721,1728): wrap: HaversineSatelliteLibrary.HaversineSatelliteManager type_bytes=[1853,1855)
+- linkdata/package_coredevices.haversine/21_haversine.knm property_bytes=[1742,1752): satelliteProgrammingUpdates: kotlinx.coroutines.channels.Channel<coredevices.haversine.SatelliteStatus.ProgrammingUserId> type_bytes=[1889,1895)
+- linkdata/package_coredevices.haversine/21_haversine.knm class=coredevices.haversine.KMPHaversineSatelliteManager.PendingProgrammingOperation class_bytes=[2669,2881)
+  property_bytes=[2804,2811): satelliteId: platform.Foundation.NSUUID type_bytes=[2838,2840)
+  property_bytes=[2813,2820): applicationData: platform.Foundation.NSData type_bytes=[2842,2844)
+  property_bytes=[2822,2829): continuation: kotlin.coroutines.Continuation<kotlin.Unit> type_bytes=[2850,2856)
+- linkdata/package_coredevices.haversine/20_haversine.knm class=coredevices.haversine.KMPHaversineSatellite class_bytes=[414,552)
+  property_bytes=[437,444): wrap: HaversineSatelliteLibrary.HaversineSatellite type_bytes=[513,515)
+  property_bytes=[446,456): scope: kotlinx.coroutines.CoroutineScope type_bytes=[517,519)
+  property_bytes=[458,467): id: kotlin.String type_bytes=[521,523)
+  property_bytes=[469,478): name: kotlin.String? type_bytes=[525,529)
+  property_bytes=[480,493): state: kotlinx.coroutines.flow.StateFlow<coredevices.haversine.KMPHaversineSatelliteState?> type_bytes=[537,543)
+  property_bytes=[495,504): lastAdvertisement: coredevices.haversine.KMPHaversineAdvertisement? type_bytes=[545,549)
+- linkdata/package_coredevices.haversine/22_haversine.knm class=coredevices.haversine.KMPHaversineSatelliteState class_bytes=[397,550)
+  property_bytes=[418,425): wrap: HaversineSatelliteLibrary.HaversineSatelliteState type_bytes=[527,529)
+  property_bytes=[427,437): _nearby: kotlin.Boolean type_bytes=[531,533)
+  property_bytes=[439,448): isInCollectionState: kotlin.Boolean type_bytes=[531,533)
+  property_bytes=[450,459): isNearby: kotlin.Boolean type_bytes=[531,533)
+  property_bytes=[461,470): isInFailsafeMode: kotlin.Boolean type_bytes=[531,533)
+  property_bytes=[472,481): firmwareVersion: kotlin.String type_bytes=[535,537)
+  property_bytes=[483,492): truncatedCollectionCount: kotlin.Int type_bytes=[539,541)
+  property_bytes=[494,503): serialNumber: kotlin.String type_bytes=[535,537)
+  property_bytes=[505,518): applicationDataUserId: kotlin.String? type_bytes=[543,547)
+
+RAW METADATA STRING EVIDENCE
+- 16_haversine.knm string_id=6 bytes=[90,115) HaversineSatelliteLibrary
+- 16_haversine.knm string_id=19 bytes=[369,396) shouldTransferCollectionsOn
+- 17_haversine.knm string_id=6 bytes=[87,112) HaversineSatelliteLibrary
+- 17_haversine.knm string_id=7 bytes=[114,157) HaversineCollectionTransferDelegateProtocol
+- 17_haversine.knm string_id=26 bytes=[436,467) collectionTransferDidFinishWith
+- 17_haversine.knm string_id=21 bytes=[381,396) collectionIndex
+- 17_haversine.knm string_id=22 bytes=[398,404) UShort
+- 17_haversine.knm string_id=28 bytes=[475,481) NSData
+- 17_haversine.knm string_id=34 bytes=[546,576) TelestoStoredCollectionIndexes
+- 21_haversine.knm string_id=5 bytes=[72,97) pairedSatelliteIdProvider
+- 21_haversine.knm string_id=23 bytes=[374,399) HaversineSatelliteLibrary
+- 21_haversine.knm string_id=33 bytes=[513,529) transferDelegate
+- 21_haversine.knm string_id=20 bytes=[311,329) pendingProgramming
+- 21_haversine.knm string_id=21 bytes=[331,358) PendingProgrammingOperation
+- 21_haversine.knm string_id=42 bytes=[696,731) programSatelliteWithApplicationData
+- 21_haversine.knm string_id=45 bytes=[750,765) applicationData
+- 21_haversine.knm string_id=58 bytes=[956,982) programSatelliteWithUserID
+- 21_haversine.knm string_id=61 bytes=[1005,1011) userId
+- 21_haversine.knm string_id=46 bytes=[767,773) NSData
+- 20_haversine.knm string_id=6 bytes=[71,96) HaversineSatelliteLibrary
+- 20_haversine.knm string_id=7 bytes=[98,116) HaversineSatellite
+- 20_haversine.knm string_id=19 bytes=[234,260) KMPHaversineSatelliteState
+- 20_haversine.knm string_id=16 bytes=[210,215) state
+- 20_haversine.knm string_id=20 bytes=[262,279) lastAdvertisement
+- 22_haversine.knm string_id=6 bytes=[76,101) HaversineSatelliteLibrary
+- 22_haversine.knm string_id=7 bytes=[103,126) HaversineSatelliteState
+- 22_haversine.knm string_id=2 bytes=[29,55) KMPHaversineSatelliteState
+- 22_haversine.knm string_id=11 bytes=[181,200) isInCollectionState
+- 22_haversine.knm string_id=12 bytes=[202,210) isNearby
+- 22_haversine.knm string_id=13 bytes=[212,228) isInFailsafeMode
+- 22_haversine.knm string_id=14 bytes=[230,245) firmwareVersion
+- 22_haversine.knm string_id=16 bytes=[255,279) truncatedCollectionCount
+- 22_haversine.knm string_id=18 bytes=[286,298) serialNumber
+- 22_haversine.knm string_id=19 bytes=[300,321) applicationDataUserId
+
+APPLICATION/REGISTRATION HSL MEMBER COVERAGE
+- membership rule: every HSL signature directly used by the decoded application-data, pending-discovery, advertisement-permission, and scan/state-listener paths; all HSL state members consumed by the KMPHaversineSatelliteState wrapper are retained, as are incidental advertisement name/date/RSSI reads executed by wrapper construction
+- signature file_index=18 id=20 signatures.knt=[28738,28762) member=HaversineSatelliteLibrary.HaversinePermissionsDelegateProtocol.shouldHandleAdvertisement debug='objc:shouldHandleAdvertisement:'
+- signature file_index=18 id=28 signatures.knt=[28853,28877) member=HaversineSatelliteLibrary.HaversinePermissionsDelegateProtocol.shouldHandleSatellite debug='objc:shouldHandleSatellite:'
+- signature file_index=20 id=13 signatures.knt=[35256,35280) member=HaversineSatelliteLibrary.HaversineAdvertisement.id debug='objc:id'
+- signature file_index=20 id=19 signatures.knt=[35336,35360) member=HaversineSatelliteLibrary.HaversineAdvertisement.name debug='objc:name'
+- signature file_index=20 id=27 signatures.knt=[35450,35474) member=HaversineSatelliteLibrary.HaversineAdvertisement.date debug='objc:date'
+- signature file_index=22 id=65 signatures.knt=[38054,38078) member=HaversineSatelliteLibrary.HaversineAdvertisement.date debug='objc:date'
+- signature file_index=20 id=35 signatures.knt=[35543,35567) member=HaversineSatelliteLibrary.HaversineAdvertisement.rssiObjc debug='objc:rssiObjc'
+- signature file_index=20 id=47 signatures.knt=[35731,35755) member=HaversineSatelliteLibrary.HaversineAdvertisement.cacheableStateFingerprint debug='objc:cacheableStateFingerprint'
+- signature file_index=23 id=696 signatures.knt=[52405,52431) member=HaversineSatelliteLibrary.HaversineSatelliteManagerListenerProtocol.satelliteManagerDidDiscoverSatellite debug='objc:satelliteManagerDidDiscoverSatellite:satellite:'
+- signature file_index=23 id=790 signatures.knt=[53284,53309) member=HaversineSatelliteLibrary.HaversineSatelliteManager.addListener debug='objc:addListener:'
+- signature file_index=23 id=791 signatures.knt=[53309,53335) member=HaversineSatelliteLibrary.HaversineSatelliteManager.scanForSatellitesWithCompletionHandler debug='objc:scanForSatellitesWithCompletionHandler:'
+- signature file_index=23 id=817 signatures.knt=[53731,53756) member=HaversineSatelliteLibrary.HaversineSatelliteManager.removeListener debug='objc:removeListener:'
+- signature file_index=23 id=820 signatures.knt=[53766,53792) member=HaversineSatelliteLibrary.HaversineSatelliteManager.stopScanning debug='objc:stopScanning'
+- signature file_index=23 id=105 signatures.knt=[45161,45184) member=HaversineSatelliteLibrary.HaversineSatelliteManager.discoveredSatellites debug='objc:discoveredSatellites'
+- signature file_index=17 id=34 signatures.knt=[24717,24741) member=HaversineSatelliteLibrary.HaversineSatellite.id debug='objc:id'
+- signature file_index=22 id=30 signatures.knt=[37665,37689) member=HaversineSatelliteLibrary.HaversineSatellite.id debug='objc:id'
+- signature file_index=23 id=117 signatures.knt=[45323,45347) member=HaversineSatelliteLibrary.HaversineSatellite.id debug='objc:id'
+- signature file_index=22 id=67 signatures.knt=[38088,38112) member=HaversineSatelliteLibrary.HaversineSatellite.lastAdvertisement debug='objc:lastAdvertisement'
+- signature file_index=22 id=223 signatures.knt=[40140,40164) member=HaversineSatelliteLibrary.HaversineSatellite.addListener debug='objc:addListener:'
+- signature file_index=22 id=227 signatures.knt=[40196,40220) member=HaversineSatelliteLibrary.HaversineSatellite.removeListener debug='objc:removeListener:'
+- signature file_index=17 id=39 signatures.knt=[24808,24832) member=HaversineSatelliteLibrary.HaversineSatellite.state debug='objc:state'
+- signature file_index=22 id=232 signatures.knt=[40291,40315) member=HaversineSatelliteLibrary.HaversineSatellite.state debug='objc:state'
+- signature file_index=23 id=654 signatures.knt=[51883,51908) member=HaversineSatelliteLibrary.HaversineSatellite.programWithApplicationData debug='objc:programWithApplicationData:completionHandler:'
+- signature file_index=22 id=82 signatures.knt=[38329,38352) member=HaversineSatelliteLibrary.HaversineSatelliteStateListenerProtocol.satelliteDidUpdateState debug='objc:satelliteDidUpdateState:newState:oldState:'
+- signature file_index=24 id=68 signatures.knt=[55845,55869) member=HaversineSatelliteLibrary.HaversineSatelliteState.applicationData debug='objc:applicationData'
+- signature file_index=24 id=21 signatures.knt=[55178,55202) member=HaversineSatelliteLibrary.HaversineSatelliteState.inCollectionState debug='objc:inCollectionState'
+- signature file_index=24 id=28 signatures.knt=[55288,55312) member=HaversineSatelliteLibrary.HaversineSatelliteState.inFailSafeMode debug='objc:inFailSafeMode'
+- signature file_index=17 id=37 signatures.knt=[24775,24798) member=HaversineSatelliteLibrary.HaversineSatelliteState.platformVersions debug='objc:platformVersions'
+- signature file_index=24 id=36 signatures.knt=[55403,55426) member=HaversineSatelliteLibrary.HaversineSatelliteState.platformVersions debug='objc:platformVersions'
+- signature file_index=24 id=51 signatures.knt=[55634,55657) member=HaversineSatelliteLibrary.HaversineSatelliteState.truncatedCollectionCount debug='objc:truncatedCollectionCount'
+- signature file_index=17 id=47 signatures.knt=[24936,24959) member=HaversineSatelliteLibrary.HaversineSatelliteState.serialNumber debug='objc:serialNumber'
+- signature file_index=24 id=55 signatures.knt=[55699,55722) member=HaversineSatelliteLibrary.HaversineSatelliteState.serialNumber debug='objc:serialNumber'
+- signature file_index=17 id=44 signatures.knt=[24871,24892) member=HaversineSatelliteLibrary.TelestoPlatformVersions.firmwareVersionMajor::<get-firmwareVersionMajor> debug='<get-firmwareVersionMajor>(){}'
+- signature file_index=24 id=43 signatures.knt=[55495,55516) member=HaversineSatelliteLibrary.TelestoPlatformVersions.firmwareVersionMajor::<get-firmwareVersionMajor> debug='<get-firmwareVersionMajor>(){}'
+- signature file_index=17 id=46 signatures.knt=[24915,24936) member=HaversineSatelliteLibrary.TelestoPlatformVersions.firmwareVersionMinor::<get-firmwareVersionMinor> debug='<get-firmwareVersionMinor>(){}'
+- signature file_index=24 id=45 signatures.knt=[55539,55560) member=HaversineSatelliteLibrary.TelestoPlatformVersions.firmwareVersionMinor::<get-firmwareVersionMinor> debug='<get-firmwareVersionMinor>(){}'
+- call file_index=20 body_id=1 bodies.knb=[82361,82394) member=HaversineSatelliteLibrary.HaversineAdvertisement.id
+- call file_index=20 body_id=3 bodies.knb=[82463,82496) member=HaversineSatelliteLibrary.HaversineAdvertisement.name
+- call file_index=20 body_id=5 bodies.knb=[82570,82603) member=HaversineSatelliteLibrary.HaversineAdvertisement.date
+- call file_index=22 body_id=9 bodies.knb=[84209,84263) member=HaversineSatelliteLibrary.HaversineAdvertisement.date
+- call file_index=20 body_id=7 bodies.knb=[82704,82737) member=HaversineSatelliteLibrary.HaversineAdvertisement.rssiObjc
+- call file_index=20 body_id=9 bodies.knb=[82993,83026) member=HaversineSatelliteLibrary.HaversineAdvertisement.cacheableStateFingerprint
+- call file_index=23 body_id=98 bodies.knb=[123155,123238) member=HaversineSatelliteLibrary.HaversineSatelliteManager.addListener
+- call file_index=23 body_id=98 bodies.knb=[123248,123373) member=HaversineSatelliteLibrary.HaversineSatelliteManager.scanForSatellitesWithCompletionHandler
+- call file_index=23 body_id=103 bodies.knb=[123707,123790) member=HaversineSatelliteLibrary.HaversineSatelliteManager.removeListener
+- call file_index=23 body_id=103 bodies.knb=[123995,124057) member=HaversineSatelliteLibrary.HaversineSatelliteManager.stopScanning
+- call file_index=23 body_id=29 bodies.knb=[94191,94253) member=HaversineSatelliteLibrary.HaversineSatelliteManager.discoveredSatellites
+- call file_index=23 body_id=112 bodies.knb=[132232,132294) member=HaversineSatelliteLibrary.HaversineSatelliteManager.discoveredSatellites
+- call file_index=17 body_id=7 bodies.knb=[78888,78921) member=HaversineSatelliteLibrary.HaversineSatellite.id
+- call file_index=22 body_id=6 bodies.knb=[83954,84010) member=HaversineSatelliteLibrary.HaversineSatellite.id
+- call file_index=23 body_id=28 bodies.knb=[94040,94077) member=HaversineSatelliteLibrary.HaversineSatellite.id
+- call file_index=23 body_id=56 bodies.knb=[103286,103341) member=HaversineSatelliteLibrary.HaversineSatellite.id
+- call file_index=23 body_id=84 bodies.knb=[119728,119765) member=HaversineSatelliteLibrary.HaversineSatellite.id
+- call file_index=23 body_id=94 bodies.knb=[121843,121880) member=HaversineSatelliteLibrary.HaversineSatellite.id
+- call file_index=22 body_id=9 bodies.knb=[84223,84257) member=HaversineSatelliteLibrary.HaversineSatellite.lastAdvertisement
+- call file_index=22 body_id=15 bodies.knb=[89871,89929) member=HaversineSatelliteLibrary.HaversineSatellite.lastAdvertisement
+- call file_index=22 body_id=11 bodies.knb=[89151,89227) member=HaversineSatelliteLibrary.HaversineSatellite.addListener
+- call file_index=22 body_id=10 bodies.knb=[84641,84717) member=HaversineSatelliteLibrary.HaversineSatellite.removeListener
+- call file_index=17 body_id=7 bodies.knb=[79002,79035) member=HaversineSatelliteLibrary.HaversineSatellite.state
+- call file_index=17 body_id=7 bodies.knb=[79121,79154) member=HaversineSatelliteLibrary.HaversineSatellite.state
+- call file_index=22 body_id=12 bodies.knb=[89541,89599) member=HaversineSatelliteLibrary.HaversineSatellite.state
+- call file_index=23 body_id=88 bodies.knb=[121374,121494) member=HaversineSatelliteLibrary.HaversineSatellite.programWithApplicationData
+- call file_index=24 body_id=12 bodies.knb=[134514,134572) member=HaversineSatelliteLibrary.HaversineSatelliteState.applicationData
+- call file_index=24 body_id=5 bodies.knb=[133749,133805) member=HaversineSatelliteLibrary.HaversineSatelliteState.inCollectionState
+- call file_index=24 body_id=7 bodies.knb=[133902,133958) member=HaversineSatelliteLibrary.HaversineSatelliteState.inFailSafeMode
+- call file_index=17 body_id=7 bodies.knb=[78989,79041) member=HaversineSatelliteLibrary.HaversineSatelliteState.platformVersions
+- call file_index=24 body_id=9 bodies.knb=[134162,134218) member=HaversineSatelliteLibrary.HaversineSatelliteState.platformVersions
+- call file_index=24 body_id=10 bodies.knb=[134324,134380) member=HaversineSatelliteLibrary.HaversineSatelliteState.truncatedCollectionCount
+- call file_index=17 body_id=7 bodies.knb=[79108,79160) member=HaversineSatelliteLibrary.HaversineSatelliteState.serialNumber
+- call file_index=24 body_id=11 bodies.knb=[134416,134472) member=HaversineSatelliteLibrary.HaversineSatelliteState.serialNumber
+- call file_index=17 body_id=3 bodies.knb=[77888,77925) member=HaversineSatelliteLibrary.TelestoPlatformVersions.firmwareVersionMajor::<get-firmwareVersionMajor>
+- call file_index=24 body_id=8 bodies.knb=[133998,134035) member=HaversineSatelliteLibrary.TelestoPlatformVersions.firmwareVersionMajor::<get-firmwareVersionMajor>
+- call file_index=17 body_id=3 bodies.knb=[77941,77978) member=HaversineSatelliteLibrary.TelestoPlatformVersions.firmwareVersionMinor::<get-firmwareVersionMinor>
+- call file_index=24 body_id=8 bodies.knb=[134051,134088) member=HaversineSatelliteLibrary.TelestoPlatformVersions.firmwareVersionMinor::<get-firmwareVersionMinor>
+- embedded listener class signature=<private container=683 local=54> IrClass=[124247,128728)
+- embedded listener method name=satelliteManagerDidDiscoverSatellite signature_id=688 IrFunction=124318 body_id=95 bodies.knb=[122179,122567) params=(('dispatch', '<this>', 176395, 137), ('regular', 'manager', 176644, 27), ('regular', 'satellite', 176900, 23))
+  override_field=[124406,124409) -> HaversineSatelliteLibrary.HaversineSatelliteManagerListenerProtocol.satelliteManagerDidDiscoverSatellite [sig=696,kind=FUNCTION_SYMBOL]
+- advertisement adapter=id file_index=20 body_id=1 body=[82348,82402) call=[82361,82394) member=HaversineSatelliteLibrary.HaversineAdvertisement.id
+- advertisement adapter=name file_index=20 body_id=3 body=[82463,82496) call=[82463,82496) member=HaversineSatelliteLibrary.HaversineAdvertisement.name
+- advertisement adapter=timestamp/date file_index=20 body_id=5 body=[82557,82609) call=[82570,82603) member=HaversineSatelliteLibrary.HaversineAdvertisement.date
+- advertisement adapter=rssi file_index=20 body_id=7 body=[82670,82919) call=[82704,82737) member=HaversineSatelliteLibrary.HaversineAdvertisement.rssiObjc
+- advertisement adapter=cacheableStateFingerprint file_index=20 body_id=9 body=[82980,83032) call=[82993,83026) member=HaversineSatelliteLibrary.HaversineAdvertisement.cacheableStateFingerprint
+- local failsafe-fingerprint wrapper file_index=25 signature_id=0 signatures.knt=[56471,56493) signature=coredevices.haversine.fingerprintMatchesFailsafe IrFunction=39408 body_id=0 body=[135665,135746) external_call=[135688,135740) PPCommon.PPRingApplicationData_fingerprintMatchesFailsafe
+- local user-fingerprint wrapper file_index=25 signature_id=8 signatures.knt=[56569,56590) signature=coredevices.haversine.fingerprintMatchesUserId IrFunction=39445 body_id=1 body=[135746,135846) external_call=[135770,135840) PPCommon.PPRingApplicationData_fingerprintMatchesUserId local_callers=()
+
+SATELLITE STATE DELIVERY AND WRAPPER CONSTRUCTION
+- metadata_file=linkdata/package_coredevices.haversine/20_haversine.knm state_property_bytes=[480,493) type=kotlinx.coroutines.flow.StateFlow<coredevices.haversine.KMPHaversineSatelliteState?> type_bytes=[537,543)
+- IR state property signature_id=35 signatures.knt=[37755,37777) IrProperty=35775 backing_field=35794 initializer_body_id=13
+- IR state getter signature_id=233 signatures.knt=[40315,40334) IrFunction=35814 body_id=14
+- state-flow function-expression links file_index=22 parent_body_id=13: ((89656, 42, 12),)
+- state-flow function-expression links file_index=22 parent_body_id=12: ((89384, 49, 11),)
+- state-flow function-expression links file_index=22 parent_body_id=11: ((89276, 226, 10),)
+- embedded state-listener class signature=<private container=49 local=3> IrClass=[84775,89107)
+- embedded state-listener method name=satelliteDidUpdateState signature_id=55 IrFunction=84840 body_id=9 bodies.knb=[84161,84627) params=(('dispatch', '<this>', 14347, 17), ('regular', 'satellite', 14596, 1), ('regular', 'newState', 14852, 18), ('regular', 'oldState', 15364, 19))
+  override_field=[84934,84937) -> HaversineSatelliteLibrary.HaversineSatelliteStateListenerProtocol.satelliteDidUpdateState [sig=82,kind=FUNCTION_SYMBOL]
+- wrapper constructor signature_id=1 signatures.knt=[54950,54972) IrFunction=38719 body_id=0 params=(('regular', 'wrap', 516, 1), ('regular', '_nearby', 1028, 2)) bodies.knb=[133517,133571)
+  wrap field IrProperty=38778 backing_field=38796 initializer_body_id=1 body=[133571,133587)
+  nearby field IrProperty=38857 backing_field=38875 initializer_body_id=3 body=[133648,133664)
+- nearby threshold file_index=22 string_id=93 strings.knt=[28353,28356) value='30s'
+- stateIn: file_index=22 body_id=12 bodies.knb=[89342,89627) call=kotlinx.coroutines.flow.stateIn
+- callbackFlow: file_index=22 body_id=12 bodies.knb=[89361,89438) call=kotlinx.coroutines.flow.callbackFlow
+- initial HSL state: file_index=22 body_id=12 bodies.knb=[89541,89599) call=HaversineSatelliteLibrary.HaversineSatellite.state
+- initial wrapper: file_index=22 body_id=12 bodies.knb=[89524,89621) call=coredevices.haversine.KMPHaversineSatelliteState.<init>
+- listener constructor: file_index=22 body_id=11 bodies.knb=[89115,89135) call=<private container=52 local=4>
+- add state listener: file_index=22 body_id=11 bodies.knb=[89151,89227) call=HaversineSatelliteLibrary.HaversineSatellite.addListener
+- await close: file_index=22 body_id=11 bodies.knb=[89235,89312) call=kotlinx.coroutines.channels.awaitClose
+- remove state listener: file_index=22 body_id=10 bodies.knb=[84641,84717) call=HaversineSatelliteLibrary.HaversineSatellite.removeListener
+- latest advertisement: file_index=22 body_id=9 bodies.knb=[84223,84257) call=HaversineSatelliteLibrary.HaversineSatellite.lastAdvertisement
+- advertisement date: file_index=22 body_id=9 bodies.knb=[84209,84263) call=HaversineSatelliteLibrary.HaversineAdvertisement.date
+- current time: file_index=22 body_id=9 bodies.knb=[84298,84332) call=kotlin.time.Clock.System.now
+- nearby duration: file_index=22 body_id=9 bodies.knb=[84527,84577) call=kotlin.time.Duration.Companion.parse
+- updated wrapper: file_index=22 body_id=9 bodies.knb=[84395,84615) call=coredevices.haversine.KMPHaversineSatelliteState.<init>
+- emit updated wrapper: file_index=22 body_id=9 bodies.knb=[84356,84621) call=kotlinx.coroutines.channels.ProducerScope.trySend
+- collection state: file_index=24 body_id=5 bodies.knb=[133749,133805) call=HaversineSatelliteLibrary.HaversineSatelliteState.inCollectionState
+- local nearby flag: file_index=24 body_id=6 bodies.knb=[133835,133872) call=coredevices.haversine.KMPHaversineSatelliteState._nearby::<get-_nearby>
+- failsafe state: file_index=24 body_id=7 bodies.knb=[133902,133958) call=HaversineSatelliteLibrary.HaversineSatelliteState.inFailSafeMode
+- platform versions: file_index=24 body_id=9 bodies.knb=[134162,134218) call=HaversineSatelliteLibrary.HaversineSatelliteState.platformVersions
+- firmware major: file_index=24 body_id=8 bodies.knb=[133998,134035) call=HaversineSatelliteLibrary.TelestoPlatformVersions.firmwareVersionMajor::<get-firmwareVersionMajor>
+- firmware minor: file_index=24 body_id=8 bodies.knb=[134051,134088) call=HaversineSatelliteLibrary.TelestoPlatformVersions.firmwareVersionMinor::<get-firmwareVersionMinor>
+- truncated count: file_index=24 body_id=10 bodies.knb=[134324,134380) call=HaversineSatelliteLibrary.HaversineSatelliteState.truncatedCollectionCount
+- truncated count to Int: file_index=24 body_id=10 bodies.knb=[134311,134386) call=kotlin.UByte.toInt
+- serial number: file_index=24 body_id=11 bodies.knb=[134416,134472) call=HaversineSatelliteLibrary.HaversineSatelliteState.serialNumber
+- application data: file_index=24 body_id=12 bodies.knb=[134514,134572) call=HaversineSatelliteLibrary.HaversineSatelliteState.applicationData
+- decoded state-construction expressions:
+  - new coredevices.haversine.KMPHaversineSatelliteState.<init>[sig=73,kind=CONSTRUCTOR_SYMBOL](HaversineSatelliteLibrary.HaversineSatellite.state[sig=232,kind=FUNCTION_SYMBOL](coredevices.haversine.KMPHaversineSatellite.wrap::<get-wrap>[sig=16,kind=FUNCTION_SYMBOL](satelliteThis[symbol=57355])), true)
+  - new coredevices.haversine.KMPHaversineSatelliteState.<init>[sig=73,kind=CONSTRUCTOR_SYMBOL](newState[symbol=14852], kotlin.internal.ir.lessOrEqual[sig=75,kind=FUNCTION_SYMBOL](kotlin.time.Duration.compareTo[sig=77,kind=FUNCTION_SYMBOL](kotlin.time.Instant.minus[sig=79,kind=FUNCTION_SYMBOL](now[symbol=17416], last[symbol=15624]), kotlin.time.Duration.Companion.parse[sig=80,kind=FUNCTION_SYMBOL](object kotlin.time.Duration.Companion[symbol=20742], string(93))), int(0)))
+
+LOCAL APPLICATION/STATE CALLER CENSUS AND NAMING
+- scope: all decodable calls in all 622 body records across all 29 source chunks; empty tuples are explicit bounded zero-local-caller results
+- local_symbol=coredevices.haversine.KMPHaversineSatelliteManager.programSatelliteWithApplicationData local_call_expressions=2 sites=((23, 94, 121951, 122096), (23, 108, 130260, 130378))
+- local_symbol=coredevices.haversine.KMPHaversineSatelliteManager.programSatelliteWithUserID local_call_expressions=0 sites=()
+- local_symbol=coredevices.haversine.KMPHaversineSatelliteState.<init> local_call_expressions=2 sites=((22, 9, 84395, 84615), (22, 12, 89524, 89621))
+- local_symbol=coredevices.haversine.KMPHaversineSatellite.state::<get-state> local_call_expressions=0 sites=()
+- local_symbol=coredevices.haversine.KMPHaversineSatelliteState.applicationDataUserId::<get-applicationDataUserId> local_call_expressions=0 sites=()
+- local_symbol=coredevices.haversine.fingerprintMatchesUserId local_call_expressions=0 sites=()
+- naming role='local helper' exact_name=coredevices.haversine.KMPHaversineSatelliteManager.programSatelliteWithApplicationData local_or_external_call_count=2
+- naming role='external HSL member' exact_name=HaversineSatelliteLibrary.HaversineSatellite.programWithApplicationData local_or_external_call_count=1
+- naming role='local exact-name declaration search' exact_name=programWithApplicationData local_or_external_call_count=0
+- exact reconciliation: programSatelliteWithApplicationData is the local KMP helper; programWithApplicationData is the distinct external HaversineSatellite member invoked by that helper. No local declaration uses the shorter exact name.
+
+IR OVERRIDE, TYPE, BODY, AND CALL ANCHORS
+- override_field=[25494,25496) local=coredevices.haversine.IOSHaversinePermissionsDelegate.shouldHandleAdvertisement -> HaversineSatelliteLibrary.HaversinePermissionsDelegateProtocol.shouldHandleAdvertisement [sig=20,kind=FUNCTION_SYMBOL]
+- override_field=[25558,25560) local=coredevices.haversine.IOSHaversinePermissionsDelegate.shouldHandleSatellite -> HaversineSatelliteLibrary.HaversinePermissionsDelegateProtocol.shouldHandleSatellite [sig=28,kind=FUNCTION_SYMBOL]
+- override_field=[25622,25624) local=coredevices.haversine.IOSHaversinePermissionsDelegate.shouldTransferCollectionsOn -> HaversineSatelliteLibrary.HaversinePermissionsDelegateProtocol.shouldTransferCollectionsOn [sig=33,kind=FUNCTION_SYMBOL]
+- override_field=[30040,30042) local=coredevices.haversine.IOSHaversineTransferDelegate.collectionTransferDidFailWith -> HaversineSatelliteLibrary.HaversineCollectionTransferDelegateProtocol.collectionTransferDidFailWith [sig=35,kind=FUNCTION_SYMBOL]
+- override_field=[30140,30142) local=coredevices.haversine.IOSHaversineTransferDelegate.collectionTransferDidFinishWith -> HaversineSatelliteLibrary.HaversineCollectionTransferDelegateProtocol.collectionTransferDidFinishWith [sig=47,kind=FUNCTION_SYMBOL]
+- override_field=[30222,30225) local=coredevices.haversine.IOSHaversineTransferDelegate.firstCollectionToTransferIn -> HaversineSatelliteLibrary.HaversineCollectionTransferDelegateProtocol.firstCollectionToTransferIn [sig=66,kind=FUNCTION_SYMBOL]
+- override_field=[30309,30312) local=coredevices.haversine.IOSHaversineTransferDelegate.willTransferCollectionsIn -> HaversineSatelliteLibrary.HaversineCollectionTransferDelegateProtocol.willTransferCollectionsIn [sig=74,kind=FUNCTION_SYMBOL]
+- local NSData programming helper: file_index=23 signature_id=643 signatures.knt=[51739,51763) signature=coredevices.haversine.KMPHaversineSatelliteManager.programSatelliteWithApplicationData IrFunction=38140 body_id=88 bodies.knb=[121081,121494)
+- public user-ID programming method: file_index=23 signature_id=822 signatures.knt=[53799,53824) signature=coredevices.haversine.KMPHaversineSatelliteManager.programSatelliteWithUserID IrFunction=38478 body_id=113 bodies.knb=[132852,133301)
+- discovery flow: file_index=23 signature_id=677 signatures.knt=[52242,52267) signature=coredevices.haversine.KMPHaversineSatelliteManager.startScanning IrFunction=38430 body_id=105 bodies.knb=[129635,129756)
+- applicationDataUserId metadata_file=linkdata/package_coredevices.haversine/22_haversine.knm property_bytes=[505,518) type=kotlin.String? type_bytes=[543,547)
+  IR property signature_id=56 signatures.knt=[55722,55745) IrProperty=39296 backing_field=39315 initializer_body_id=15
+  getter signature_id=102 signatures.knt=[56357,56376) IrFunction=39335 body_id=16 bodies.knb=[135517,135653)
+- file_index=19 parameter=data type_id=12 types.knt=[4462,4469) type=platform.Foundation.NSData
+- file_index=19 parameter=collectionIndex type_id=8 types.knt=[4434,4441) type=kotlin.UShort
+- file_index=19 parameter=satelliteId type_id=1 types.knt=[4381,4388) type=platform.Foundation.NSUUID
+- file_index=19 parameter=range type_id=16 types.knt=[4490,4500) type=kotlinx.cinterop.CValue<HaversineSatelliteLibrary.TelestoStoredCollectionIndexes>
+- file_index=23 parameter=program satellite type_id=23 types.knt=[6592,6600) type=HaversineSatelliteLibrary.HaversineSatellite
+- file_index=23 parameter=program applicationData type_id=19 types.knt=[6560,6567) type=platform.Foundation.NSData
+- file_index=23 parameter=program continuation type_id=20 types.knt=[6567,6577) type=kotlin.coroutines.Continuation<kotlin.Unit>
+- file_index=23 parameter=program satelliteId/userId type_id=13 types.knt=[6518,6525) type=kotlin.String
+- file_index=24 parameter=state wrapper type_id=1 types.knt=[8171,8178) type=HaversineSatelliteLibrary.HaversineSatelliteState
+- file_index=24 parameter=state nearby flag type_id=2 types.knt=[8178,8185) type=kotlin.Boolean
+- file_index=24 parameter=state applicationData result type_id=16 types.knt=[8311,8319) type=platform.Foundation.NSData
+- shouldTransferCollectionsOn: file_index=18 body_id=5 bodies.knb=[80381,80509)
+- collectionTransferDidFinishWith: file_index=19 body_id=6 bodies.knb=[81022,81299)
+- firstCollectionToTransferIn lambda: file_index=19 body_id=7 bodies.knb=[81299,81665)
+- firstCollectionToTransferIn: file_index=19 body_id=8 bodies.knb=[81665,81789)
+- willTransferCollectionsIn lambda: file_index=19 body_id=9 bodies.knb=[81789,82137)
+- willTransferCollectionsIn: file_index=19 body_id=10 bodies.knb=[82137,82251)
+- HaversineEnvironment field initializer: file_index=23 body_id=66 bodies.knb=[112503,112952)
+- HaversineSatelliteManager field initializer: file_index=23 body_id=82 bodies.knb=[119528,119593)
+- shouldHandleAdvertisement adapter: file_index=18 body_id=3 bodies.knb=[80127,80253)
+- shouldHandleSatellite adapter: file_index=18 body_id=4 bodies.knb=[80253,80381)
+- common advertisement permission policy: file_index=6 body_id=24 bodies.knb=[37396,40300)
+- common satellite permission policy: file_index=6 body_id=25 bodies.knb=[40300,40440)
+- pending-ID permission provider: file_index=23 body_id=63 bodies.knb=[111721,112280)
+- permissionsDelegate initializer: file_index=23 body_id=64 bodies.knb=[112280,112434)
+- programSatelliteWithApplicationData: file_index=23 body_id=88 bodies.knb=[121081,121494)
+- programWithApplicationData callback: file_index=23 body_id=87 bodies.knb=[119975,121081)
+- pending discovery listener: file_index=23 body_id=95 bodies.knb=[122179,122567)
+- pending discovery program lambda: file_index=23 body_id=94 bodies.knb=[121790,122179)
+- startScanning: file_index=23 body_id=105 bodies.knb=[129635,129756)
+- startScanning callbackFlow: file_index=23 body_id=104 bodies.knb=[124183,129635)
+- scan listener setup: file_index=23 body_id=98 bodies.knb=[123138,123373)
+- scan listener cleanup: file_index=23 body_id=103 bodies.knb=[123666,124183)
+- programSatelliteWithUserID: file_index=23 body_id=113 bodies.knb=[132852,133301)
+- programSatelliteWithUserID worker: file_index=23 body_id=112 bodies.knb=[130830,132852)
+- application-data serialize lambda: file_index=23 body_id=107 bodies.knb=[129870,130244)
+- direct satellite program lambda: file_index=23 body_id=108 bodies.knb=[130244,130378)
+- pending-program timeout lambda: file_index=23 body_id=111 bodies.knb=[130724,130830)
+- pending-program continuation lambda: file_index=23 body_id=110 bodies.knb=[130456,130724)
+- KMP satellite state lazy initializer: file_index=22 body_id=13 bodies.knb=[89633,89691)
+- KMP satellite state StateFlow builder: file_index=22 body_id=12 bodies.knb=[89312,89633)
+- KMP satellite state listener flow: file_index=22 body_id=11 bodies.knb=[84717,89312)
+- KMP satellite state listener constructor: file_index=22 body_id=8 bodies.knb=[84110,84161)
+- satelliteDidUpdateState: file_index=22 body_id=9 bodies.knb=[84161,84627)
+- KMP satellite state listener cleanup: file_index=22 body_id=10 bodies.knb=[84627,84717)
+- KMP satellite state getter: file_index=22 body_id=14 bodies.knb=[89691,89829)
+- KMPHaversineSatelliteState constructor: file_index=24 body_id=0 bodies.knb=[133517,133571)
+- KMPHaversineSatelliteState.wrap initializer: file_index=24 body_id=1 bodies.knb=[133571,133587)
+- KMPHaversineSatelliteState._nearby initializer: file_index=24 body_id=3 bodies.knb=[133648,133664)
+- applicationDataUserId lazy initializer: file_index=24 body_id=15 bodies.knb=[135460,135517)
+- applicationDataUserId decode wrapper: file_index=24 body_id=14 bodies.knb=[135109,135460)
+- applicationDataUserId decode: file_index=24 body_id=12 bodies.knb=[134478,135066)
+- applicationDataUserId getter: file_index=24 body_id=16 bodies.knb=[135517,135653)
+- isInCollectionState getter: file_index=24 body_id=5 bodies.knb=[133725,133811)
+- isNearby getter: file_index=24 body_id=6 bodies.knb=[133811,133878)
+- isInFailsafeMode getter: file_index=24 body_id=7 bodies.knb=[133878,133964)
+- firmwareVersion getter: file_index=24 body_id=9 bodies.knb=[134114,134287)
+- firmwareVersion format lambda: file_index=24 body_id=8 bodies.knb=[133964,134114)
+- truncatedCollectionCount getter: file_index=24 body_id=10 bodies.knb=[134287,134392)
+- serialNumber getter: file_index=24 body_id=11 bodies.knb=[134392,134478)
+- common transfer-permission policy: file_index=6 body_id=27 bodies.knb=[40593,41465)
+- call byte=112503: HSL environment constructor
+- call byte=112540: manager getSatellite function reference
+- call byte=119528: HSL satellite-manager constructor
+- call byte=80405: HSL permission -> common permission
+- call byte=80151: HSL shouldHandleAdvertisement -> common
+- call byte=80277: HSL shouldHandleSatellite -> common
+- call byte=81039: HSL finish callback -> common finish
+- call byte=81109: NSData -> ByteString
+- call byte=81096: ByteString -> ByteArray
+- call byte=81156: UShort collection index -> Int
+- call byte=81347: first-range -> common
+- call byte=81329: first result -> UShort
+- call byte=81808: will-range -> common
+- call byte=40673: paired ID provider invoke
+- call byte=40862: paired ID lowercase
+- call byte=41069: satellite ID lowercase equality
+
+APPLICATION-DATA LOCAL CROSS-REFERENCES
+- function-expression links file_index=23 parent_body_id=88: ((121163, 648, 84), (121435, 656, 87))
+- function-expression links file_index=23 parent_body_id=87: ((120153, 658, 85), (120581, 665, 86))
+- function-expression links file_index=23 parent_body_id=113: ((132934, 827, 106), (133093, 828, 112))
+- function-expression links file_index=23 parent_body_id=112: ((132041, 851, 107), (132477, 862, 108), (132680, 865, 111))
+- function-expression links file_index=23 parent_body_id=111: ((130766, 867, 110),)
+- function-expression links file_index=23 parent_body_id=110: ((130660, 870, 109),)
+- function-expression links file_index=23 parent_body_id=105: ((129687, 683, 104),)
+- function-expression links file_index=23 parent_body_id=95: ((122481, 694, 94),)
+- function-expression links file_index=23 parent_body_id=64: ((112351, 480, 63),)
+- function-expression links file_index=22 parent_body_id=13: ((89656, 42, 12),)
+- function-expression links file_index=22 parent_body_id=12: ((89384, 49, 11),)
+- function-expression links file_index=22 parent_body_id=11: ((89276, 226, 10),)
+- function-expression links file_index=24 parent_body_id=9: ((134229, 39, 8),)
+- function-expression links file_index=24 parent_body_id=15: ((135483, 61, 14),)
+- function-expression links file_index=24 parent_body_id=14: ((135183, 64, 12), (135387, 101, 13))
+- pending provider reads operation: file_index=23 body_id=63 bodies.knb=[111834,111874) call=coredevices.haversine.KMPHaversineSatelliteManager.pendingProgramming::<get-pendingProgramming>
+- advertisement policy fingerprint: file_index=6 body_id=24 bodies.knb=[37769,37803) call=coredevices.haversine.fingerprintMatchesFailsafe
+- advertisement policy pending ID: file_index=6 body_id=24 bodies.knb=[38265,38302) call=coredevices.haversine.KMPHaversinePermissionsDelegate.pendingProgrammingSatelliteId::<get-pendingProgrammingSatelliteId>
+- advertisement policy ID equality: file_index=6 body_id=24 bodies.knb=[38197,38318) call=kotlin.internal.ir.EQEQ
+- program opaque NSData: file_index=23 body_id=88 bodies.knb=[121374,121494) call=HaversineSatelliteLibrary.HaversineSatellite.programWithApplicationData
+- initialize ring user: file_index=23 body_id=112 bodies.knb=[131583,131621) call=PPCommon.PPRingUser_init
+- read current epoch time: file_index=23 body_id=112 bodies.knb=[131667,131701) call=platform.posix.time
+- initialize ring application data: file_index=23 body_id=112 bodies.knb=[131741,131801) call=PPCommon.PPRingApplicationData_init
+- measure serialized application data: file_index=23 body_id=112 bodies.knb=[131847,131885) call=PPCommon.PPRingApplicationData_serializedSize
+- serialize application data: file_index=23 body_id=107 bodies.knb=[129903,130043) call=PPCommon.PPRingApplicationData_serialize
+- lookup discovered satellite: file_index=23 body_id=112 bodies.knb=[132232,132294) call=HaversineSatelliteLibrary.HaversineSatelliteManager.discoveredSatellites
+- invoke local NSData helper: file_index=23 body_id=108 bodies.knb=[130260,130378) call=coredevices.haversine.KMPHaversineSatelliteManager.programSatelliteWithApplicationData
+- save pending operation: file_index=23 body_id=110 bodies.knb=[130513,130597) call=coredevices.haversine.KMPHaversineSatelliteManager.PendingProgrammingOperation.<init>
+- listener reads satellite ID: file_index=23 body_id=94 bodies.knb=[121843,121880) call=HaversineSatelliteLibrary.HaversineSatellite.id
+- listener invokes NSData helper: file_index=23 body_id=94 bodies.knb=[121951,122096) call=coredevices.haversine.KMPHaversineSatelliteManager.programSatelliteWithApplicationData
+- install discovery listener: file_index=23 body_id=98 bodies.knb=[123155,123238) call=HaversineSatelliteLibrary.HaversineSatelliteManager.addListener
+- start HSL scan: file_index=23 body_id=98 bodies.knb=[123248,123373) call=HaversineSatelliteLibrary.HaversineSatelliteManager.scanForSatellitesWithCompletionHandler
+- remove discovery listener: file_index=23 body_id=103 bodies.knb=[123707,123790) call=HaversineSatelliteLibrary.HaversineSatelliteManager.removeListener
+- stop HSL scan: file_index=23 body_id=103 bodies.knb=[123995,124057) call=HaversineSatelliteLibrary.HaversineSatelliteManager.stopScanning
+- read HSL applicationData: file_index=24 body_id=12 bodies.knb=[134514,134572) call=HaversineSatelliteLibrary.HaversineSatelliteState.applicationData
+- deserialize application data: file_index=24 body_id=12 bodies.knb=[134674,134839) call=PPCommon.PPRingApplicationData_deserialize
+- read application user: file_index=24 body_id=12 bodies.knb=[134965,135002) call=PPCommon.PPRingApplicationData_t.user::<get-user>
+- read application user uid: file_index=24 body_id=12 bodies.knb=[134951,135010) call=PPCommon.PPRingUser_t.uid::<get-uid>
+- convert uid to String: file_index=24 body_id=12 bodies.knb=[134937,135016) call=kotlinx.cinterop.toKString
+
+SELECTED DECODED EXPRESSIONS
+- new HaversineSatelliteLibrary.HaversineEnvironment.<init>[sig=492,kind=CONSTRUCTOR_SYMBOL](new coredevices.haversine.IOSHaversineTransferDelegate.<init>[sig=494,kind=CONSTRUCTOR_SYMBOL](<op#11@112540>, coredevices.haversine.KMPHaversineSatelliteManager.transferDelegate::<get-transferDelegate>[sig=131,kind=FUNCTION_SYMBOL](this[symbol=80395])), new coredevices.haversine.IOSHaversinePermissionsDelegate.<init>[sig=498,kind=CONSTRUCTOR_SYMBOL](coredevices.haversine.KMPHaversineSatelliteManager.permissionsDelegate::<get-permissionsDelegate>[sig=483,kind=FUNCTION_SYMBOL](this[symbol=80395])), new coredevices.haversine.IOSHaversineDebugDelegate.<init>[sig=500,kind=CONSTRUCTOR_SYMBOL](coredevices.haversine.KMPHaversineSatelliteManager.debugDelegate::<get-debugDelegate>[sig=24,kind=FUNCTION_SYMBOL](this[symbol=80395])), coredevices.haversine.KMPHaversineSatelliteManager.updateDelegate::<get-updateDelegate>[sig=474,kind=FUNCTION_SYMBOL](this[symbol=80395]), kotlin.toUByte[sig=502,kind=FUNCTION_SYMBOL](kotlin.Pair.first::<get-first>[sig=504,kind=FUNCTION_SYMBOL](hwVersion[symbol=2308])), kotlin.toUByte[sig=502,kind=FUNCTION_SYMBOL](kotlin.Pair.second::<get-second>[sig=506,kind=FUNCTION_SYMBOL](hwVersion[symbol=2308])))
+- ref coredevices.haversine.KMPHaversineSatelliteManager.getSatellite[sig=97,kind=FUNCTION_SYMBOL](this[symbol=80395], <omitted>)
+- new HaversineSatelliteLibrary.HaversineSatelliteManager.<init>[sig=641,kind=CONSTRUCTOR_SYMBOL](coredevices.haversine.KMPHaversineSatelliteManager.environment::<get-environment>[sig=507,kind=FUNCTION_SYMBOL](this[symbol=80395]))
+- coredevices.haversine.KMPHaversinePermissionsDelegate.shouldTransferCollections[sig=32,kind=FUNCTION_SYMBOL](coredevices.haversine.IOSHaversinePermissionsDelegate.common::<get-common>[sig=9,kind=FUNCTION_SYMBOL](<this>[symbol=7691]), new coredevices.haversine.KMPHaversineSatellite.<init>[sig=27,kind=CONSTRUCTOR_SYMBOL](satellite[symbol=7940], <omitted>))
+- coredevices.haversine.HaversineTransferDelegate.collectionTransferDidFinish[sig=42,kind=FUNCTION_SYMBOL](coredevices.haversine.IOSHaversineTransferDelegate.commonTransferDelegate::<get-commonTransferDelegate>[sig=18,kind=FUNCTION_SYMBOL](<this>[symbol=9483]), kotlinx.io.bytestring.ByteString.toByteArray[sig=44,kind=FUNCTION_SYMBOL](kotlinx.io.bytestring.toByteString[sig=46,kind=FUNCTION_SYMBOL](data[symbol=9732]), <omitted>, <omitted>), kotlin.UShort.toInt[sig=31,kind=FUNCTION_SYMBOL](collectionIndex[symbol=10244]), new coredevices.haversine.KMPHaversineSatellite.<init>[sig=33,kind=CONSTRUCTOR_SYMBOL](kotlin.Function1.invoke[sig=34,kind=FUNCTION_SYMBOL](coredevices.haversine.IOSHaversineTransferDelegate.getSatellite::<get-getSatellite>[sig=13,kind=FUNCTION_SYMBOL](<this>[symbol=9483]), satelliteId[symbol=10500]), <omitted>))
+- kotlin.toUShort[sig=58,kind=FUNCTION_SYMBOL](coredevices.haversine.HaversineTransferDelegate.firstCollectionToTransferInRange[sig=59,kind=FUNCTION_SYMBOL](coredevices.haversine.IOSHaversineTransferDelegate.commonTransferDelegate::<get-commonTransferDelegate>[sig=18,kind=FUNCTION_SYMBOL](<this>[symbol=12555]), kotlin.ranges.until[sig=61,kind=FUNCTION_SYMBOL](kotlin.UShort.toInt[sig=31,kind=FUNCTION_SYMBOL](HaversineSatelliteLibrary.TelestoStoredCollectionIndexes.rangeStart::<get-rangeStart>[sig=63,kind=FUNCTION_SYMBOL]($this$useContents[symbol=14603])), kotlin.UShort.toInt[sig=31,kind=FUNCTION_SYMBOL](HaversineSatelliteLibrary.TelestoStoredCollectionIndexes.rangeEnd::<get-rangeEnd>[sig=65,kind=FUNCTION_SYMBOL]($this$useContents[symbol=14603]))), new coredevices.haversine.KMPHaversineSatellite.<init>[sig=33,kind=CONSTRUCTOR_SYMBOL](kotlin.Function1.invoke[sig=34,kind=FUNCTION_SYMBOL](coredevices.haversine.IOSHaversineTransferDelegate.getSatellite::<get-getSatellite>[sig=13,kind=FUNCTION_SYMBOL](<this>[symbol=12555]), for[symbol=13572]), <omitted>)))
+- application-data expressions:
+  - HaversineSatelliteLibrary.HaversineSatellite.programWithApplicationData[sig=654,kind=FUNCTION_SYMBOL](satellite[symbol=165124], applicationData[symbol=165380], <function_expression@121428>)
+  - PPCommon.PPRingUser_init[sig=835,kind=FUNCTION_SYMBOL](userId[symbol=211204])
+  - platform.posix.time[sig=839,kind=FUNCTION_SYMBOL](const)
+  - PPCommon.PPRingApplicationData_init[sig=842,kind=FUNCTION_SYMBOL](<local>[symbol=213000], <local>[symbol=214024])
+  - coredevices.haversine.KMPHaversineSatelliteManager.programSatelliteWithApplicationData[sig=643,kind=FUNCTION_SYMBOL](<local>[symbol=174091], satellite[symbol=176900], coredevices.haversine.KMPHaversineSatelliteManager.PendingProgrammingOperation.applicationData::<get-applicationData>[sig=58,kind=FUNCTION_SYMBOL](<local>[symbol=177924]), coredevices.haversine.KMPHaversineSatelliteManager.PendingProgrammingOperation.continuation::<get-continuation>[sig=62,kind=FUNCTION_SYMBOL](<local>[symbol=177924]))
+  - HaversineSatelliteLibrary.HaversineSatelliteState.applicationData[sig=68,kind=FUNCTION_SYMBOL](coredevices.haversine.KMPHaversineSatelliteState.wrap::<get-wrap>[sig=11,kind=FUNCTION_SYMBOL](this[symbol=17675]))
+  - PPCommon.PPRingApplicationData_deserialize[sig=75,kind=FUNCTION_SYMBOL](kotlinx.cinterop.ptr::<get-ptr>[sig=78,kind=FUNCTION_SYMBOL](<local>[symbol=17928]), platform.Foundation.NSData.bytes::<get-bytes>[sig=81,kind=FUNCTION_SYMBOL](<local>[symbol=16904]), kotlin.ULong.toULong[sig=83,kind=FUNCTION_SYMBOL](platform.Foundation.NSData.length::<get-length>[sig=85,kind=FUNCTION_SYMBOL](<local>[symbol=16904])))
+  - kotlinx.cinterop.toKString[sig=87,kind=FUNCTION_SYMBOL](PPCommon.PPRingUser_t.uid::<get-uid>[sig=91,kind=FUNCTION_SYMBOL](PPCommon.PPRingApplicationData_t.user::<get-user>[sig=94,kind=FUNCTION_SYMBOL](<local>[symbol=17928])))
+  - PPCommon.PPRingApplicationData_fingerprintMatchesUserId[sig=12,kind=FUNCTION_SYMBOL](kotlin.toUInt[sig=7,kind=FUNCTION_SYMBOL](fingerprint[symbol=2308]), userId[symbol=2564])
+
+CONSTANTS AND BOUNDED VOCABULARY
+- IrConst count in the original transfer-only subset (18:5, 19:5-10, 23:66/82, 24:5/10): 0
+- common permission body_id=27 IrConst=[40799,40812) value=null
+- common permission body_id=27 IrConst=[40823,40836) value=null
+- common permission body_id=27 IrConst=[40847,40860) value=true
+- common permission body_id=27 IrConst=[41036,41049) value=null
+- common permission body_id=27 IrConst=[41183,41196) value=true
+- common permission body_id=27 IrConst=[41198,41211) value=false
+- boundary vocabulary category='BLE transport/security' hits=0
+- boundary vocabulary category='cryptography/key material' hits=0
+- boundary vocabulary category='framing' hits=0
+- boundary vocabulary category='persistent-secret storage' hits=0
+- boundary vocabulary category='sample/audio/codec' hits=0
+- pairing-adjacent identifier: source=ir-string index=23 id=5 byte=31843 value=pairedSatelliteIdProvider
+- pairing-adjacent identifier: source=ir-string index=23 id=25 byte=32090 value=<get-pairedSatelliteIdProvider>
+- pairing-adjacent identifier: source=knm-string index=21 id=5 byte=72 value=pairedSatelliteIdProvider
+
+VERIFIED TRACE AND EXACT IMPLEMENTATION BOUNDARY
+- HaversineEnvironment is initialized with IOSHaversineTransferDelegate, IOSHaversinePermissionsDelegate, IOSHaversineDebugDelegate, an update delegate, and two hardware-version UBytes; HaversineSatelliteManager is then initialized from that environment.
+- The serialized override edge proves collectionTransferDidFinishWith is the HSL protocol callback. Its opaque NSData is passed through the serialized toByteString().toByteArray() call chain, its UShort index becomes Int, and the values enter the common collectionTransferDidFinish path audited in Phase 2.
+- The HSL range struct exposes only rangeStart/rangeEnd UShort values here. Local code converts them to an IntRange for common first/will-transfer handling and converts the selected first index back to UShort.
+- HSL asks shouldTransferCollectionsOn(satellite). The connected common policy invokes pairedSatelliteIdProvider(): String?, lowercases identifiers, and compares satellite.id to that identifier. This is transfer eligibility by identifier; no cryptographic operation is exposed.
+- programSatelliteWithUserID takes caller-supplied satelliteId/userId strings. Its serialized worker calls PPRingUser_init(userId), time(NULL), PPRingApplicationData_init, serializedSize, and serialize; converts the resulting bytes to NSData; looks up wrap.discoveredSatellites[NSUUID(satelliteId)]; and reaches programSatelliteWithApplicationData either directly or through a pending discovery operation.
+- Naming is exact and role-specific: local KMP helper programSatelliteWithApplicationData sends ProgrammingUserId.InProgress and calls external HSL member HaversineSatellite.programWithApplicationData. There is no local declaration named programWithApplicationData. The callback maps NSError? to Completed/Failed and resumes the continuation; the external HSL method has no in-KLIB declaration/body.
+- A pending operation is an in-memory local tuple of NSUUID, NSData, and Continuation<Unit>. startScanning installs an embedded HSL listener; satelliteManagerDidDiscoverSatellite checks HSL satellite.id against that pending UUID, invokes the same NSData helper, then clears the pending property. The HSL permission adapter separately exposes the pending UUID string to shouldHandleAdvertisement, whose common policy compares it with the wrapped advertisement ID.
+- KMPHaversineSatellite.state is a lazy StateFlow. It seeds from HaversineSatellite.state with KMPHaversineSatelliteState(state,true), installs an embedded HaversineSatelliteStateListenerProtocol with HaversineSatellite.addListener, and removes it through awaitClose/HaversineSatellite.removeListener. satelliteDidUpdateState wraps newState and emits it through ProducerScope.trySend.
+- The update wrapper's nearby Boolean is computed locally from Clock.System.now minus HaversineSatellite.lastAdvertisement.date, compared against the exact serialized duration string '30s'. KMPHaversineSatelliteState stores the delivered HSL state and nearby flag, then exposes nearby locally and reads HSL inCollectionState, inFailSafeMode, platformVersions, truncatedCollectionCount, serialNumber, and applicationData through separate getters.
+- KMPHaversineSatelliteState.applicationDataUserId is a lazy String? property. Its decode body reads HaversineSatelliteState.applicationData:NSData, passes bytes/length to PPRingApplicationData_deserialize, and on a zero result reads applicationData.user.uid and converts it to a Kotlin String.
+- The local fingerprintMatchesUserId(Long,String) wrapper calls only PPCommon.PPRingApplicationData_fingerprintMatchesUserId and has zero local IR call sites. Its algorithm and semantics are not serialized; the advertisement policy calls the distinct fingerprintMatchesFailsafe wrapper.
+- The complete HSL reconciliation enumerates all 115 unique signature members, all 137 signature records, all 67 local call expressions, override-only callbacks, 70 explicit zero-local-caller members, and a justified disposition for every entry. The application-data path exposes user-ID/timestamp initializer inputs but no local samples, sampleRate, audio, framing, key-generation, key-storage, or cryptographic operation.
+- HSL references are signatures/calls only: none of 427 in-KLIB function declarations implements an HSL-prefixed member, and each target native directory is empty. The trace enters unavailable external-library territory at the incoming HSL protocol callback and at HSL constructors/member calls.
+
+CERTAINTY CLASSIFICATION
+- VERIFIED: the satellite-library boundary delivers an opaque NSData per finished collection plus UShort collection index and NSUUID satellite ID. The local callback body contains the toByteString/toByteArray conversion calls and no in-body parser, framing, crypto, codec, or resampling call; implementations of external helpers remain outside this KLIB.
+- VERIFIED NEGATIVE WITH BOUNDED HORIZON: the earlier exact HSL-reference linkdata/IR/signature subset has the recorded zero audio/framing/BLE/crypto terms, and the new whole-corpus byte search reports every positive and zero result for its exact application/registration/secret/persistence terms. Neither bounded result is a whole-library or missing-dependency absence proof.
+- VERIFIED: pairedSatelliteIdProvider is typed Function0<String?> and participates in case-normalized satellite-ID permission matching. An identifier is not evidence of a persistent shared secret.
+- VERIFIED: the KLIB-visible programming path supplies caller userId plus time(NULL)-derived data to PPCommon and opaque NSData to HSL. It exposes no explicit generated/received key, secret parameter, key exchange, persistence API, or recording-decoder reference to this application data.
+- VERIFIED: the KLIB-visible state delivery chain is listener-driven and wraps HSL state both initially and on updates. This establishes how HaversineSatelliteState.applicationData reaches the local lazy user-ID decoder; it does not reveal how HSL constructs or persists its state.
+- NOT ESTABLISHED: applicationData is registration state, but its value/layout beyond the observed PPCommon calls, persistence/lifetime on the ring or host, confidentiality, cryptographic use, and relationship to recording decoding are not serialized here. Names such as fingerprint are not proof of cryptography.
+- UNRESOLVED: device storage audio format, BLE packet aggregation/framing, codec behavior, and whether HSL transforms the opaque NSData before this callback.
+- UNRESOLVED: BLE link encryption, application/storage encryption, and the persistent shared-secret hypothesis. The local path supplies no affirmative secret evidence, but absent HSL/PPCommon implementations prevent a conclusion about hidden generation, storage, lifetime, cryptographic use, or recording dependence.
+- FUTURE AUTHORITATIVE-INPUT LEAD ONLY: io.github.coredevices.haversine:haversine-cinterop-haversineSatelliteLibrary; the KLIB manifest supplies no dependency version or implementation payload, so the coordinate is not implementation evidence.

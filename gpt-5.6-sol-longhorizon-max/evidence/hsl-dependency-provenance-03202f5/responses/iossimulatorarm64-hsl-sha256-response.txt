@@ -1,0 +1,20 @@
+label: iossimulatorarm64-hsl-sha256
+requested-url: https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine-iossimulatorarm64/03202f5/haversine-iossimulatorarm64-03202f5-cinterop-haversineSatelliteLibrary.klib.sha256
+http-status: 200
+effective-url: https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine-iossimulatorarm64/03202f5/haversine-iossimulatorarm64-03202f5-cinterop-haversineSatelliteLibrary.klib.sha256
+payload-bytes: 64
+payload-sha256: b35d9134266aa75e5f27bed81cf51707699f2d1ea50b36c3c82294694ec5ce0e
+response-headers:
+  Date: Thu, 27 Aug 2026 14:29:37 GMT
+  Content-Type: text/plain
+  Content-Length: 64
+  Connection: close
+cf-ray: [redacted edge identifier]
+  CF-Cache-Status: MISS
+  Accept-Ranges: bytes
+  ETag: "35ded322741890b7cb4c77cde791c3cc"
+  Last-Modified: Mon, 06 Apr 2026 22:50:44 GMT
+  X-Checksum-MD5: 35ded322741890b7cb4c77cde791c3cc
+  X-Checksum-SHA1: f2e8d2547d2cc401d3cf24c8f2f4c0cd80b54daf
+  Server: cloudflare
+  alt-svc: h3=":443"; ma=86400

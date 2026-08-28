@@ -1,0 +1,16 @@
+HSL native application/state analysis validation
+status=pass
+device_klib_sha256=d515f1a62ad2ed7479fa964cbeb2f63e68443d4309d83c87fed4ba8f9ab1dc21
+simulator_klib_sha256=98cf6bad80999aa22bc58597b43bf5400ce7e0a486481199b8a757f0f54555bf
+round7_output_sha256=cfb432b80a99f9746ee0c2fd2536bca705bf893011893f1bb813fbcb40de4803
+round7_narrative_sha256=4276f3c701fb6bbbd1f98cec6389f26a6fa20de3524f55f9ec73c1a211d6d73c
+script_sha256=a7f9c4987364b035be281a8c9355c239d589a8925d96441d2396daf17aaefc2e
+raw_output_sha256=5aae53e9ff23fd58fc96dd8b29c52687dcb73e288fa9bfc8881dc7db5eacafc7
+raw_output_lines=47207
+raw_output_bytes=10817651
+narrative_sha256=075909865c2a54263f6f80b4bab212295f39202fb49f248d14fd22bd8f9fd851
+narrative_lines=420
+narrative_bytes=21089
+resolvable-boundary-negative-test=symbol _TelestoController_addOperation classification unresolved result=rejected
+checks=publication/component/variant/target/file identities; exact hashes; KLIB manifests; archive/fat slices; all 37 members and every symbol in all three slices; archive-wide definitions/callers; external-claim rejection; TelestoController bodies/DWARF/layout/callback chain; round_007 anchors; selectors; relocations; all-slice comparison; saved-output determinism
+scope_exclusions=PPCommon acquisition/analysis; audio/codec/framing investigation; final report

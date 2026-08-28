@@ -1,0 +1,21 @@
+label: iossimulatorarm64-module
+requested-url: https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine-iossimulatorarm64/03202f5/haversine-iossimulatorarm64-03202f5.module
+http-status: 200
+effective-url: https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine-iossimulatorarm64/03202f5/haversine-iossimulatorarm64-03202f5.module
+payload-bytes: 6908
+payload-sha256: c875d15237509df26c0f3b460cf70fcc2da1c95f958c9418a967a9422beb5b00
+response-headers:
+  Date: Thu, 27 Aug 2026 14:29:37 GMT
+  Content-Type: application/vnd.org.gradle.module+json
+  Content-Length: 6908
+  Connection: close
+cf-ray: [redacted edge identifier]
+  CF-Cache-Status: HIT
+  Accept-Ranges: bytes
+  Age: 359
+  ETag: "1dc7ac355b6dcac2d255ec6c357d0293"
+  Last-Modified: Mon, 06 Apr 2026 22:50:44 GMT
+  X-Checksum-MD5: 1dc7ac355b6dcac2d255ec6c357d0293
+  X-Checksum-SHA1: 209a8292a0949a2c3604948a07ccd0d414b2fbdb
+  Server: cloudflare
+  alt-svc: h3=":443"; ma=86400

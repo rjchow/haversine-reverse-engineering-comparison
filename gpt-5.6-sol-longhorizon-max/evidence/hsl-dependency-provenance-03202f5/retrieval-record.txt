@@ -1,0 +1,21 @@
+HSL dependency retrieval record
+retrieved-at-utc: 2026-08-27T14:29:37Z
+source-boundary: exact Maven Central publication metadata and files only
+PPCommon-artifact-requests: 0
+
+label	http	bytes	sha256	redirects	requested/effective URL
+root-module	200	10921	fbec57094ef8dd94a9eecdfb342e355c6ba67001c8ec78165ae97c34dd13c65d	0	https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine/03202f5/haversine-03202f5.module
+root-pom	200	2731	cdf4798be78acfe894b5f8cea17eb074a3e5bbd95350ab6b4e44884eb0a7ce8e	0	https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine/03202f5/haversine-03202f5.pom
+iosarm64-module	200	6761	0843b1791445ab65fa537c76aede94b1d4c660a6b86acfd9c5d40b959501c6b7	0	https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine-iosarm64/03202f5/haversine-iosarm64-03202f5.module
+iosarm64-pom	200	2820	949988ead06a440c0d573ca25abb033741a6514495e78c88418c943d17ae2168	0	https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine-iosarm64/03202f5/haversine-iosarm64-03202f5.pom
+iosarm64-hsl-klib	200	1269615	d515f1a62ad2ed7479fa964cbeb2f63e68443d4309d83c87fed4ba8f9ab1dc21	0	https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine-iosarm64/03202f5/haversine-iosarm64-03202f5-cinterop-haversineSatelliteLibrary.klib
+iosarm64-hsl-sha256	200	64	326cd84bec35e1bbc007fe2fa14aedebdf8683ed77dd1eaea8de7a8d9ceaeadf	0	https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine-iosarm64/03202f5/haversine-iosarm64-03202f5-cinterop-haversineSatelliteLibrary.klib.sha256
+iossimulatorarm64-module	200	6908	c875d15237509df26c0f3b460cf70fcc2da1c95f958c9418a967a9422beb5b00	0	https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine-iossimulatorarm64/03202f5/haversine-iossimulatorarm64-03202f5.module
+iossimulatorarm64-pom	200	2883	83a79100580e17ca61adb59a02ab526ebc580bff0856ab10fbaff475c8265ad9	0	https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine-iossimulatorarm64/03202f5/haversine-iossimulatorarm64-03202f5.pom
+iossimulatorarm64-hsl-klib	200	2393854	98cf6bad80999aa22bc58597b43bf5400ce7e0a486481199b8a757f0f54555bf	0	https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine-iossimulatorarm64/03202f5/haversine-iossimulatorarm64-03202f5-cinterop-haversineSatelliteLibrary.klib
+iossimulatorarm64-hsl-sha256	200	64	b35d9134266aa75e5f27bed81cf51707699f2d1ea50b36c3c82294694ec5ce0e	0	https://repo1.maven.org/maven2/io/github/coredevices/haversine/haversine-iossimulatorarm64/03202f5/haversine-iossimulatorarm64-03202f5-cinterop-haversineSatelliteLibrary.klib.sha256
+
+The root POM names https://github.com/coredevices/haversine-kmp as project/SCM URL.
+No source-repository query was needed because the exact target-specific HSL
+cinterop files were available and hash-pinned in the canonical publication metadata.
+No PPCommon artifact or checksum endpoint was requested.

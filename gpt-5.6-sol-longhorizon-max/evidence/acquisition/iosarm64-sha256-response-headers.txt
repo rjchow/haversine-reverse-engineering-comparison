@@ -1,0 +1,14 @@
+HTTP/2 200
+date: Thu, 27 Aug 2026 11:16:24 GMT
+content-type: text/plain
+content-length: 64
+cf-ray: [redacted edge identifier]
+cf-cache-status: HIT
+accept-ranges: bytes
+age: 56717
+etag: "3945c8789b013c9fa42fc9cda339d4ec"
+last-modified: Mon, 06 Apr 2026 22:50:44 GMT
+x-checksum-md5: 3945c8789b013c9fa42fc9cda339d4ec
+x-checksum-sha1: 9595416d5e4fbdb01a70a0e43b0acc8a48c710ac
+server: cloudflare
+alt-svc: h3=":443"; ma=86400
